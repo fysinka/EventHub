@@ -15,4 +15,9 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.13" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\EventHub.Common\EventHub.Common.csproj" />
+    <ProjectReference Include="..\EventHub.Data\EventHub.Data.csproj" />
+  </ItemGroup>
+
 </Project>
