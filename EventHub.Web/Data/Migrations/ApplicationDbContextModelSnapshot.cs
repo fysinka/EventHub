@@ -119,6 +119,58 @@ namespace EventHub.Web.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Music"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Sports"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Education"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Technology"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Art and Culture"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Business"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Festivals"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Food and Drinks"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Gaming"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Other"
+                        });
                 });
 
             modelBuilder.Entity("EventHub.Data.Models.Event", b =>
@@ -311,6 +363,43 @@ namespace EventHub.Web.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Venues");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "10 Example Boulevard",
+                            City = "Sofia",
+                            Name = "Sofia Event Center"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "25 Example Street",
+                            City = "Plovdiv",
+                            Name = "Plovdiv Cultural Hall"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "15 Example Boulevard",
+                            City = "Varna",
+                            Name = "Varna Conference Center"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "8 Example Street",
+                            City = "Burgas",
+                            Name = "Burgas Music Hall"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "12 Example Street",
+                            City = "Stara Zagora",
+                            Name = "Stara Zagora Youth Center"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

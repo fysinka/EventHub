@@ -1,7 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-
+using EventHub.Data.Seeding;
 using EventHub.Data.Models;
 
 namespace EventHub.Data
@@ -31,7 +31,12 @@ namespace EventHub.Data
         {
             base.OnModelCreating(builder);
 
-            // FavoriteEvent composite primary key
+            builder.Entity<Category>()
+                .HasData(CategorySeeder.GenerateCategories());
+
+            builder.Entity<Venue>()
+                .HasData(VenueSeeder.GenerateVenues());
+
             builder.Entity<FavoriteEvent>()
                 .HasKey(fe => new
                 {
@@ -39,7 +44,6 @@ namespace EventHub.Data
                     fe.EventId
                 });
 
-            // Event relationships
             builder.Entity<Event>()
                 .HasOne(e => e.Category)
                 .WithMany()
@@ -58,7 +62,6 @@ namespace EventHub.Data
                 .HasForeignKey(e => e.OrganizerId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Reservation relationships
             builder.Entity<Reservation>()
                 .HasOne(r => r.User)
                 .WithMany()
@@ -71,7 +74,6 @@ namespace EventHub.Data
                 .HasForeignKey(r => r.EventId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Prevent duplicate active reservations
             builder.Entity<Reservation>()
                 .HasIndex(r => new
                 {
@@ -81,7 +83,6 @@ namespace EventHub.Data
                 .IsUnique()
                 .HasFilter("[IsCancelled] = 0");
 
-            // Review relationships
             builder.Entity<Review>()
                 .HasOne(r => r.User)
                 .WithMany()
@@ -94,7 +95,6 @@ namespace EventHub.Data
                 .HasForeignKey(r => r.EventId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Prevent duplicate reviews
             builder.Entity<Review>()
                 .HasIndex(r => new
                 {
@@ -103,7 +103,6 @@ namespace EventHub.Data
                 })
                 .IsUnique();
 
-            // FavoriteEvent relationships
             builder.Entity<FavoriteEvent>()
                 .HasOne(fe => fe.User)
                 .WithMany()
@@ -116,12 +115,10 @@ namespace EventHub.Data
                 .HasForeignKey(fe => fe.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Unique category names
             builder.Entity<Category>()
                 .HasIndex(c => c.Name)
                 .IsUnique();
 
-            // Event database constraints
             builder.Entity<Event>()
                 .ToTable(t =>
                 {
@@ -134,7 +131,6 @@ namespace EventHub.Data
                         "[EndDate] > [StartDate]");
                 });
 
-            // Review database constraints
             builder.Entity<Review>()
                 .ToTable(t =>
                 {
@@ -143,7 +139,6 @@ namespace EventHub.Data
                         "[Rating] BETWEEN 1 AND 5");
                 });
 
-            // Reservation database constraints
             builder.Entity<Reservation>()
                 .ToTable(t =>
                 {
