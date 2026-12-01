@@ -1,4 +1,4 @@
-
+using EventHub.Data.Seeding;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using EventHub.Data;
@@ -8,7 +8,7 @@ namespace EventHub.Web;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -44,13 +44,21 @@ public class Program
         .AddRoles<IdentityRole>()
         .AddEntityFrameworkStores<ApplicationDbContext>();
 
-        // MVC and Razor Pages
         builder.Services.AddControllersWithViews();
         builder.Services.AddRazorPages();
 
         var app = builder.Build();
 
-        // Error handling
+        using (var scope = app.Services.CreateScope())
+        {
+            var roleManager = scope.ServiceProvider
+                .GetRequiredService<RoleManager<IdentityRole>>();
+
+            await RoleSeeder.SeedRolesAsync(roleManager);
+        }
+
+
+
         if (app.Environment.IsDevelopment())
         {
             app.UseMigrationsEndPoint();
