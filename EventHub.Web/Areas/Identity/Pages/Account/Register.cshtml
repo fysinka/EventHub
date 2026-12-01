@@ -1,0 +1,141 @@
+﻿@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h1 class="text-center mb-2">
+                        EventHub
+                    </h1>
+
+                    <p class="text-center text-muted mb-4">
+                        Create your account
+                    </p>
+
+                    <form id="registerForm"
+                          asp-route-returnUrl="@Model.ReturnUrl"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger"
+                             role="alert">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Input.FirstName"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="Input.FirstName"
+                                       class="form-control"
+                                       autocomplete="given-name"
+                                       placeholder="First name" />
+
+                                <span asp-validation-for="Input.FirstName"
+                                      class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Input.LastName"
+                                       class="form-label">
+                                </label>
+
+                                <input asp-for="Input.LastName"
+                                       class="form-control"
+                                       autocomplete="family-name"
+                                       placeholder="Last name" />
+
+                                <span asp-validation-for="Input.LastName"
+                                      class="text-danger">
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Email"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="email"
+                                   placeholder="name@example.com" />
+
+                            <span asp-validation-for="Input.Email"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Password"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   placeholder="Enter your password" />
+
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger">
+                            </span>
+
+                            <div class="form-text">
+                                At least 8 characters, including
+                                uppercase and lowercase letters,
+                                a number and a special character.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Input.ConfirmPassword"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Input.ConfirmPassword"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   placeholder="Confirm your password" />
+
+                            <span asp-validation-for="Input.ConfirmPassword"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <button id="registerSubmit"
+                                type="submit"
+                                class="btn btn-primary w-100">
+                            Create account
+                        </button>
+
+                    </form>
+
+                    <p class="text-center mt-4 mb-0">
+                        Already have an account?
+
+                        <a asp-page="./Login"
+                           asp-route-returnUrl="@Model.ReturnUrl">
+                            Sign in
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
