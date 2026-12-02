@@ -50,6 +50,7 @@ public class Program
         builder.Services.AddScoped<ICategoryService, CategoryService>();
         builder.Services.AddScoped<IVenueService, VenueService>();
         builder.Services.AddScoped<IEventService, EventService>();
+        builder.Services.AddScoped<IReservationService, ReservationService>();
 
         var app = builder.Build();
 
