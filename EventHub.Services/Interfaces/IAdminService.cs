@@ -5,8 +5,12 @@ namespace EventHub.Services.Interfaces
 {
     public interface IAdminService
     {
+        // Dashboard
+
         Task<AdminDashboardViewModel>
             GetDashboardAsync();
+
+        // Events
 
         Task<IEnumerable<AdminEventViewModel>>
             GetAllEventsAsync();
@@ -21,6 +25,8 @@ namespace EventHub.Services.Interfaces
         Task<AdminResult> CancelEventAsync(
             int eventId,
             string administratorId);
+
+        // Users and roles
 
         Task<IEnumerable<AdminUserViewModel>>
             GetAllUsersAsync();
@@ -39,6 +45,8 @@ namespace EventHub.Services.Interfaces
             string userId,
             string administratorId);
 
+        // Reviews
+
         Task<IEnumerable<AdminReviewViewModel>>
             GetAllReviewsAsync();
 
@@ -47,6 +55,48 @@ namespace EventHub.Services.Interfaces
 
         Task<AdminResult> DeleteReviewAsync(
             int reviewId,
+            string administratorId);
+
+        // Categories
+
+        Task<IEnumerable<AdminCategoryViewModel>>
+            GetAllCategoriesAsync();
+
+        Task<AdminCategoryFormViewModel?>
+            GetCategoryForEditAsync(int categoryId);
+
+        Task<AdminResult> CreateCategoryAsync(
+            AdminCategoryFormViewModel model,
+            string administratorId);
+
+        Task<AdminResult> EditCategoryAsync(
+            int categoryId,
+            AdminCategoryFormViewModel model,
+            string administratorId);
+
+        Task<AdminResult> DeleteCategoryAsync(
+            int categoryId,
+            string administratorId);
+
+        // Venues
+
+        Task<IEnumerable<AdminVenueViewModel>>
+            GetAllVenuesAsync();
+
+        Task<AdminVenueFormViewModel?>
+            GetVenueForEditAsync(int venueId);
+
+        Task<AdminResult> CreateVenueAsync(
+            AdminVenueFormViewModel model,
+            string administratorId);
+
+        Task<AdminResult> EditVenueAsync(
+            int venueId,
+            AdminVenueFormViewModel model,
+            string administratorId);
+
+        Task<AdminResult> DeleteVenueAsync(
+            int venueId,
             string administratorId);
     }
 }
