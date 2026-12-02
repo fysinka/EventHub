@@ -51,6 +51,7 @@ public class Program
         builder.Services.AddScoped<IVenueService, VenueService>();
         builder.Services.AddScoped<IEventService, EventService>();
         builder.Services.AddScoped<IReservationService, ReservationService>();
+        builder.Services.AddScoped<IFavoriteService, FavoriteService>();
 
         var app = builder.Build();
 
