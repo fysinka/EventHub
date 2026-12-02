@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Interfaces\" />
+    <Folder Include="Implementations\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EventHub.Common\EventHub.Common.csproj" />
+    <ProjectReference Include="..\EventHub.Data\EventHub.Data.csproj" />
+    <ProjectReference Include="..\EventHub.Web.ViewModels\EventHub.Web.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

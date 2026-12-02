@@ -22,6 +22,8 @@
   <ItemGroup>
     <ProjectReference Include="..\EventHub.Common\EventHub.Common.csproj" />
     <ProjectReference Include="..\EventHub.Data\EventHub.Data.csproj" />
+    <ProjectReference Include="..\EventHub.Services\EventHub.Services.csproj" />
+    <ProjectReference Include="..\EventHub.Web.ViewModels\EventHub.Web.ViewModels.csproj" />
   </ItemGroup>
 
   <ItemGroup>
