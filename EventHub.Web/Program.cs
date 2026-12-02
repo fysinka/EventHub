@@ -46,7 +46,9 @@ public class Program
 
         builder.Services.AddControllersWithViews();
         builder.Services.AddRazorPages();
+
         builder.Services.AddScoped<ICategoryService, CategoryService>();
+        builder.Services.AddScoped<IVenueService, VenueService>();
 
         var app = builder.Build();
 
