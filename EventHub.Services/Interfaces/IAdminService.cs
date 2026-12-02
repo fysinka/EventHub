@@ -21,5 +21,22 @@ namespace EventHub.Services.Interfaces
         Task<AdminResult> CancelEventAsync(
             int eventId,
             string administratorId);
+
+        Task<IEnumerable<AdminUserViewModel>>
+            GetAllUsersAsync();
+
+        Task<AdminUserViewModel?>
+            GetUserDetailsAsync(string userId);
+
+        Task<IEnumerable<AdminUserViewModel>>
+            GetUsersByRoleAsync(string role);
+
+        Task<AdminResult> PromoteToOrganizerAsync(
+            string userId,
+            string administratorId);
+
+        Task<AdminResult> RemoveOrganizerRoleAsync(
+            string userId,
+            string administratorId);
     }
 }

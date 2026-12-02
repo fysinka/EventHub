@@ -13,7 +13,7 @@ using EventHub.Web.ViewModels.Admin;
 
 namespace EventHub.Services.Implementations
 {
-    public class AdminService : IAdminService
+    public partial class AdminService : IAdminService
     {
         private readonly ApplicationDbContext dbContext;
 

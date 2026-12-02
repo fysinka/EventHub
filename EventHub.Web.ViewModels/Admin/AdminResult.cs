@@ -20,6 +20,9 @@ namespace EventHub.Web.ViewModels.Admin
         InvalidData = 14,
         EntityInUse = 15,
         ConcurrencyConflict = 16,
-        Unauthorized = 17
+        Unauthorized = 17,
+        OrganizerHasUpcomingEvents = 18,
+        CannotModifyOwnAccount = 19,
+        InvalidRole = 20
     }
 }
