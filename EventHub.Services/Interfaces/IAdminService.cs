@@ -38,5 +38,15 @@ namespace EventHub.Services.Interfaces
         Task<AdminResult> RemoveOrganizerRoleAsync(
             string userId,
             string administratorId);
+
+        Task<IEnumerable<AdminReviewViewModel>>
+            GetAllReviewsAsync();
+
+        Task<AdminReviewViewModel?>
+            GetReviewDetailsAsync(int reviewId);
+
+        Task<AdminResult> DeleteReviewAsync(
+            int reviewId,
+            string administratorId);
     }
 }
