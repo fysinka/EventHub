@@ -12,10 +12,6 @@ namespace EventHub.Web.ViewModels.Event
         public string OrganizerName { get; set; }
             = string.Empty;
 
-        public bool IsApproved { get; set; }
-
-        public bool IsCancelled { get; set; }
-
         public bool HasReservation { get; set; }
 
         public bool IsOrganizer { get; set; }
