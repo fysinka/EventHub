@@ -49,13 +49,39 @@ public class Program
 
         var app = builder.Build();
 
+
         using (var scope = app.Services.CreateScope())
         {
-            var roleManager = scope.ServiceProvider
+            var services = scope.ServiceProvider;
+
+            var roleManager = services
                 .GetRequiredService<RoleManager<IdentityRole>>();
 
             await RoleSeeder.SeedRolesAsync(roleManager);
+
+            if (app.Environment.IsDevelopment())
+            {
+                var adminEmail = app.Configuration["AdminAccount:Email"];
+                var adminPassword = app.Configuration["AdminAccount:Password"];
+
+                if (!string.IsNullOrWhiteSpace(adminEmail) &&
+                    !string.IsNullOrWhiteSpace(adminPassword))
+                {
+                    var userManager = services
+                        .GetRequiredService<UserManager<ApplicationUser>>();
+
+                    var dbContext = services
+                        .GetRequiredService<ApplicationDbContext>();
+
+                    await AdminSeeder.SeedAdminAsync(
+                        userManager,
+                        dbContext,
+                        adminEmail,
+                        adminPassword);
+                }
+            }
         }
+
 
 
 
