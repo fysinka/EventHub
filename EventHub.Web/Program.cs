@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using EventHub.Data;
 using EventHub.Data.Models;
+using EventHub.Services.Interfaces;
+using EventHub.Services.Implementations;
 
 namespace EventHub.Web;
 
@@ -12,7 +14,6 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        // Database configuration
         var connectionString = builder.Configuration
             .GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException(
@@ -24,7 +25,6 @@ public class Program
 
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-        // Identity configuration
         builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
         {
             options.SignIn.RequireConfirmedAccount = false;
@@ -46,6 +46,7 @@ public class Program
 
         builder.Services.AddControllersWithViews();
         builder.Services.AddRazorPages();
+        builder.Services.AddScoped<ICategoryService, CategoryService>();
 
         var app = builder.Build();
 
@@ -103,12 +104,10 @@ public class Program
         app.UseAuthentication();
         app.UseAuthorization();
 
-        // MVC Areas
         app.MapControllerRoute(
             name: "areas",
             pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
-        // Default MVC route
         app.MapControllerRoute(
             name: "default",
             pattern: "{controller=Home}/{action=Index}/{id?}");
