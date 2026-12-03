@@ -1,0 +1,67 @@
+﻿@model EventHub.Web.ViewModels.Review.ReviewFormViewModel
+
+<div asp-validation-summary="All"
+     class="text-danger mb-3">
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Rating"
+           class="form-label">
+        Your rating
+    </label>
+
+    <select asp-for="Rating"
+            class="form-select">
+
+        <option value="5">
+            ★★★★★ - Excellent
+        </option>
+
+        <option value="4">
+            ★★★★☆ - Very good
+        </option>
+
+        <option value="3">
+            ★★★☆☆ - Average
+        </option>
+
+        <option value="2">
+            ★★☆☆☆ - Poor
+        </option>
+
+        <option value="1">
+            ★☆☆☆☆ - Very poor
+        </option>
+
+    </select>
+
+    <span asp-validation-for="Rating"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Comment"
+           class="form-label">
+        Your review
+    </label>
+
+    <textarea asp-for="Comment"
+              class="form-control"
+              rows="6"
+              minlength="10"
+              maxlength="1000"
+              placeholder="Share your experience...">
+    </textarea>
+
+    <div class="form-text">
+        Your review must contain between
+        10 and 1000 characters.
+    </div>
+
+    <span asp-validation-for="Comment"
+          class="text-danger"></span>
+
+</div>

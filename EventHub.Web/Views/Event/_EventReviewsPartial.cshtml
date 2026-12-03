@@ -1,0 +1,134 @@
+﻿@using EventHub.Web.ViewModels.Review
+
+@model EventHub.Web.ViewModels.Event.EventDetailsViewModel
+
+@{
+    var reviews =
+        ViewBag.Reviews as IEnumerable<ReviewViewModel>
+        ?? Enumerable.Empty<ReviewViewModel>();
+
+    bool canReview = ViewBag.CanReview is true;
+}
+
+<section class="mt-5">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap mb-3">
+
+        <div>
+
+            <h3>Event Reviews</h3>
+
+            <p class="text-muted">
+
+                Average rating:
+                @Model.AverageRating.ToString("F1") / 5
+
+                (@Model.ReviewCount reviews)
+
+            </p>
+
+        </div>
+
+        @if (canReview)
+        {
+            <a asp-controller="Review"
+               asp-action="Create"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+
+                Write a Review
+
+            </a>
+        }
+
+    </div>
+
+    @if (!reviews.Any())
+    {
+        <div class="alert alert-info">
+
+            No reviews have been published yet.
+
+        </div>
+    }
+    else
+    {
+        @foreach (var review in reviews)
+        {
+            <div class="card shadow-sm mb-3">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center">
+
+                        <strong>@review.UserName</strong>
+
+                        <div class="text-warning fs-5">
+
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <span>
+                                    @(i <= review.Rating ? "★" : "☆")
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-muted small">
+
+                        @review.CreatedOn.ToString(
+                                 "dd.MM.yyyy")
+
+                        @if (review.IsEdited)
+                        {
+                            <span> | Edited</span>
+                        }
+
+                    </p>
+
+                    <p style="white-space: pre-wrap;">@review.Comment</p>
+
+                    @if (review.IsOwner)
+                    {
+                        <div class="d-flex gap-2">
+
+                            <a asp-controller="Review"
+                               asp-action="Edit"
+                               asp-route-id="@review.Id"
+                               class="btn btn-sm
+                                      btn-outline-secondary">
+
+                                Edit
+
+                            </a>
+
+                            <form asp-controller="Review"
+                                  asp-action="Delete"
+                                  asp-route-id="@review.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Delete this review?');">
+
+                                <button type="submit"
+                                        class="btn btn-sm
+                                               btn-outline-danger">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+        }
+    }
+
+</section>
