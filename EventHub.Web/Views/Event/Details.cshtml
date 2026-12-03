@@ -1,0 +1,96 @@
+﻿@model EventHub.Web.ViewModels.Event.EventDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-4">
+
+    <h1>@Model.Title</h1>
+
+    <p class="text-muted">
+        Organized by @Model.OrganizerName
+    </p>
+
+    <hr />
+
+    <div class="row">
+
+        <div class="col-md-8">
+
+            <h4>About this event</h4>
+
+            <p>@Model.Description</p>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h4>Event information</h4>
+
+                    <p>
+                        <strong>Category:</strong>
+                        @Model.CategoryName
+                    </p>
+
+                    <p>
+                        <strong>Venue:</strong>
+                        @Model.VenueName
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong>
+                        @Model.VenueAddress
+                    </p>
+
+                    <p>
+                        <strong>City:</strong>
+                        @Model.City
+                    </p>
+
+                    <p>
+                        <strong>Capacity:</strong>
+                        @Model.Capacity
+                    </p>
+
+                    <p>
+                        <strong>Available seats:</strong>
+                        @Model.AvailableSeats
+                    </p>
+
+                    <p>
+                        <strong>Average rating:</strong>
+                        @Model.AverageRating.ToString("F1")
+                    </p>
+
+                    <p>
+                        <strong>Reviews:</strong>
+                        @Model.ReviewCount
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        @Model.Status
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <a asp-controller="Event"
+       asp-action="All"
+       class="btn btn-secondary mt-4">
+
+        Back to events
+
+    </a>
+
+</div>
