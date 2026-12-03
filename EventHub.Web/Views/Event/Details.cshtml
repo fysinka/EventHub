@@ -1,176 +1,219 @@
 ﻿@model EventHub.Web.ViewModels.Event.EventDetailsViewModel
 
 @{
-	ViewData["Title"] = Model.Title;
+    ViewData["Title"] = Model.Title;
 }
 
 <div class="container py-4">
 
-	<h1>@Model.Title</h1>
+    <h1>@Model.Title</h1>
 
-	<p class="text-muted">
-		Organized by @Model.OrganizerName
-	</p>
+    <p class="text-muted">
+        Organized by @Model.OrganizerName
+    </p>
 
-	<hr />
+    <hr />
 
-	<div class="row">
+    <div class="row">
 
-		<div class="col-md-8">
+        <div class="col-md-8">
 
-			<h4>About this event</h4>
+            <h4>About this event</h4>
 
-			<p>@Model.Description</p>
+            <p>@Model.Description</p>
 
-		</div>
+        </div>
 
-		<div class="col-md-4">
+        <div class="col-md-4">
 
-			<div class="card shadow-sm">
+            <div class="card shadow-sm">
 
-				<div class="card-body">
+                <div class="card-body">
 
-					<h4>Event information</h4>
+                    <h4>Event information</h4>
 
-					<p>
-						<strong>Category:</strong>
-						@Model.CategoryName
-					</p>
+                    <p>
+                        <strong>Category:</strong>
+                        @Model.CategoryName
+                    </p>
 
-					<p>
-						<strong>Venue:</strong>
-						@Model.VenueName
-					</p>
+                    <p>
+                        <strong>Venue:</strong>
+                        @Model.VenueName
+                    </p>
 
-					<p>
-						<strong>Address:</strong>
-						@Model.VenueAddress
-					</p>
+                    <p>
+                        <strong>Address:</strong>
+                        @Model.VenueAddress
+                    </p>
 
-					<p>
-						<strong>City:</strong>
-						@Model.City
-					</p>
+                    <p>
+                        <strong>City:</strong>
+                        @Model.City
+                    </p>
 
-					<p>
-						<strong>Capacity:</strong>
-						@Model.Capacity
-					</p>
+                    <p>
+                        <strong>Capacity:</strong>
+                        @Model.Capacity
+                    </p>
 
-					<p>
-						<strong>Available seats:</strong>
-						@Model.AvailableSeats
-					</p>
+                    <p>
+                        <strong>Available seats:</strong>
+                        @Model.AvailableSeats
+                    </p>
 
-					<p>
-						<strong>Average rating:</strong>
-						@Model.AverageRating.ToString("F1")
-					</p>
+                    <p>
+                        <strong>Average rating:</strong>
+                        @Model.AverageRating.ToString("F1")
+                    </p>
 
-					<p>
-						<strong>Reviews:</strong>
-						@Model.ReviewCount
-					</p>
+                    <p>
+                        <strong>Reviews:</strong>
+                        @Model.ReviewCount
+                    </p>
 
-					<p>
-						<strong>Status:</strong>
-						@Model.Status
-					</p>
+                    <p>
+                        <strong>Status:</strong>
+                        @Model.Status
+                    </p>
 
-					<hr />
+                    <!-- Favorite functionality -->
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="mt-3 mb-3">
 
-					@if (User.Identity?.IsAuthenticated == true)
-					{
-						if (Model.IsOrganizer)
-						{
-							<div class="alert alert-info">
-								You are the organizer of this event.
-							</div>
-						}
-						else if (Model.HasReservation)
-						{
-							<div class="alert alert-success">
-								You already have a reservation.
-							</div>
+                            @if (Model.IsFavorite)
+                            {
+                                <form asp-controller="Favorite"
+                                      asp-action="Remove"
+                                      asp-route-id="@Model.Id"
+                                      method="post">
 
-							<a asp-controller="Reservation"
-							   asp-action="Mine"
-							   class="btn btn-outline-primary w-100">
+                                    <button type="submit"
+                                            class="btn btn-danger w-100">
 
-								My Reservations
+                                        &#9829; Remove from Favorites
 
-							</a>
-						}
-						else if (Model.CanReserve)
-						{
-							<form asp-controller="Reservation"
-								  asp-action="Reserve"
-								  asp-route-id="@Model.Id"
-								  method="post">
+                                    </button>
 
-								<button type="submit"
-										class="btn btn-success w-100">
+                                </form>
+                            }
+                            else if (Model.IsApproved &&
+                            !Model.IsCancelled &&
+                            !Model.HasStarted)
+                            {
+                                <form asp-controller="Favorite"
+                                      asp-action="Add"
+                                      asp-route-id="@Model.Id"
+                                      method="post">
 
-									Reserve a Place
+                                    <button type="submit"
+                                            class="btn btn-outline-danger w-100">
 
-								</button>
+                                        &#9825; Add to Favorites
 
-							</form>
-						}
-						else if (Model.IsCancelled)
-						{
-							<div class="alert alert-danger">
-								This event has been cancelled.
-							</div>
-						}
-						else if (!Model.IsApproved)
-						{
-							<div class="alert alert-warning">
-								This event is awaiting approval.
-							</div>
-						}
-						else if (Model.HasStarted)
-						{
-							<div class="alert alert-secondary">
-								Reservations are closed.
-							</div>
-						}
-						else if (Model.IsSoldOut)
-						{
-							<div class="alert alert-warning">
-								This event is sold out.
-							</div>
-						}
-					}
-					else
-					{
-						<a asp-area="Identity"
-						   asp-page="/Account/Login"
-						   asp-route-returnUrl="@Url.Action(
-           "Details", "Event",
-           new { id = Model.Id })"
-						   class="btn btn-primary w-100">
+                                    </button>
 
-							Sign in to reserve
+                                </form>
+                            }
 
-						</a>
-					}
+                        </div>
+                    }
 
+                    <hr />
 
-				</div>
+                    <!-- Reservation functionality -->
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        if (Model.IsOrganizer)
+                        {
+                            <div class="alert alert-info">
+                                You are the organizer of this event.
+                            </div>
+                        }
+                        else if (Model.HasReservation)
+                        {
+                            <div class="alert alert-success">
+                                You already have a reservation.
+                            </div>
 
-			</div>
+                            <a asp-controller="Reservation"
+                               asp-action="Mine"
+                               class="btn btn-outline-primary w-100">
 
-		</div>
+                                My Reservations
 
-	</div>
+                            </a>
+                        }
+                        else if (Model.CanReserve)
+                        {
+                            <form asp-controller="Reservation"
+                                  asp-action="Reserve"
+                                  asp-route-id="@Model.Id"
+                                  method="post">
 
-	<a asp-controller="Event"
-	   asp-action="All"
-	   class="btn btn-secondary mt-4">
+                                <button type="submit"
+                                        class="btn btn-success w-100">
 
-		Back to events
+                                    Reserve a Place
 
-	</a>
+                                </button>
+
+                            </form>
+                        }
+                        else if (Model.IsCancelled)
+                        {
+                            <div class="alert alert-danger">
+                                This event has been cancelled.
+                            </div>
+                        }
+                        else if (!Model.IsApproved)
+                        {
+                            <div class="alert alert-warning">
+                                This event is awaiting approval.
+                            </div>
+                        }
+                        else if (Model.HasStarted)
+                        {
+                            <div class="alert alert-secondary">
+                                Reservations are closed.
+                            </div>
+                        }
+                        else if (Model.IsSoldOut)
+                        {
+                            <div class="alert alert-warning">
+                                This event is sold out.
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <a asp-area="Identity"
+                           asp-page="/Account/Login"
+                           asp-route-returnUrl="@Url.Action(
+                               "Details", "Event",
+                               new { id = Model.Id })"
+                           class="btn btn-primary w-100">
+
+                            Sign in to reserve
+
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <a asp-controller="Event"
+       asp-action="All"
+       class="btn btn-secondary mt-4">
+
+        Back to events
+
+    </a>
 
 </div>

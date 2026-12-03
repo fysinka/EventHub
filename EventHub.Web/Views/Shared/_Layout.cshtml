@@ -40,6 +40,22 @@
                             </li>
                         }
 
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+
+                                <a class="nav-link text-dark"
+                                   asp-area=""
+                                   asp-controller="Favorite"
+                                   asp-action="Mine">
+
+                                    My Favorites
+
+                                </a>
+
+                            </li>
+                        }
+
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
