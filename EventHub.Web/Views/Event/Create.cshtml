@@ -1,0 +1,70 @@
+﻿@model EventHub.Web.ViewModels.Event.EventFormViewModel
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <h1 class="mb-3">
+                Create Event
+            </h1>
+
+            <p class="text-muted">
+                Create a new event for the EventHub community.
+            </p>
+
+            <div class="alert alert-info">
+                New events must be approved by an
+                administrator before they become public.
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <form asp-controller="Event"
+                          asp-action="Create"
+                          method="post">
+
+                        <partial name="_EventFormPartial"
+                                 model="Model" />
+
+                        <div class="d-flex gap-2 mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                Create Event
+
+                            </button>
+
+                            <a asp-controller="Event"
+                               asp-action="Mine"
+                               class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,67 @@
+﻿@model EventHub.Web.ViewModels.Event.EventFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <h1 class="mb-3">
+                Edit Event
+            </h1>
+
+            <div class="alert alert-warning">
+                Updated events must be approved again
+                by an administrator.
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <form asp-controller="Event"
+                          asp-action="Edit"
+                          asp-route-id="@ViewBag.EventId"
+                          method="post">
+
+                        <partial name="_EventFormPartial"
+                                 model="Model" />
+
+                        <div class="d-flex gap-2 mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                Save Changes
+
+                            </button>
+
+                            <a asp-controller="Event"
+                               asp-action="Mine"
+                               class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

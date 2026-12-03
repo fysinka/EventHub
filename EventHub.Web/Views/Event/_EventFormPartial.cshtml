@@ -1,0 +1,146 @@
+﻿@model EventHub.Web.ViewModels.Event.EventFormViewModel
+
+<div asp-validation-summary="All"
+     class="text-danger mb-3">
+</div>
+
+<div class="mb-3">
+    <label asp-for="Title"
+           class="form-label"></label>
+
+    <input asp-for="Title"
+           class="form-control" />
+
+    <span asp-validation-for="Title"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description"
+           class="form-label"></label>
+
+    <textarea asp-for="Description"
+              class="form-control"
+              rows="6"></textarea>
+
+    <span asp-validation-for="Description"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ImageUrl"
+           class="form-label">
+        Image URL
+    </label>
+
+    <input asp-for="ImageUrl"
+           class="form-control"
+           placeholder="https://example.com/image.jpg" />
+
+    <span asp-validation-for="ImageUrl"
+          class="text-danger"></span>
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="StartDate"
+               class="form-label">
+            Start date
+        </label>
+
+        <input asp-for="StartDate"
+               type="datetime-local"
+               asp-format="{0:yyyy-MM-ddTHH:mm}"
+               class="form-control" />
+
+        <span asp-validation-for="StartDate"
+              class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="EndDate"
+               class="form-label">
+            End date
+        </label>
+
+        <input asp-for="EndDate"
+               type="datetime-local"
+               asp-format="{0:yyyy-MM-ddTHH:mm}"
+               class="form-control" />
+
+        <span asp-validation-for="EndDate"
+              class="text-danger"></span>
+    </div>
+
+</div>
+
+<p class="text-muted small">
+    All dates and times use Bulgarian local time.
+</p>
+
+<div class="mb-3">
+    <label asp-for="Capacity"
+           class="form-label"></label>
+
+    <input asp-for="Capacity"
+           type="number"
+           min="1"
+           max="10000"
+           class="form-control" />
+
+    <span asp-validation-for="Capacity"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="CategoryId"
+           class="form-label">
+        Category
+    </label>
+
+    <select asp-for="CategoryId"
+            class="form-select">
+
+        <option value="">
+            Select a category
+        </option>
+
+        @foreach (var category in Model.Categories)
+        {
+            <option value="@category.Id">
+                @category.Name
+            </option>
+        }
+
+    </select>
+
+    <span asp-validation-for="CategoryId"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="VenueId"
+           class="form-label">
+        Venue
+    </label>
+
+    <select asp-for="VenueId"
+            class="form-select">
+
+        <option value="">
+            Select a venue
+        </option>
+
+        @foreach (var venue in Model.Venues)
+        {
+            <option value="@venue.Id">
+                @venue.DisplayName
+            </option>
+        }
+
+    </select>
+
+    <span asp-validation-for="VenueId"
+          class="text-danger"></span>
+</div>

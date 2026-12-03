@@ -1,7 +1,9 @@
 ﻿
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
+using EventHub.Data.Models;
 using EventHub.Services.Interfaces;
 using EventHub.Web.ViewModels.Event;
 
@@ -14,16 +16,21 @@ namespace EventHub.Web.Controllers
         private readonly IVenueService venueService;
         private readonly IReviewService reviewService;
 
+        private readonly UserManager<ApplicationUser>
+            userManager;
+
         public EventController(
             IEventService eventService,
             ICategoryService categoryService,
             IVenueService venueService,
-            IReviewService reviewService)
+            IReviewService reviewService,
+            UserManager<ApplicationUser> userManager)
         {
             this.eventService = eventService;
             this.categoryService = categoryService;
             this.venueService = venueService;
             this.reviewService = reviewService;
+            this.userManager = userManager;
         }
 
         [HttpGet]
