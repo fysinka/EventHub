@@ -1,8 +1,335 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model EventHub.Web.ViewModels.Home.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container py-4">
+
+    <!-- Hero section -->
+
+    <section class="bg-dark text-white rounded-3
+                    p-5 mb-5">
+
+        <p class="text-uppercase text-info">
+            Discover. Connect. Experience.
+        </p>
+
+        <h1 class="display-4 fw-bold">
+
+            Your next great experience starts here.
+
+        </h1>
+
+        <p class="lead">
+
+            Discover exciting events, meet new people
+            and create unforgettable memories
+            with EventHub.
+
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap mt-4">
+
+            <a asp-controller="Event"
+               asp-action="All"
+               class="btn btn-primary btn-lg">
+
+                Explore Events
+
+            </a>
+
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-outline-light btn-lg">
+
+                    Join EventHub
+
+                </a>
+            }
+            else if (User.IsInRole("Organizer"))
+            {
+                <a asp-controller="Event"
+                   asp-action="Create"
+                   class="btn btn-outline-light btn-lg">
+
+                    Create an Event
+
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Reservation"
+                   asp-action="Mine"
+                   class="btn btn-outline-light btn-lg">
+
+                    My Reservations
+
+                </a>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="mb-5">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="card text-center
+                            shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <h2 class="display-5
+                                   fw-bold text-primary">
+
+                            @Model.TotalUpcomingEvents
+
+                        </h2>
+
+                        <p class="text-muted mb-0">
+
+                            Upcoming Events
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card text-center
+                            shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <h2 class="display-5
+                                   fw-bold text-primary">
+
+                            @Model.TotalCategories
+
+                        </h2>
+
+                        <p class="text-muted mb-0">
+
+                            Event Categories
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card text-center
+                            shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <h2 class="display-5
+                                   fw-bold text-primary">
+
+                            @Model.TotalCities
+
+                        </h2>
+
+                        <p class="text-muted mb-0">
+
+                            Cities
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Upcoming events -->
+
+    <section class="mb-5">
+
+        <div class="d-flex justify-content-between
+                    align-items-center mb-3">
+
+            <h2>Upcoming Events</h2>
+
+            <a asp-controller="Event"
+               asp-action="All"
+               class="btn btn-outline-primary">
+
+                View All Events
+
+            </a>
+
+        </div>
+
+        @if (!Model.UpcomingEvents.Any())
+        {
+            <div class="alert alert-info">
+
+                There are no upcoming events yet.
+                Check back soon!
+
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+
+                @foreach (var item in Model.UpcomingEvents)
+                {
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card h-100 shadow-sm">
+
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl"
+                                     alt="@item.Title"
+                                     class="card-img-top"
+                                     loading="lazy"
+                                     style="height: 200px; object-fit: cover;" />
+                            }
+
+                            <div class="card-body">
+
+                                <span class="badge
+                                             bg-primary mb-2">
+
+                                    @item.CategoryName
+
+                                </span>
+
+                                <h4>@item.Title</h4>
+
+                                <p class="text-muted">
+
+                                    @item.VenueName,
+                                    @item.City
+
+                                </p>
+
+                                <p>
+                                    Available seats:
+                                    @item.AvailableSeats
+                                </p>
+
+                                <p>
+                                    Rating:
+                                    @item.AverageRating.ToString("F1")
+                                    / 5
+                                </p>
+
+                                <a asp-controller="Event"
+                                   asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-outline-primary w-100">
+
+                                    View Details
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </section>
+
+    <!-- Categories -->
+
+    <section class="mb-5">
+
+        <h2 class="mb-3">
+
+            Explore by Category
+
+        </h2>
+
+        <div class="row g-3">
+
+            @foreach (var category in Model.Categories)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <a asp-controller="Event"
+                       asp-action="All"
+                       asp-route-CategoryId="@category.Id"
+                       class="text-decoration-none">
+
+                        <div class="card text-center
+                                    shadow-sm h-100">
+
+                            <div class="card-body p-4">
+
+                                <h5 class="mb-0">
+
+                                    @category.Name
+
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- Cities -->
+
+    <section class="mb-5">
+
+        <h2 class="mb-3">
+
+            Explore by City
+
+        </h2>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            @foreach (var city in Model.Cities)
+            {
+                <a asp-controller="Event"
+                   asp-action="All"
+                   asp-route-City="@city"
+                   class="btn btn-outline-secondary">
+
+                    @city
+
+                </a>
+            }
+
+        </div>
+
+    </section>
+
 </div>
