@@ -1,0 +1,141 @@
+﻿@model AdminReviewViewModel
+
+@{
+    ViewData["Title"] = "Детайли за отзив";
+}
+
+<h1 class="fw-bold">
+    Детайли за отзив
+</h1>
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body">
+
+        <h4>Информация за автора</h4>
+
+        <p>
+            <strong>Име:</strong>
+            @Model.UserName
+        </p>
+
+        <p>
+            <strong>Имейл:</strong>
+            @Model.UserEmail
+        </p>
+
+        <hr />
+
+        <h4>Информация за събитието</h4>
+
+        <p>
+            <strong>Заглавие:</strong>
+            @Model.EventTitle
+        </p>
+
+        <p>
+            <strong>Одобрено:</strong>
+            @(Model.IsEventApproved ? "Да" : "Не")
+        </p>
+
+        <p>
+            <strong>Отменено:</strong>
+            @(Model.IsEventCancelled ? "Да" : "Не")
+        </p>
+
+        <hr />
+
+        <h4>Съдържание на отзива</h4>
+
+        <div class="text-warning fs-3 mb-3">
+
+            @for (int i = 1; i <= 5; i++)
+            {
+                if (i <= Model.Rating)
+                {
+                    <span>★</span>
+                }
+                else
+                {
+                    <span>☆</span>
+                }
+            }
+
+        </div>
+
+        <p>
+            <strong>Оценка:</strong>
+            @Model.Rating / 5
+        </p>
+
+        <div class="bg-light rounded p-3 mb-3">
+
+            <p class="mb-0"
+               style="white-space: pre-wrap;">@Model.Comment</p>
+
+        </div>
+
+        <p>
+            <strong>Брой символи:</strong>
+            @Model.CommentLength
+        </p>
+
+        <p>
+            <strong>Публикувано (UTC):</strong>
+
+            @Model.CreatedOn.ToString("dd.MM.yyyy HH:mm")
+        </p>
+
+        @if (Model.ModifiedOn.HasValue)
+        {
+            <p>
+                <strong>Последна редакция (UTC):</strong>
+
+                @Model.ModifiedOn.Value.ToString(
+                         "dd.MM.yyyy HH:mm")
+            </p>
+        }
+
+        <hr />
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+
+                Назад към отзивите
+
+            </a>
+
+            @if (Model.IsEventApproved)
+            {
+                <a asp-area=""
+                   asp-controller="Event"
+                   asp-action="Details"
+                   asp-route-id="@Model.EventId"
+                   class="btn btn-outline-primary">
+
+                    Към събитието
+
+                </a>
+            }
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  onsubmit="return confirm('Изтриването е окончателно. Сигурни ли сте?');">
+
+                <button type="submit"
+                        class="btn btn-danger">
+
+                    Изтрий отзива
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
