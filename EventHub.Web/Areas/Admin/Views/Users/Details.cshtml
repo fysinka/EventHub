@@ -1,0 +1,65 @@
+﻿@model AdminUserViewModel
+
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<h1>User Details</h1>
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body">
+
+        <h3>@Model.FullName</h3>
+
+        <p class="text-muted">@Model.Email</p>
+
+        <hr />
+
+        <p>
+            <strong>Username:</strong>
+            @Model.UserName
+        </p>
+
+        <p>
+            <strong>Registered (UTC):</strong>
+            @Model.RegisteredOn.ToString("dd.MM.yyyy HH:mm")
+        </p>
+
+        <p>
+            <strong>Roles:</strong>
+            @string.Join(", ", Model.Roles)
+        </p>
+
+        <p>
+            <strong>Email confirmed:</strong>
+            @(Model.EmailConfirmed ? "Yes" : "No")
+        </p>
+
+        <p>
+            <strong>Locked out:</strong>
+            @(Model.IsLockedOut ? "Yes" : "No")
+        </p>
+
+        <hr />
+
+        <p>Created events: @Model.EventsCount</p>
+
+        <p>Reservations: @Model.ReservationsCount</p>
+
+        <p>Active reservations: @Model.ActiveReservationsCount</p>
+
+        <p>Reviews: @Model.ReviewsCount</p>
+
+        <p>Favorites: @Model.FavoritesCount</p>
+
+    </div>
+
+</div>
+
+<a asp-action="Index"
+   class="btn btn-secondary mt-4">
+
+    Back to Users
+
+</a>

@@ -1,0 +1,408 @@
+﻿@model AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="mb-4">
+
+    <h1 class="fw-bold">
+        Dashboard Overview
+    </h1>
+
+    <p class="text-muted">
+        Monitor and manage the EventHub platform.
+    </p>
+
+</div>
+
+<!-- Pending events notification -->
+@if (Model.PendingEvents > 0)
+{
+    <div class="alert alert-warning">
+
+        <strong>Attention!</strong>
+
+        There are @Model.PendingEvents events
+        awaiting approval.
+
+    </div>
+}
+
+<!-- User statistics -->
+
+<h4 class="mb-3">Users</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Total Users
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.TotalUsers
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Total Organizers
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.TotalOrganizers
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Event statistics -->
+
+<h4 class="mb-3">Events</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Total Events
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.TotalEvents
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Approved Events
+                </p>
+
+                <h2 class="fw-bold text-success">
+                    @Model.ApprovedEvents
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Pending Events
+                </p>
+
+                <h2 class="fw-bold text-warning">
+                    @Model.PendingEvents
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Cancelled Events
+                </p>
+
+                <h2 class="fw-bold text-danger">
+                    @Model.CancelledEvents
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Upcoming Events
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.UpcomingEvents
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Completed Events
+                </p>
+
+                <h2 class="fw-bold text-secondary">
+                    @Model.CompletedEvents
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Reservation statistics -->
+
+<h4 class="mb-3">Reservations</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Total Reservations
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.TotalReservations
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Active Reservations
+                </p>
+
+                <h2 class="fw-bold text-success">
+                    @Model.ActiveReservations
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Cancelled Reservations
+                </p>
+
+                <h2 class="fw-bold text-danger">
+                    @Model.CancelledReservations
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Engagement and catalog statistics -->
+
+<h4 class="mb-3">
+    Engagement and Catalog
+</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Total Reviews
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.TotalReviews
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Average Rating
+                </p>
+
+                <h2 class="fw-bold text-warning">
+                    @Model.AverageRating.ToString("F1") / 5
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Favorite Events
+                </p>
+
+                <h2 class="fw-bold text-danger">
+                    @Model.TotalFavorites
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Total Categories
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.TotalCategories
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Total Venues
+                </p>
+
+                <h2 class="fw-bold text-primary">
+                    @Model.TotalVenues
+                </h2>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Performance indicators -->
+
+<h4 class="mb-3">
+    Platform Indicators
+</h4>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span>Event Approval Rate</span>
+
+            <strong>
+                @Model.ApprovalPercentage.ToString("F1")%
+            </strong>
+
+        </div>
+
+        <progress value="@Model.ApprovalPercentage.ToString(
+                            System.Globalization.CultureInfo.InvariantCulture)"
+                  max="100"
+                  class="w-100"
+                  style="height: 20px; accent-color: #198754;"
+                  aria-label="Event approval rate">
+        </progress>
+
+        <hr />
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span>Reservation Cancellation Rate</span>
+
+            <strong>
+                @Model.ReservationCancellationPercentage.ToString("F1")%
+            </strong>
+
+        </div>
+
+        <progress value="@Model.ReservationCancellationPercentage.ToString(
+                            System.Globalization.CultureInfo.InvariantCulture)"
+                  max="100"
+                  class="w-100"
+                  style="height: 20px; accent-color: #dc3545;"
+                  aria-label="Reservation cancellation rate">
+        </progress>
+
+    </div>
+
+</div>

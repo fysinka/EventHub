@@ -1,0 +1,113 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="row g-4">
+
+        <!-- Administrative sidebar -->
+
+        <aside class="col-lg-3 col-xl-2">
+
+            <div class="bg-dark text-white
+                        rounded-3 p-3">
+
+                <h5 class="mb-1">
+                    EventHub Admin
+                </h5>
+
+                <p class="text-white-50 small">
+                    Administration Panel
+                </p>
+
+                <hr />
+
+                <nav class="nav flex-column gap-2">
+
+                    <a asp-area="Admin"
+                       asp-controller="Dashboard"
+                       asp-action="Index"
+                       class="nav-link text-white">
+
+                        Dashboard
+
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Events"
+                       asp-action="Index"
+                       class="nav-link text-white">
+
+                        Manage Events
+
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Users"
+                       asp-action="Index"
+                       class="nav-link text-white">
+
+                        Manage Users
+
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Reviews"
+                       asp-action="Index"
+                       class="nav-link text-white">
+
+                        Manage Reviews
+
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Categories"
+                       asp-action="Index"
+                       class="nav-link text-white">
+
+                        Manage Categories
+
+                    </a>
+
+                    <a asp-area="Admin"
+                       asp-controller="Venues"
+                       asp-action="Index"
+                       class="nav-link text-white">
+
+                        Manage Venues
+
+                    </a>
+
+                    <hr />
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-outline-light">
+
+                        Back to Website
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </aside>
+
+        <!-- Administrative content -->
+
+        <div class="col-lg-9 col-xl-10">
+
+            @RenderBody()
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}
