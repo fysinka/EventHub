@@ -1,0 +1,174 @@
+﻿@model IEnumerable<EventHub.Web.ViewModels.Reservation.ReservationViewModel>
+
+@{
+    ViewData["Title"] = "Моите резервации";
+}
+
+<div class="container py-4">
+
+    <h1 class="fw-bold mb-3">
+        Моите резервации
+    </h1>
+
+    <p class="text-muted mb-4">
+        Преглеждай и управлявай своите резервации.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Все още нямаш направени резервации.
+        </div>
+
+        <a asp-area=""
+           asp-controller="Event"
+           asp-action="All"
+           class="btn btn-primary">
+
+            Разгледай събитията
+
+        </a>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm h-100">
+
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl"
+                                 class="card-img-top"
+                                 alt="@item.EventTitle"
+                                 style="height: 220px; object-fit: cover;" />
+                        }
+
+                        <div class="card-body">
+
+                            <h4>@item.EventTitle</h4>
+
+                            <p class="text-muted">
+                                @item.CategoryName
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                <strong>Място:</strong>
+                                @item.VenueName
+                            </p>
+
+                            <p>
+                                <strong>Град:</strong>
+                                @item.City
+                            </p>
+
+                            <p>
+                                <strong>Адрес:</strong>
+                                @item.VenueAddress
+                            </p>
+
+                            <p>
+                                <strong>Начало (UTC):</strong>
+                                @item.StartDate.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+
+                            <p>
+                                <strong>Край (UTC):</strong>
+                                @item.EndDate.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+
+                            <p>
+                                <strong>Статус:</strong>
+
+                                @if (item.IsEventCancelled)
+                                {
+                                    <span class="badge bg-danger">
+                                        Отменено събитие
+                                    </span>
+                                }
+                                else if (item.IsCancelled)
+                                {
+                                    <span class="badge bg-danger">
+                                        Отменена резервация
+                                    </span>
+                                }
+                                else if (item.EndDate <= DateTime.UtcNow)
+                                {
+                                    <span class="badge bg-secondary">
+                                        Приключило събитие
+                                    </span>
+                                }
+                                else if (item.StartDate <= DateTime.UtcNow)
+                                {
+                                    <span class="badge bg-primary">
+                                        В процес
+                                    </span>
+                                }
+                                else if (!item.IsEventApproved)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Очаква одобрение
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Активна резервация
+                                    </span>
+                                }
+                            </p>
+
+                            <hr />
+
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                @if (item.IsEventApproved)
+                                {
+                                    <a asp-area=""
+                                       asp-controller="Event"
+                                       asp-action="Details"
+                                       asp-route-id="@item.EventId"
+                                       class="btn btn-outline-primary">
+
+                                        Детайли
+
+                                    </a>
+                                }
+
+                                @if (item.CanCancel)
+                                {
+                                    <form asp-area=""
+                                          asp-controller="Reservation"
+                                          asp-action="Cancel"
+                                          asp-route-id="@item.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Сигурни ли сте, че искате да отмените резервацията?');">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-danger">
+
+                                            Отмени резервацията
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

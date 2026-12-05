@@ -1,0 +1,261 @@
+﻿@model IEnumerable<AdminEventViewModel>
+
+@{
+    ViewData["Title"] = "Manage Events";
+}
+
+<h1 class="fw-bold">Manage Events</h1>
+
+<p class="text-muted">
+    Review, approve and manage platform events.
+</p>
+
+<div class="d-flex gap-2 flex-wrap mb-4">
+
+    <a asp-action="Index"
+       class="btn btn-outline-primary">
+        All Events
+    </a>
+
+    <a asp-action="Pending"
+       class="btn btn-outline-warning">
+        Pending Approval
+    </a>
+
+</div>
+
+<form asp-area="Admin"
+      asp-controller="Events"
+      asp-action="Index"
+      method="get"
+      class="row g-3 mb-4">
+
+    <div class="col-md-6">
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               class="form-control"
+               placeholder="Search events, organizers..." />
+
+    </div>
+
+    <div class="col-md-4">
+
+        <select name="status" class="form-select">
+
+            <option value="">All statuses</option>
+
+            @foreach (var status in new[]
+            {
+            "Pending",
+            "Approved",
+            "Upcoming",
+            "Completed",
+            "Cancelled"
+            })
+            {
+                <option value="@status"
+                        selected="@(ViewBag.Status == status)">
+
+                    @status
+
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <div class="col-md-2">
+
+        <button type="submit"
+                class="btn btn-primary w-100">
+
+            Search
+
+        </button>
+
+    </div>
+
+</form>
+
+<p>Total results: @Model.Count()</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+
+        No events found.
+
+    </div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between
+                            align-items-start flex-wrap">
+
+                    <div>
+
+                        <h4>@item.Title</h4>
+
+                        <p class="text-muted">
+
+                            @item.CategoryName |
+                            @item.City
+
+                        </p>
+
+                    </div>
+
+                    @if (item.IsCancelled)
+                    {
+                        <span class="badge bg-danger">
+                            Cancelled
+                        </span>
+                    }
+                    else if (!item.IsApproved &&
+                    item.StartDate > DateTime.UtcNow)
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Pending approval
+                        </span>
+                    }
+                    else if (!item.IsApproved)
+                    {
+                        <span class="badge bg-secondary">
+                            Expired without approval
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">
+                            @item.Status
+                        </span>
+                    }
+
+                </div>
+
+                <hr />
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <p>
+                            <strong>Organizer:</strong>
+                            @item.OrganizerName
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            @item.OrganizerEmail
+                        </p>
+
+                        <p>
+                            <strong>Venue:</strong>
+                            @item.VenueName
+                        </p>
+
+                        <p>
+                            <strong>Address:</strong>
+                            @item.VenueAddress
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <p>
+                            <strong>Start (UTC):</strong>
+                            @item.StartDate.ToString(
+                                     "dd.MM.yyyy HH:mm")
+                        </p>
+
+                        <p>
+                            <strong>End (UTC):</strong>
+                            @item.EndDate.ToString(
+                                     "dd.MM.yyyy HH:mm")
+                        </p>
+
+                        <p>
+                            <strong>Reservations:</strong>
+                            @item.ReservedSeats / @item.Capacity
+                        </p>
+
+                        <p>
+                            <strong>Available seats:</strong>
+                            @item.AvailableSeats
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <h6>Description</h6>
+
+                <p style="white-space: pre-wrap;">@item.Description</p>
+
+                <hr />
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    @if (item.IsApproved)
+                    {
+                        <a asp-area=""
+                           asp-controller="Event"
+                           asp-action="Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-primary">
+
+                            View Event
+
+                        </a>
+                    }
+
+                    @if (item.CanApprove)
+                    {
+                        <form asp-action="Approve"
+                              asp-route-id="@item.Id"
+                              method="post">
+
+                            <button type="submit"
+                                    class="btn btn-success">
+
+                                Approve Event
+
+                            </button>
+
+                        </form>
+                    }
+
+                    @if (item.CanCancel)
+                    {
+                        <form asp-action="Cancel"
+                              asp-route-id="@item.Id"
+                              method="post"
+                              onsubmit="return confirm('Cancel this event and all active reservations?');">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger">
+
+                                Cancel Event
+
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+}
