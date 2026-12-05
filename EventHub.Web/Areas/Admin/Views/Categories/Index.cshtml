@@ -1,0 +1,168 @@
+﻿@model IEnumerable<AdminCategoryViewModel>
+
+@{
+    ViewData["Title"] = "Управление на категории";
+}
+
+<div class="d-flex justify-content-between
+            align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+
+        <h1 class="fw-bold">
+            Управление на категории
+        </h1>
+
+        <p class="text-muted mb-0">
+            Управлявайте категориите на събитията.
+        </p>
+
+    </div>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+
+        + Нова категория
+
+    </a>
+
+</div>
+
+<form asp-area="Admin"
+      asp-controller="Categories"
+      asp-action="Index"
+      method="get"
+      class="row g-3 mb-4">
+
+    <div class="col-md-9">
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               class="form-control"
+               placeholder="Търсене по име на категория..." />
+
+    </div>
+
+    <div class="col-md-3">
+
+        <button type="submit"
+                class="btn btn-primary w-100">
+
+            Търсене
+
+        </button>
+
+    </div>
+
+</form>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <p class="text-muted mb-1">
+            Намерени категории
+        </p>
+
+        <h2 class="fw-bold text-primary">
+            @Model.Count()
+        </h2>
+
+    </div>
+
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+
+        Няма намерени категории.
+
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>Име на категорията</th>
+
+                    <th>Брой събития</th>
+
+                    <th>Действия</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td class="fw-semibold">
+                            @item.Name
+                        </td>
+
+                        <td>
+                            @item.EventsCount
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-outline-primary">
+
+                                    Редактиране
+
+                                </a>
+
+                                @if (item.CanDelete)
+                                {
+                                    <form asp-action="Delete"
+                                          asp-route-id="@item.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази категория?');">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+
+                                            Изтриване
+
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small
+                                                 align-self-center">
+
+                                        Използва се от събития
+
+                                    </span>
+                                }
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+}
