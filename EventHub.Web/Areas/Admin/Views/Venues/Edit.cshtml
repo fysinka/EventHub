@@ -1,0 +1,63 @@
+﻿@model AdminVenueFormViewModel
+
+@{
+    ViewData["Title"] = "Редактиране на място";
+}
+
+<h1 class="fw-bold">
+    Редактиране на място
+</h1>
+
+<p class="text-muted">
+
+    Актуализирайте информацията за мястото.
+
+</p>
+
+<div class="alert alert-info">
+
+    Ако към мястото има свързани събития,
+    промяната на града и адреса не е позволена.
+
+</div>
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body">
+
+        <form asp-area="Admin"
+              asp-controller="Venues"
+              asp-action="Edit"
+              asp-route-id="@ViewBag.VenueId"
+              method="post">
+
+            <partial name="_VenueFormPartial"
+                     model="Model" />
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Запази промените
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Отказ
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

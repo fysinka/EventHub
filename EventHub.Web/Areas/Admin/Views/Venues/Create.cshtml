@@ -1,0 +1,56 @@
+﻿@model AdminVenueFormViewModel
+
+@{
+    ViewData["Title"] = "Ново място";
+}
+
+<h1 class="fw-bold">
+    Добавяне на място
+</h1>
+
+<p class="text-muted">
+
+    Добавете ново място за провеждане
+    на събития.
+
+</p>
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body">
+
+        <form asp-area="Admin"
+              asp-controller="Venues"
+              asp-action="Create"
+              method="post">
+
+            <partial name="_VenueFormPartial"
+                     model="Model" />
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Добави място
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Отказ
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

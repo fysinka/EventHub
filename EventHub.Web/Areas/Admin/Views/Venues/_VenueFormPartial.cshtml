@@ -1,0 +1,89 @@
+﻿@model AdminVenueFormViewModel
+
+<div asp-validation-summary="All"
+     class="text-danger mb-3">
+</div>
+
+<!-- Име на мястото -->
+
+<div class="mb-3">
+
+    <label asp-for="Name"
+           class="form-label fw-semibold">
+
+        Име на мястото
+
+    </label>
+
+    <input asp-for="Name"
+           class="form-control"
+           placeholder="Например: Младежки център"
+           minlength="3"
+           maxlength="100"
+           required />
+
+    <span asp-validation-for="Name"
+          class="text-danger">
+    </span>
+
+    <div class="form-text">
+        Между 3 и 100 символа.
+    </div>
+
+</div>
+
+<!-- Град -->
+
+<div class="mb-3">
+
+    <label asp-for="City"
+           class="form-label fw-semibold">
+
+        Град
+
+    </label>
+
+    <input asp-for="City"
+           class="form-control"
+           placeholder="Например: София"
+           minlength="2"
+           maxlength="100"
+           required />
+
+    <span asp-validation-for="City"
+          class="text-danger">
+    </span>
+
+    <div class="form-text">
+        Между 2 и 100 символа.
+    </div>
+
+</div>
+
+<!-- Адрес -->
+
+<div class="mb-3">
+
+    <label asp-for="Address"
+           class="form-label fw-semibold">
+
+        Адрес
+
+    </label>
+
+    <input asp-for="Address"
+           class="form-control"
+           placeholder="Например: ул. Примерна 15"
+           minlength="5"
+           maxlength="200"
+           required />
+
+    <span asp-validation-for="Address"
+          class="text-danger">
+    </span>
+
+    <div class="form-text">
+        Между 5 и 200 символа.
+    </div>
+
+</div>
