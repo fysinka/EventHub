@@ -1,0 +1,131 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Личен профил";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<h3 class="fw-bold mb-2">
+
+    Лична информация
+
+</h3>
+
+<p class="text-muted mb-4">
+
+    Преглеждайте и актуализирайте
+    информацията в своя профил.
+
+</p>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<form id="profile-form" method="post">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3"
+         role="alert">
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+
+            <label asp-for="Input.FirstName"
+                   class="form-label fw-semibold">
+            </label>
+
+            <input asp-for="Input.FirstName"
+                   class="form-control"
+                   placeholder="Въведете име"
+                   autocomplete="given-name" />
+
+            <span asp-validation-for="Input.FirstName"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label asp-for="Input.LastName"
+                   class="form-label fw-semibold">
+            </label>
+
+            <input asp-for="Input.LastName"
+                   class="form-control"
+                   placeholder="Въведете фамилия"
+                   autocomplete="family-name" />
+
+            <span asp-validation-for="Input.LastName"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+        <div class="col-12">
+
+            <label asp-for="Username"
+                   class="form-label fw-semibold">
+
+                Потребителско име
+
+            </label>
+
+            <input asp-for="Username"
+                   class="form-control"
+                   disabled />
+
+            <div class="form-text">
+
+                Потребителското име не може да бъде
+                променено от тази страница.
+
+            </div>
+
+        </div>
+
+        <div class="col-12">
+
+            <label asp-for="Input.PhoneNumber"
+                   class="form-label fw-semibold">
+            </label>
+
+            <input asp-for="Input.PhoneNumber"
+                   class="form-control"
+                   placeholder="Въведете телефонен номер"
+                   autocomplete="tel"
+                   type="tel" />
+
+            <span asp-validation-for="Input.PhoneNumber"
+                  class="text-danger">
+            </span>
+
+            <div class="form-text">
+
+                Телефонният номер не е задължителен.
+
+            </div>
+
+        </div>
+
+        <div class="col-12 mt-4">
+
+            <button id="update-profile-button"
+                    type="submit"
+                    class="btn btn-primary px-4">
+
+                Запази промените
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

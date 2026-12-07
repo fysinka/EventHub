@@ -1,0 +1,111 @@
+﻿@page
+@model DeletePersonalDataModel
+
+@{
+    ViewData["Title"] = "Изтриване на профила";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h3 class="fw-bold text-danger mb-3">
+
+    Изтриване на профила
+
+</h3>
+
+<div class="alert alert-danger">
+
+    <h5 class="fw-bold">
+
+        Това действие е необратимо!
+
+    </h5>
+
+    <p class="mb-0">
+
+        След изтриването няма да можете
+        да възстановите своя потребителски профил.
+
+    </p>
+
+</div>
+
+@if (!Model.CanDeleteAccount)
+{
+    <div class="alert alert-warning">
+
+        <strong>Профилът не може да бъде изтрит.</strong>
+
+        <p class="mt-2 mb-0">
+
+            @Model.DeleteRestrictionMessage
+
+        </p>
+
+    </div>
+}
+else
+{
+    <form id="delete-user"
+          method="post"
+          onsubmit="return confirm('Потвърждавате ли окончателното изтриване на профила?');">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"
+             role="alert">
+        </div>
+
+        @if (Model.RequirePassword)
+        {
+            <div class="mb-3">
+
+                <label asp-for="Input.Password"
+                       class="form-label fw-semibold">
+                </label>
+
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       placeholder="Въведете настоящата парола" />
+
+                <span asp-validation-for="Input.Password"
+                      class="text-danger">
+                </span>
+
+            </div>
+        }
+
+        <div class="form-check mb-4">
+
+            <input asp-for="Input.ConfirmDeletion"
+                   class="form-check-input" />
+
+            <label asp-for="Input.ConfirmDeletion"
+                   class="form-check-label">
+            </label>
+
+            <span asp-validation-for="Input.ConfirmDeletion"
+                  class="text-danger d-block">
+            </span>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-danger">
+
+            Изтрий профила окончателно
+
+        </button>
+
+    </form>
+}
+
+<a asp-page="./PersonalData"
+   class="btn btn-outline-secondary mt-4">
+
+    ← Назад към личните данни
+
+</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

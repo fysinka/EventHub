@@ -1,0 +1,98 @@
+﻿@page
+@model PersonalDataModel
+
+@{
+    ViewData["Title"] = "Лични данни";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h3 class="fw-bold mb-2">
+
+    Лични данни
+
+</h3>
+
+<p class="text-muted mb-4">
+
+    Управлявайте личната информация,
+    свързана с вашия профил в EventHub.
+
+</p>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold">
+
+            Изтегляне на личните данни
+
+        </h5>
+
+        <p class="text-muted">
+
+            Можете да изтеглите личните данни,
+            съхранявани във вашия Identity профил.
+
+        </p>
+
+        <form id="download-data"
+              asp-page="./DownloadPersonalData"
+              method="post">
+
+            <button type="submit"
+                    class="btn btn-outline-primary">
+
+                Изтегли личните данни
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card border-danger">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold text-danger">
+
+            Изтриване на профила
+
+        </h5>
+
+        <p class="text-muted">
+
+            Можете да заявите окончателно
+            изтриване на своя потребителски профил.
+
+        </p>
+
+        <div class="alert alert-warning">
+
+            <strong>Внимание!</strong>
+
+            <p class="mb-0">
+
+                Изтриването е необратимо.
+                Профили със свързани събития,
+                резервации или отзиви не могат
+                да бъдат изтрити автоматично.
+
+            </p>
+
+        </div>
+
+        <a id="delete"
+           asp-page="./DeletePersonalData"
+           class="btn btn-outline-danger">
+
+            Изтрий профила
+
+        </a>
+
+    </div>
+
+</div>

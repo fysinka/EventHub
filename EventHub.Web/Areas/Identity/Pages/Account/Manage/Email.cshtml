@@ -1,0 +1,160 @@
+﻿@page
+@model EmailModel
+
+@{
+    ViewData["Title"] = "Управление на имейл адреса";
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<h3 class="fw-bold mb-2">
+
+    Управление на имейл адреса
+
+</h3>
+
+<p class="text-muted mb-4">
+
+    Преглеждайте и актуализирайте
+    имейл адреса, свързан с вашия профил.
+
+</p>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<div class="row g-4">
+
+    <div class="col-lg-7">
+
+        <div class="mb-4">
+
+            <label asp-for="Email"
+                   class="form-label fw-semibold">
+
+                Настоящ имейл адрес
+
+            </label>
+
+            <input asp-for="Email"
+                   class="form-control"
+                   disabled />
+
+            @if (Model.IsEmailConfirmed)
+            {
+                <div class="mt-2">
+
+                    <span class="badge bg-success">
+
+                        ✓ Потвърден имейл
+
+                    </span>
+
+                </div>
+            }
+            else
+            {
+                <div class="mt-2 mb-3">
+
+                    <span class="badge bg-warning text-dark">
+
+                        Непотвърден имейл
+
+                    </span>
+
+                </div>
+
+                <form method="post"
+                      asp-page-handler="SendVerificationEmail">
+
+                    <button id="email-verification"
+                            type="submit"
+                            class="btn btn-outline-primary btn-sm">
+
+                        Изпрати имейл за потвърждение
+
+                    </button>
+
+                </form>
+            }
+
+        </div>
+
+        <hr />
+
+        <form id="email-form"
+              method="post"
+              asp-page-handler="ChangeEmail">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"
+                 role="alert">
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Input.NewEmail"
+                       class="form-label fw-semibold">
+                </label>
+
+                <input asp-for="Input.NewEmail"
+                       class="form-control"
+                       autocomplete="email"
+                       aria-required="true"
+                       placeholder="Въведете нов имейл адрес" />
+
+                <span asp-validation-for="Input.NewEmail"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <button id="change-email-button"
+                    type="submit"
+                    class="btn btn-primary px-4">
+
+                Заяви промяна на имейла
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="col-lg-5">
+
+        <div class="card bg-light border-0">
+
+            <div class="card-body">
+
+                <h6 class="fw-bold mb-3">
+
+                    Сигурност на профила
+
+                </h6>
+
+                <p class="small text-muted">
+
+                    Имейл адресът се използва за
+                    идентифициране на вашия профил
+                    и възстановяване на достъпа до него.
+
+                </p>
+
+                <p class="small text-muted mb-0">
+
+                    При заявка за промяна на имейла
+                    е необходимо да потвърдите новия
+                    адрес чрез специален линк.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

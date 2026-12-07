@@ -1,0 +1,68 @@
+﻿@{
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout)
+        && parentLayout != null)
+    {
+        Layout = parentLayout.ToString();
+    }
+    else
+    {
+        Layout = "/Areas/Identity/Pages/_Layout.cshtml";
+    }
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            Моят профил
+        </h1>
+
+        <p class="text-muted">
+            Управлявайте личната си информация,
+            настройките и сигурността на своя профил.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4 col-lg-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="fw-bold mb-3">
+                        Настройки на профила
+                    </h6>
+
+                    <partial name="_ManageNav" />
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-8 col-lg-9">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    @RenderBody()
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

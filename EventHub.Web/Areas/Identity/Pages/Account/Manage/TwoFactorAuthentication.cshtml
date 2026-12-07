@@ -1,0 +1,269 @@
+﻿@page
+@using Microsoft.AspNetCore.Http.Features
+@model TwoFactorAuthenticationModel
+
+@{
+    ViewData["Title"] = "Двуфакторна защита";
+    ViewData["ActivePage"] =
+        ManageNavPages.TwoFactorAuthentication;
+
+    var consentFeature =
+        HttpContext.Features.Get<ITrackingConsentFeature>();
+}
+
+<h3 class="fw-bold mb-2">
+
+    Двуфакторна защита (2FA)
+
+</h3>
+
+<p class="text-muted mb-4">
+
+    Добавете допълнително ниво на сигурност
+    към своя потребителски профил.
+
+</p>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+@if (consentFeature?.CanTrack ?? true)
+{
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between
+                        align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <h5 class="fw-bold">
+
+                        Състояние на защитата
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        Допълнителна проверка при вход в профила.
+
+                    </p>
+
+                </div>
+
+                @if (Model.Is2faEnabled)
+                {
+                    <span class="badge bg-success">
+
+                        Активирана
+
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">
+
+                        Неактивирана
+
+                    </span>
+                }
+
+            </div>
+
+            @if (!Model.Is2faEnabled)
+            {
+                <div class="alert alert-info mt-4 mb-0">
+
+                    Двуфакторната защита изисква
+                    допълнителен код при вход,
+                    което повишава сигурността на профила.
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    @if (Model.Is2faEnabled)
+    {
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-3">
+
+                    Кодове за възстановяване
+
+                </h5>
+
+                <p class="text-muted">
+
+                    Използвайте резервните кодове,
+                    ако загубите достъп до приложението
+                    за удостоверяване.
+
+                </p>
+
+                <h2 class="fw-bold">
+
+                    @Model.RecoveryCodesLeft
+
+                </h2>
+
+                <p class="text-muted">
+
+                    Оставащи кодове за възстановяване
+
+                </p>
+
+                @if (Model.RecoveryCodesLeft == 0)
+                {
+                    <div class="alert alert-danger">
+
+                        Нямате останали кодове за
+                        възстановяване. Генерирайте нови.
+
+                    </div>
+                }
+                else if (Model.RecoveryCodesLeft <= 3)
+                {
+                    <div class="alert alert-warning">
+
+                        Разполагате с малко резервни кодове.
+                        Препоръчително е да генерирате нови.
+
+                    </div>
+                }
+
+                <a asp-page="./GenerateRecoveryCodes"
+                   class="btn btn-outline-primary">
+
+                    Генерирай нови резервни кодове
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-3">
+
+                    Управление на защитата
+
+                </h5>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    @if (Model.IsMachineRemembered)
+                    {
+                        <form method="post">
+
+                            <button type="submit"
+                                    class="btn btn-outline-secondary">
+
+                                Забрави този браузър
+
+                            </button>
+
+                        </form>
+                    }
+
+                    <a asp-page="./Disable2fa"
+                       class="btn btn-outline-danger">
+
+                        Изключи двуфакторната защита
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold">
+
+                Приложение за удостоверяване
+
+            </h5>
+
+            <p class="text-muted">
+
+                Използвайте приложение като Microsoft
+                Authenticator или Google Authenticator,
+                за да генерирате еднократни кодове
+                за сигурност.
+
+            </p>
+
+            <div class="d-flex gap-2 flex-wrap">
+
+                @if (!Model.HasAuthenticator)
+                {
+                    <a id="enable-authenticator"
+                       asp-page="./EnableAuthenticator"
+                       class="btn btn-primary">
+
+                        Добави приложение
+
+                    </a>
+                }
+                else
+                {
+                    <a id="enable-authenticator"
+                       asp-page="./EnableAuthenticator"
+                       class="btn btn-primary">
+
+                        Настрой приложението
+
+                    </a>
+
+                    <a id="reset-authenticator"
+                       asp-page="./ResetAuthenticator"
+                       class="btn btn-outline-danger">
+
+                        Нулирай приложението
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+
+        <strong>
+
+            Не са приети настройките за поверителност.
+
+        </strong>
+
+        <p class="mb-0 mt-2">
+
+            Необходимо е да приемете съответните
+            настройки за поверителност и бисквитки,
+            преди да активирате двуфакторната защита.
+
+        </p>
+
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
