@@ -36,19 +36,23 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
 
         [TempData]
         public string? ErrorMessage { get; set; }
+
         public class InputModel
         {
-
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessage = "Имейл адресът е задължителен.")]
+            [EmailAddress(ErrorMessage = "Въведете валиден имейл адрес.")]
+            [Display(Name = "Имейл адрес")]
             public string Email { get; set; } = string.Empty;
-            [Required]
+
+            [Required(ErrorMessage = "Паролата е задължителна.")]
             [DataType(DataType.Password)]
+            [Display(Name = "Парола")]
             public string Password { get; set; } = string.Empty;
 
-            [Display(Name = "Remember me?")]
+            [Display(Name = "Запомни ме")]
             public bool RememberMe { get; set; }
         }
+
 
         public async Task OnGetAsync(string? returnUrl = null)
         {
@@ -91,7 +95,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    ModelState.AddModelError(string.Empty,"Невалиден имейл адрес или парола.");
                     return Page();
                 }
             }

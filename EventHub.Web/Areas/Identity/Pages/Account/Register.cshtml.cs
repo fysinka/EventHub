@@ -57,40 +57,43 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
+            [Required(ErrorMessage = "Името е задължително.")]
             [StringLength(
                 FirstNameMaxLength,
-                MinimumLength = FirstNameMinLength)]
-            [Display(Name = "First name")]
+                MinimumLength = FirstNameMinLength,
+                ErrorMessage = "Името трябва да съдържа между {2} и {1} символа.")]
+            [Display(Name = "Име")]
             public string FirstName { get; set; } = string.Empty;
 
-            [Required]
+            [Required(ErrorMessage = "Фамилията е задължителна.")]
             [StringLength(
                 LastNameMaxLength,
-                MinimumLength = LastNameMinLength)]
-            [Display(Name = "Last name")]
+                MinimumLength = LastNameMinLength,
+                ErrorMessage = "Фамилията трябва да съдържа между {2} и {1} символа.")]
+            [Display(Name = "Фамилия")]
             public string LastName { get; set; } = string.Empty;
 
-            [Required]
-            [EmailAddress]
-            [Display(Name = "Email")]
+            [Required(ErrorMessage = "Имейл адресът е задължителен.")]
+            [EmailAddress(
+                ErrorMessage = "Въведете валиден имейл адрес.")]
+            [Display(Name = "Имейл адрес")]
             public string Email { get; set; } = string.Empty;
 
-            [Required]
+            [Required(ErrorMessage = "Паролата е задължителна.")]
             [StringLength(
                 100,
                 MinimumLength = 8,
-                ErrorMessage = "The {0} must be between {2} and {1} characters long.")]
+                ErrorMessage = "Паролата трябва да съдържа между {2} и {1} символа.")]
             [DataType(DataType.Password)]
-            [Display(Name = "Password")]
+            [Display(Name = "Парола")]
             public string Password { get; set; } = string.Empty;
 
-            [Required]
+            [Required(ErrorMessage = "Потвърдете паролата.")]
             [DataType(DataType.Password)]
-            [Display(Name = "Confirm password")]
+            [Display(Name = "Потвърди паролата")]
             [Compare(
                 nameof(Password),
-                ErrorMessage = "The passwords do not match.")]
+                ErrorMessage = "Въведените пароли не съвпадат.")]
             public string ConfirmPassword { get; set; } = string.Empty;
         }
 
@@ -129,14 +132,14 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
             {
                 ModelState.AddModelError(
                     "Input.FirstName",
-                    "Please enter a valid first name.");
+                    "Моля, въведете валидно име.");
             }
 
             if (Input.LastName.Length < LastNameMinLength)
             {
                 ModelState.AddModelError(
                     "Input.LastName",
-                    "Please enter a valid last name.");
+                    "Моля, въведете валидна фамилия.");
             }
 
             if (!ModelState.IsValid)
@@ -189,7 +192,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
 
                     ModelState.AddModelError(
                         string.Empty,
-                        "Registration could not be completed. Please try again.");
+                        "Регистрацията не можа да бъде завършена. Моля, опитайте отново.");
 
                     return Page();
                 }
@@ -226,10 +229,11 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
 
                 await _emailSender.SendEmailAsync(
                     Input.Email,
-                    "Confirm your email",
-                    $"Please confirm your account by " +
+                    "Потвърдете своя имейл адрес – EventHub",
+                    "Благодарим ви, че се регистрирахте в EventHub! " +
+                    "За да потвърдите своя профил, " +
                     $"<a href='{HtmlEncoder.Default.Encode(callbackUrl!)}'>" +
-                    "clicking here</a>.");
+                    "натиснете тук</a>.");
 
                 return RedirectToPage(
                     "RegisterConfirmation",

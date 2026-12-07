@@ -7,6 +7,7 @@ using EventHub.Services.Interfaces;
 using EventHub.Services.Implementations;
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
+using EventHub.Web.Infrastructure;
 
 namespace EventHub.Web;
 
@@ -64,7 +65,8 @@ public class Program
                 TimeSpan.FromMinutes(5);
         })
         .AddRoles<IdentityRole>()
-        .AddEntityFrameworkStores<ApplicationDbContext>();
+        .AddEntityFrameworkStores<ApplicationDbContext>()
+        .AddErrorDescriber<BulgarianIdentityErrorDescriber>();
 
         builder.Services.AddControllersWithViews();
         builder.Services.AddRazorPages();
