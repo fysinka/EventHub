@@ -1,160 +1,85 @@
-﻿@model EventHub.Web.ViewModels.Home.HomeIndexViewModel
+﻿@using EventHub.Web.ViewModels.Home
+
+@model HomeIndexViewModel
 
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Начало";
+
+    var bulgarianTimeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
 }
 
 <div class="container py-4">
 
-    <!-- Hero section -->
-
     <section class="bg-dark text-white rounded-3
-                    p-5 mb-5">
+                    p-4 p-md-5 mb-5">
 
-        <p class="text-uppercase text-info">
-            Discover. Connect. Experience.
-        </p>
+        <div class="py-4">
 
-        <h1 class="display-4 fw-bold">
+            <p class="text-uppercase text-white-50 fw-semibold">
 
-            Your next great experience starts here.
+                Откривай. Общувай. Преживявай.
 
-        </h1>
+            </p>
 
-        <p class="lead">
+            <h1 class="display-4 fw-bold mb-3">
 
-            Discover exciting events, meet new people
-            and create unforgettable memories
-            with EventHub.
+                Следващото ти преживяване
+                започва тук.
 
-        </p>
+            </h1>
 
-        <div class="d-flex gap-3 flex-wrap mt-4">
+            <p class="lead mb-4">
 
-            <a asp-controller="Event"
-               asp-action="All"
-               class="btn btn-primary btn-lg">
+                Открий интересни събития,
+                резервирай своето място и
+                създай незабравими спомени.
 
-                Explore Events
+            </p>
 
-            </a>
+            <div class="d-flex gap-3 flex-wrap">
 
-            @if (User.Identity?.IsAuthenticated != true)
-            {
-                <a asp-area="Identity"
-                   asp-page="/Account/Register"
-                   class="btn btn-outline-light btn-lg">
+                <a asp-area=""
+                   asp-controller="Event"
+                   asp-action="All"
+                   class="btn btn-primary btn-lg">
 
-                    Join EventHub
+                    Разгледай събитията
 
                 </a>
-            }
-            else if (User.IsInRole("Organizer"))
-            {
-                <a asp-controller="Event"
-                   asp-action="Create"
-                   class="btn btn-outline-light btn-lg">
 
-                    Create an Event
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Register"
+                       class="btn btn-outline-light btn-lg">
 
-                </a>
-            }
-            else
-            {
-                <a asp-controller="Reservation"
-                   asp-action="Mine"
-                   class="btn btn-outline-light btn-lg">
+                        Регистрирай се
 
-                    My Reservations
+                    </a>
+                }
+                else if (User.IsInRole("Organizer"))
+                {
+                    <a asp-area=""
+                       asp-controller="Event"
+                       asp-action="Create"
+                       class="btn btn-outline-light btn-lg">
 
-                </a>
-            }
+                        Създай събитие
 
-        </div>
+                    </a>
+                }
+                else
+                {
+                    <a asp-area=""
+                       asp-controller="Reservation"
+                       asp-action="Mine"
+                       class="btn btn-outline-light btn-lg">
 
-    </section>
+                        Моите резервации
 
-    <!-- Statistics -->
-
-    <section class="mb-5">
-
-        <div class="row g-3">
-
-            <div class="col-md-4">
-
-                <div class="card text-center
-                            shadow-sm h-100">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="display-5
-                                   fw-bold text-primary">
-
-                            @Model.TotalUpcomingEvents
-
-                        </h2>
-
-                        <p class="text-muted mb-0">
-
-                            Upcoming Events
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card text-center
-                            shadow-sm h-100">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="display-5
-                                   fw-bold text-primary">
-
-                            @Model.TotalCategories
-
-                        </h2>
-
-                        <p class="text-muted mb-0">
-
-                            Event Categories
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="card text-center
-                            shadow-sm h-100">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="display-5
-                                   fw-bold text-primary">
-
-                            @Model.TotalCities
-
-                        </h2>
-
-                        <p class="text-muted mb-0">
-
-                            Cities
-
-                        </p>
-
-                    </div>
-
-                </div>
+                    </a>
+                }
 
             </div>
 
@@ -162,20 +87,113 @@
 
     </section>
 
-    <!-- Upcoming events -->
+    <!-- Статистики -->
+
+    <section class="row g-3 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h2 class="display-5 fw-bold text-primary">
+
+                        @Model.TotalUpcomingEvents
+
+                    </h2>
+
+                    <p class="text-muted mb-0">
+
+                        Предстоящи събития
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h2 class="display-5 fw-bold text-primary">
+
+                        @Model.TotalCategories
+
+                    </h2>
+
+                    <p class="text-muted mb-0">
+
+                        Категории
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h2 class="display-5 fw-bold text-primary">
+
+                        @Model.TotalCities
+
+                    </h2>
+
+                    <p class="text-muted mb-0">
+
+                        Градове
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Предстоящи събития -->
 
     <section class="mb-5">
 
         <div class="d-flex justify-content-between
-                    align-items-center mb-3">
+                    align-items-center flex-wrap gap-3 mb-4">
 
-            <h2>Upcoming Events</h2>
+            <div>
 
-            <a asp-controller="Event"
+                <h2 class="fw-bold">
+
+                    Предстоящи събития
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Намери своето следващо преживяване.
+
+                </p>
+
+            </div>
+
+            <a asp-area=""
+               asp-controller="Event"
                asp-action="All"
                class="btn btn-outline-primary">
 
-                View All Events
+                Всички събития →
 
             </a>
 
@@ -185,8 +203,8 @@
         {
             <div class="alert alert-info">
 
-                There are no upcoming events yet.
-                Check back soon!
+                В момента няма предстоящи събития.
+                Провери отново скоро.
 
             </div>
         }
@@ -196,9 +214,17 @@
 
                 @foreach (var item in Model.UpcomingEvents)
                 {
+                    var localStartDate =
+                    TimeZoneInfo.ConvertTimeFromUtc(
+                    DateTime.SpecifyKind(
+                    item.StartDate,
+                    DateTimeKind.Utc),
+                    bulgarianTimeZone);
+
                     <div class="col-md-6 col-lg-4">
 
-                        <div class="card h-100 shadow-sm">
+                        <div class="card shadow-sm h-100
+                                    overflow-hidden">
 
                             @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                             {
@@ -206,44 +232,75 @@
                                      alt="@item.Title"
                                      class="card-img-top"
                                      loading="lazy"
-                                     style="height: 200px; object-fit: cover;" />
+                                     style="height: 210px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="bg-dark text-white
+                                            d-flex align-items-center
+                                            justify-content-center"
+                                     style="height: 210px;">
+
+                                    <span class="fs-2 fw-bold">
+
+                                        EventHub
+
+                                    </span>
+
+                                </div>
                             }
 
-                            <div class="card-body">
+                            <div class="card-body d-flex flex-column">
 
-                                <span class="badge
-                                             bg-primary mb-2">
+                                <p>
 
-                                    @item.CategoryName
+                                    <span class="badge bg-primary">
 
-                                </span>
+                                        @item.CategoryName
+
+                                    </span>
+
+                                </p>
 
                                 <h4>@item.Title</h4>
 
                                 <p class="text-muted">
 
-                                    @item.VenueName,
-                                    @item.City
+                                    @localStartDate.ToString("dd.MM.yyyy HH:mm") ч.
 
                                 </p>
 
                                 <p>
-                                    Available seats:
-                                    @item.AvailableSeats
+
+                                    @item.VenueName, @item.City
+
                                 </p>
 
-                                <p>
-                                    Rating:
-                                    @item.AverageRating.ToString("F1")
-                                    / 5
-                                </p>
+                                @if (item.IsSoldOut)
+                                {
+                                    <p class="text-danger fw-semibold">
 
-                                <a asp-controller="Event"
+                                        Няма свободни места
+
+                                    </p>
+                                }
+                                else
+                                {
+                                    <p class="text-success fw-semibold">
+
+                                        Свободни места:
+                                        @item.AvailableSeats
+
+                                    </p>
+                                }
+
+                                <a asp-area=""
+                                   asp-controller="Event"
                                    asp-action="Details"
                                    asp-route-id="@item.Id"
-                                   class="btn btn-outline-primary w-100">
+                                   class="btn btn-primary mt-auto">
 
-                                    View Details
+                                    Виж детайли
 
                                 </a>
 
@@ -259,15 +316,21 @@
 
     </section>
 
-    <!-- Categories -->
+    <!-- Категории -->
 
     <section class="mb-5">
 
-        <h2 class="mb-3">
+        <h2 class="fw-bold mb-2">
 
-            Explore by Category
+            Разгледай по категории
 
         </h2>
+
+        <p class="text-muted mb-4">
+
+            Избери събития според интересите си.
+
+        </p>
 
         <div class="row g-3">
 
@@ -275,23 +338,20 @@
             {
                 <div class="col-6 col-md-4 col-lg-3">
 
-                    <a asp-controller="Event"
+                    <a asp-area=""
+                       asp-controller="Event"
                        asp-action="All"
                        asp-route-CategoryId="@category.Id"
-                       class="text-decoration-none">
+                       class="card shadow-sm h-100
+                              text-decoration-none text-dark">
 
-                        <div class="card text-center
-                                    shadow-sm h-100">
+                        <div class="card-body text-center p-4">
 
-                            <div class="card-body p-4">
+                            <h5 class="mb-0">
 
-                                <h5 class="mb-0">
+                                @category.Name
 
-                                    @category.Name
-
-                                </h5>
-
-                            </div>
+                            </h5>
 
                         </div>
 
@@ -304,24 +364,31 @@
 
     </section>
 
-    <!-- Cities -->
+    <!-- Градове -->
 
     <section class="mb-5">
 
-        <h2 class="mb-3">
+        <h2 class="fw-bold">
 
-            Explore by City
+            Събития по градове
 
         </h2>
+
+        <p class="text-muted">
+
+            Открий какво се случва в твоя град.
+
+        </p>
 
         <div class="d-flex gap-2 flex-wrap">
 
             @foreach (var city in Model.Cities)
             {
-                <a asp-controller="Event"
+                <a asp-area=""
+                   asp-controller="Event"
                    asp-action="All"
                    asp-route-City="@city"
-                   class="btn btn-outline-secondary">
+                   class="btn btn-outline-primary">
 
                     @city
 

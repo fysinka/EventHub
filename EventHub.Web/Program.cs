@@ -5,6 +5,8 @@ using EventHub.Data;
 using EventHub.Data.Models;
 using EventHub.Services.Interfaces;
 using EventHub.Services.Implementations;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 
 namespace EventHub.Web;
 
@@ -13,6 +15,26 @@ public class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        var bulgarianCulture = new CultureInfo("bg-BG");
+
+        CultureInfo.DefaultThreadCurrentCulture = bulgarianCulture;
+        CultureInfo.DefaultThreadCurrentUICulture = bulgarianCulture;
+
+        builder.Services.Configure<RequestLocalizationOptions>(options =>
+        {
+            options.DefaultRequestCulture = new RequestCulture("bg-BG");
+
+            options.SupportedCultures = new List<CultureInfo>
+    {
+        bulgarianCulture
+    };
+
+            options.SupportedUICultures = new List<CultureInfo>
+    {
+        bulgarianCulture
+    };
+        });
 
         var connectionString = builder.Configuration
             .GetConnectionString("DefaultConnection")
@@ -56,6 +78,7 @@ public class Program
         builder.Services.AddScoped<IAdminService, AdminService>();
 
         var app = builder.Build();
+        app.UseRequestLocalization();
 
 
         using (var scope = app.Services.CreateScope())

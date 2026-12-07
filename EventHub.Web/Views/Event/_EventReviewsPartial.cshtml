@@ -1,6 +1,7 @@
-﻿@using EventHub.Web.ViewModels.Review
+﻿@using EventHub.Web.ViewModels.Event
+@using EventHub.Web.ViewModels.Review
 
-@model EventHub.Web.ViewModels.Event.EventDetailsViewModel
+@model EventDetailsViewModel
 
 @{
     var reviews =
@@ -8,23 +9,27 @@
         ?? Enumerable.Empty<ReviewViewModel>();
 
     bool canReview = ViewBag.CanReview is true;
+
+    var bulgarianTimeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
 }
 
 <section class="mt-5">
 
     <div class="d-flex justify-content-between
-                align-items-center flex-wrap mb-3">
+                align-items-center flex-wrap gap-3 mb-4">
 
         <div>
 
-            <h3>Event Reviews</h3>
+            <h2 class="fw-bold">
 
-            <p class="text-muted">
+                Оценки и отзиви
 
-                Average rating:
-                @Model.AverageRating.ToString("F1") / 5
+            </h2>
 
-                (@Model.ReviewCount reviews)
+            <p class="text-muted mb-0">
+
+                Виж мненията на участниците в събитието.
 
             </p>
 
@@ -32,23 +37,74 @@
 
         @if (canReview)
         {
-            <a asp-controller="Review"
+            <a asp-area=""
+               asp-controller="Review"
                asp-action="Create"
                asp-route-id="@Model.Id"
                class="btn btn-primary">
 
-                Write a Review
+                + Напиши отзив
 
             </a>
         }
 
     </div>
 
+    @if (Model.ReviewCount > 0)
+    {
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <h2 class="text-warning fw-bold">
+
+                    ★ @Model.AverageRating.ToString("F1") / 5
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Средна оценка от
+                    @Model.ReviewCount отзива.
+
+                </p>
+
+            </div>
+
+        </div>
+    }
+
     @if (!reviews.Any())
     {
-        <div class="alert alert-info">
+        <div class="card shadow-sm">
 
-            No reviews have been published yet.
+            <div class="card-body text-center py-5">
+
+                <div class="text-warning display-5 mb-3">
+
+                    ☆☆☆☆☆
+
+                </div>
+
+                <h5>
+
+                    Все още няма публикувани отзиви.
+
+                </h5>
+
+                @if (!Model.HasEnded &&
+               !Model.IsCancelled)
+                {
+                    <p class="text-muted mb-0">
+
+                        Участниците могат да оставят
+                        отзив след приключването
+                        на събитието.
+
+                    </p>
+                }
+
+            </div>
 
         </div>
     }
@@ -56,67 +112,92 @@
     {
         @foreach (var review in reviews)
         {
+            var localCreatedOn =
+            TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(
+            review.CreatedOn,
+            DateTimeKind.Utc),
+            bulgarianTimeZone);
+
             <div class="card shadow-sm mb-3">
 
-                <div class="card-body">
+                <div class="card-body p-4">
 
                     <div class="d-flex justify-content-between
-                                align-items-center">
+                                align-items-start flex-wrap gap-2">
 
-                        <strong>@review.UserName</strong>
+                        <div>
 
-                        <div class="text-warning fs-5">
+                            <h5 class="fw-bold">
+
+                                @review.UserName
+
+                            </h5>
+
+                            <p class="text-muted small">
+
+                                @localCreatedOn.ToString(
+                                         "dd.MM.yyyy HH:mm") ч.
+
+                                @if (review.IsEdited)
+                                {
+                                    <span> · Редактирано</span>
+                                }
+
+                            </p>
+
+                        </div>
+
+                        <div class="text-warning fs-4">
 
                             @for (int i = 1; i <= 5; i++)
                             {
-                                <span>
-                                    @(i <= review.Rating ? "★" : "☆")
-                                </span>
+                                if (i <= review.Rating)
+                                {
+                                    <span>★</span>
+                                }
+                                else
+                                {
+                                    <span>☆</span>
+                                }
                             }
 
                         </div>
 
                     </div>
 
-                    <p class="text-muted small">
-
-                        @review.CreatedOn.ToString(
-                                 "dd.MM.yyyy")
-
-                        @if (review.IsEdited)
-                        {
-                            <span> | Edited</span>
-                        }
-
-                    </p>
-
-                    <p style="white-space: pre-wrap;">@review.Comment</p>
+                    <p style="white-space: pre-wrap;
+                              overflow-wrap: anywhere;">@review.Comment</p>
 
                     @if (review.IsOwner)
                     {
-                        <div class="d-flex gap-2">
+                        <hr />
 
-                            <a asp-controller="Review"
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <a asp-area=""
+                               asp-controller="Review"
                                asp-action="Edit"
                                asp-route-id="@review.Id"
                                class="btn btn-sm
-                                      btn-outline-secondary">
+                                      btn-outline-primary">
 
-                                Edit
+                                Редактирай
 
                             </a>
 
-                            <form asp-controller="Review"
+                            <form asp-area=""
+                                  asp-controller="Review"
                                   asp-action="Delete"
                                   asp-route-id="@review.Id"
                                   method="post"
-                                  onsubmit="return confirm('Delete this review?');">
+                                  onsubmit="return confirm('Сигурни ли сте, че искате да изтриете отзива?');">
 
                                 <button type="submit"
                                         class="btn btn-sm
                                                btn-outline-danger">
 
-                                    Delete
+                                    Изтрий
 
                                 </button>
 

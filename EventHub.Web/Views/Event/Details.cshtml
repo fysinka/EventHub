@@ -1,203 +1,466 @@
-﻿@model EventHub.Web.ViewModels.Event.EventDetailsViewModel
+﻿@using EventHub.Web.ViewModels.Event
+@model EventDetailsViewModel
 
 @{
     ViewData["Title"] = Model.Title;
+
+    var bulgarianTimeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+
+    var localStartDate =
+        TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(
+                Model.StartDate,
+                DateTimeKind.Utc),
+            bulgarianTimeZone);
+
+    var localEndDate =
+        TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(
+                Model.EndDate,
+                DateTimeKind.Utc),
+            bulgarianTimeZone);
+
+    bool isAuthenticated =
+        User.Identity?.IsAuthenticated == true;
 }
 
 <div class="container py-4">
 
-    <h1>@Model.Title</h1>
+    <!-- Назад към каталога -->
 
-    <p class="text-muted">
-        Organized by @Model.OrganizerName
-    </p>
+    <a asp-area=""
+       asp-controller="Event"
+       asp-action="All"
+       class="btn btn-outline-secondary mb-4">
 
-    <hr />
+        ← Всички събития
 
-    <div class="row">
+    </a>
 
-        <div class="col-md-8">
+    <!-- Заглавна секция -->
 
-            <h4>About this event</h4>
+    <div class="card border-0 shadow-sm
+                overflow-hidden mb-4">
 
-            <p>@Model.Description</p>
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Title"
+                 class="w-100"
+                 style="height: 350px; object-fit: cover;" />
+        }
+        else
+        {
+            <div class="bg-dark text-white
+                        d-flex align-items-center
+                        justify-content-center"
+                 style="height: 250px;">
+
+                <h1 class="display-4 fw-bold">
+
+                    EventHub
+
+                </h1>
+
+            </div>
+        }
+
+        <div class="card-body p-4">
+
+            <div class="d-flex gap-2 flex-wrap mb-3">
+
+                <span class="badge bg-primary">
+
+                    @Model.CategoryName
+
+                </span>
+
+                @if (Model.IsCancelled)
+                {
+                    <span class="badge bg-danger">
+                        Отменено
+                    </span>
+                }
+                else if (Model.HasEnded)
+                {
+                    <span class="badge bg-secondary">
+                        Приключило
+                    </span>
+                }
+                else if (!Model.IsApproved)
+                {
+                    <span class="badge bg-warning text-dark">
+                        Очаква одобрение
+                    </span>
+                }
+                else if (Model.HasStarted)
+                {
+                    <span class="badge bg-primary">
+                        В процес
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-success">
+                        Предстоящо
+                    </span>
+                }
+
+                @if (Model.IsFavorite)
+                {
+                    <span class="badge bg-danger">
+                        ♥ Любимо събитие
+                    </span>
+                }
+
+            </div>
+
+            <h1 class="fw-bold display-5">
+
+                @Model.Title
+
+            </h1>
+
+            <p class="text-muted fs-5 mb-2">
+
+                Организатор: @Model.OrganizerName
+
+            </p>
+
+            <p class="mb-1">
+
+                <strong>Начало:</strong>
+
+                @localStartDate.ToString("dd.MM.yyyy HH:mm") ч.
+
+            </p>
+
+            <p class="mb-0">
+
+                <strong>Край:</strong>
+
+                @localEndDate.ToString("dd.MM.yyyy HH:mm") ч.
+
+            </p>
 
         </div>
 
-        <div class="col-md-4">
+    </div>
 
-            <div class="card shadow-sm">
+    <div class="row g-4">
 
-                <div class="card-body">
+        <!-- Основна информация -->
 
-                    <h4>Event information</h4>
+        <div class="col-lg-8">
 
-                    <p>
-                        <strong>Category:</strong>
-                        @Model.CategoryName
-                    </p>
+            <div class="card shadow-sm mb-4">
 
-                    <p>
-                        <strong>Venue:</strong>
-                        @Model.VenueName
-                    </p>
+                <div class="card-body p-4">
 
-                    <p>
-                        <strong>Address:</strong>
-                        @Model.VenueAddress
-                    </p>
+                    <h3 class="fw-bold mb-3">
 
-                    <p>
-                        <strong>City:</strong>
+                        За събитието
+
+                    </h3>
+
+                    <p class="mb-0"
+                       style="white-space: pre-wrap;
+                              overflow-wrap: anywhere;">@Model.Description</p>
+
+                </div>
+
+            </div>
+
+            <!-- Място и адрес -->
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-3">
+
+                        Място на провеждане
+
+                    </h3>
+
+                    <h5>@Model.VenueName</h5>
+
+                    <p class="mb-2">
+
+                        <strong>Град:</strong>
                         @Model.City
+
                     </p>
 
-                    <p>
-                        <strong>Capacity:</strong>
-                        @Model.Capacity
+                    <p class="mb-0">
+
+                        <strong>Адрес:</strong>
+                        @Model.VenueAddress
+
                     </p>
 
-                    <p>
-                        <strong>Available seats:</strong>
-                        @Model.AvailableSeats
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Резервации и любими -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-3">
+
+                        Резервирай своето място
+
+                    </h4>
+
+                    <p class="text-muted mb-1">
+
+                        Свободни места
+
                     </p>
 
-                    <p>
-                        <strong>Average rating:</strong>
-                        @Model.AverageRating.ToString("F1")
+                    <h2 class="fw-bold @(Model.IsSoldOut
+                        ? "text-danger"
+                        : "text-success")">
+
+                        @Model.AvailableSeats / @Model.Capacity
+
+                    </h2>
+
+                    <progress value="@Model.ReservedSeats"
+                              max="@Model.Capacity"
+                              class="w-100 mb-3"
+                              style="height: 16px;"
+                              aria-label="Заети места">
+                    </progress>
+
+                    <p class="text-muted small">
+
+                        Резервирани места:
+                        @Model.ReservedSeats
+
                     </p>
-
-                    <p>
-                        <strong>Reviews:</strong>
-                        @Model.ReviewCount
-                    </p>
-
-                    <p>
-                        <strong>Status:</strong>
-                        @Model.Status
-                    </p>
-
-                    <!-- Favorite functionality -->
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <div class="mt-3 mb-3">
-
-                            @if (Model.IsFavorite)
-                            {
-                                <form asp-controller="Favorite"
-                                      asp-action="Remove"
-                                      asp-route-id="@Model.Id"
-                                      method="post">
-
-                                    <button type="submit"
-                                            class="btn btn-danger w-100">
-
-                                        &#9829; Remove from Favorites
-
-                                    </button>
-
-                                </form>
-                            }
-                            else if (Model.IsApproved &&
-                            !Model.IsCancelled &&
-                            !Model.HasStarted)
-                            {
-                                <form asp-controller="Favorite"
-                                      asp-action="Add"
-                                      asp-route-id="@Model.Id"
-                                      method="post">
-
-                                    <button type="submit"
-                                            class="btn btn-outline-danger w-100">
-
-                                        &#9825; Add to Favorites
-
-                                    </button>
-
-                                </form>
-                            }
-
-                        </div>
-                    }
 
                     <hr />
 
-                    <!-- Reservation functionality -->
-                    @if (User.Identity?.IsAuthenticated == true)
+                    @if (Model.IsCancelled)
                     {
-                        if (Model.IsOrganizer)
-                        {
-                            <div class="alert alert-info">
-                                You are the organizer of this event.
-                            </div>
-                        }
-                        else if (Model.HasReservation)
-                        {
-                            <div class="alert alert-success">
-                                You already have a reservation.
-                            </div>
+                        <div class="alert alert-danger">
 
-                            <a asp-controller="Reservation"
-                               asp-action="Mine"
-                               class="btn btn-outline-primary w-100">
+                            Това събитие е отменено.
 
-                                My Reservations
+                        </div>
+                    }
+                    else if (!Model.IsApproved)
+                    {
+                        <div class="alert alert-warning">
 
-                            </a>
-                        }
-                        else if (Model.CanReserve)
+                            Събитието очаква
+                            административно одобрение.
+
+                        </div>
+                    }
+                    else if (Model.HasEnded)
+                    {
+                        <div class="alert alert-secondary">
+
+                            Събитието вече е приключило.
+
+                        </div>
+                    }
+                    else if (Model.HasStarted)
+                    {
+                        <div class="alert alert-info">
+
+                            Събитието вече е започнало.
+                            Нови резервации не се приемат.
+
+                        </div>
+                    }
+                    else if (!isAuthenticated)
+                    {
+                        <p>
+
+                            Влез в профила си, за да
+                            резервираш място.
+
+                        </p>
+
+                        <a asp-area="Identity"
+                           asp-page="/Account/Login"
+                           asp-route-returnUrl="@Url.Action(
+                               "Details", "Event",
+                               new { area = "", id = Model.Id })"
+                           class="btn btn-primary w-100">
+
+                            Вход в профила
+
+                        </a>
+                    }
+                    else if (Model.IsOrganizer)
+                    {
+                        <div class="alert alert-info">
+
+                            Ти си организаторът
+                            на това събитие.
+
+                        </div>
+
+                        <a asp-area=""
+                           asp-controller="Event"
+                           asp-action="Mine"
+                           class="btn btn-outline-primary w-100">
+
+                            Моите събития
+
+                        </a>
+                    }
+                    else if (Model.HasReservation)
+                    {
+                        <div class="alert alert-success">
+
+                            Вече имаш активна
+                            резервация за това събитие.
+
+                        </div>
+
+                        <a asp-area=""
+                           asp-controller="Reservation"
+                           asp-action="Mine"
+                           class="btn btn-outline-primary w-100">
+
+                            Моите резервации
+
+                        </a>
+                    }
+                    else if (Model.IsSoldOut)
+                    {
+                        <div class="alert alert-danger">
+
+                            Всички места са резервирани.
+
+                        </div>
+                    }
+                    else if (Model.CanReserve)
+                    {
+                        <form asp-area=""
+                              asp-controller="Reservation"
+                              asp-action="Reserve"
+                              asp-route-id="@Model.Id"
+                              method="post">
+
+                            <button type="submit"
+                                    class="btn btn-primary
+                                           btn-lg w-100">
+
+                                Резервирай място
+
+                            </button>
+
+                        </form>
+                    }
+
+                    <!-- Любими събития -->
+                    @if (isAuthenticated)
+                    {
+                        <hr />
+
+                        @if (Model.IsFavorite)
                         {
-                            <form asp-controller="Reservation"
-                                  asp-action="Reserve"
+                            <form asp-area=""
+                                  asp-controller="Favorite"
+                                  asp-action="Remove"
                                   asp-route-id="@Model.Id"
                                   method="post">
 
                                 <button type="submit"
-                                        class="btn btn-success w-100">
+                                        class="btn btn-outline-danger
+                                               w-100">
 
-                                    Reserve a Place
+                                    ♥ Премахни от любими
 
                                 </button>
 
                             </form>
                         }
-                        else if (Model.IsCancelled)
+                        else if (Model.IsApproved &&
+                        !Model.IsCancelled &&
+                        !Model.HasStarted)
                         {
-                            <div class="alert alert-danger">
-                                This event has been cancelled.
-                            </div>
+                            <form asp-area=""
+                                  asp-controller="Favorite"
+                                  asp-action="Add"
+                                  asp-route-id="@Model.Id"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-outline-primary
+                                               w-100">
+
+                                    ♡ Добави в любими
+
+                                </button>
+
+                            </form>
                         }
-                        else if (!Model.IsApproved)
-                        {
-                            <div class="alert alert-warning">
-                                This event is awaiting approval.
-                            </div>
-                        }
-                        else if (Model.HasStarted)
-                        {
-                            <div class="alert alert-secondary">
-                                Reservations are closed.
-                            </div>
-                        }
-                        else if (Model.IsSoldOut)
-                        {
-                            <div class="alert alert-warning">
-                                This event is sold out.
-                            </div>
-                        }
+                    }
+
+                </div>
+
+            </div>
+
+            <!-- Оценка -->
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4 text-center">
+
+                    <h5 class="fw-bold">
+
+                        Оценка на събитието
+
+                    </h5>
+
+                    @if (Model.ReviewCount > 0)
+                    {
+                        <h2 class="text-warning fw-bold">
+
+                            ★ @Model.AverageRating.ToString("F1")
+
+                        </h2>
+
+                        <p class="text-muted mb-0">
+
+                            От 5 възможни точки
+
+                        </p>
+
+                        <p class="text-muted mb-0">
+
+                            Брой отзиви: @Model.ReviewCount
+
+                        </p>
                     }
                     else
                     {
-                        <a asp-area="Identity"
-                           asp-page="/Account/Login"
-                           asp-route-returnUrl="@Url.Action(
-                               "Details", "Event",
-                               new { id = Model.Id })"
-                           class="btn btn-primary w-100">
+                        <div class="text-warning fs-2">
 
-                            Sign in to reserve
+                            ☆☆☆☆☆
 
-                        </a>
+                        </div>
+
+                        <p class="text-muted mb-0">
+
+                            Все още няма оценки.
+
+                        </p>
                     }
 
                 </div>
@@ -208,14 +471,9 @@
 
     </div>
 
-    <partial name="_EventReviewsPartial" model="Model" />
+    <!-- Отзиви -->
 
-    <a asp-controller="Event"
-       asp-action="All"
-       class="btn btn-secondary mt-4">
-
-        Back to events
-
-    </a>
+    <partial name="_EventReviewsPartial"
+             model="Model" />
 
 </div>
