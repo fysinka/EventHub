@@ -1,65 +1,241 @@
 ﻿@model AdminUserViewModel
 
 @{
-    ViewData["Title"] = "User Details";
+    ViewData["Title"] = "Детайли за потребителя";
+
+    var timeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+
+    var registeredOn =
+        TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(
+                Model.RegisteredOn,
+                DateTimeKind.Utc),
+            timeZone);
+
+    var roles = new Dictionary<string, string>
+    {
+        { "User", "Потребител" },
+        { "Organizer", "Организатор" },
+        { "Administrator", "Администратор" }
+    };
+
+    var statistics = new[]
+    {
+        new
+        {
+            Label = "Създадени събития",
+            Value = Model.EventsCount,
+            Color = "primary"
+        },
+        new
+        {
+            Label = "Всички резервации",
+            Value = Model.ReservationsCount,
+            Color = "primary"
+        },
+        new
+        {
+            Label = "Активни резервации",
+            Value = Model.ActiveReservationsCount,
+            Color = "success"
+        },
+        new
+        {
+            Label = "Публикувани отзиви",
+            Value = Model.ReviewsCount,
+            Color = "warning"
+        },
+        new
+        {
+            Label = "Любими събития",
+            Value = Model.FavoritesCount,
+            Color = "danger"
+        }
+    };
 }
 
-<h1>User Details</h1>
+<h1 class="fw-bold">
+    Детайли за потребителя
+</h1>
+
+<p class="text-muted">
+    Информация за профила, ролите и активността
+    на потребителя в EventHub.
+</p>
 
 <div class="card shadow-sm mt-4">
 
-    <div class="card-body">
+    <div class="card-body p-4">
 
-        <h3>@Model.FullName</h3>
+        <div class="d-flex justify-content-between
+                    align-items-start flex-wrap gap-3">
 
-        <p class="text-muted">@Model.Email</p>
+            <div>
 
-        <hr />
+                <h3 class="fw-bold">@Model.FullName</h3>
 
-        <p>
-            <strong>Username:</strong>
-            @Model.UserName
-        </p>
+                <p class="text-muted mb-0">
+                    @Model.Email
+                </p>
 
-        <p>
-            <strong>Registered (UTC):</strong>
-            @Model.RegisteredOn.ToString("dd.MM.yyyy HH:mm")
-        </p>
+            </div>
 
-        <p>
-            <strong>Roles:</strong>
-            @string.Join(", ", Model.Roles)
-        </p>
+            @if (Model.IsLockedOut)
+            {
+                <span class="badge bg-danger">
+                    Заключен профил
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-success">
+                    Активен профил
+                </span>
+            }
 
-        <p>
-            <strong>Email confirmed:</strong>
-            @(Model.EmailConfirmed ? "Yes" : "No")
-        </p>
-
-        <p>
-            <strong>Locked out:</strong>
-            @(Model.IsLockedOut ? "Yes" : "No")
-        </p>
+        </div>
 
         <hr />
 
-        <p>Created events: @Model.EventsCount</p>
+        <h5 class="fw-bold mb-3">
+            Основна информация
+        </h5>
 
-        <p>Reservations: @Model.ReservationsCount</p>
+        <div class="row">
 
-        <p>Active reservations: @Model.ActiveReservationsCount</p>
+            <div class="col-md-6">
 
-        <p>Reviews: @Model.ReviewsCount</p>
+                <p>
+                    <strong>Потребителско име:</strong>
+                    @Model.UserName
+                </p>
 
-        <p>Favorites: @Model.FavoritesCount</p>
+                <p>
+                    <strong>Дата на регистрация:</strong>
+                    @registeredOn.ToString("dd.MM.yyyy HH:mm") ч.
+                </p>
+
+                <p>
+                    <strong>Потвърден имейл:</strong>
+
+                    @if (Model.EmailConfirmed)
+                    {
+                        <span class="text-success">Да</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Не</span>
+                    }
+
+                </p>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <p>
+                    <strong>Заключен профил:</strong>
+
+                    @if (Model.IsLockedOut)
+                    {
+                        <span class="text-danger">Да</span>
+                    }
+                    else
+                    {
+                        <span class="text-success">Не</span>
+                    }
+
+                </p>
+
+                <p>
+                    <strong>Потребителски роли:</strong>
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    @foreach (var role in Model.Roles)
+                    {
+                        var roleName =
+                        roles.TryGetValue(
+                        role,
+                        out var translatedRole)
+                        ? translatedRole
+                        : role;
+
+                        var roleColor = role switch
+                        {
+                            "Administrator" => "danger",
+                            "Organizer" => "primary",
+                            _ => "secondary"
+                        };
+
+                        <span class="badge bg-@roleColor">
+                            @roleName
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        @if (Model.IsAdministrator)
+        {
+            <div class="alert alert-info mt-4 mb-0">
+
+                <strong>Защитен административен профил</strong>
+
+                <p class="mb-0">
+                    Ролите на този профил не могат да бъдат
+                    променяни чрез управлението на
+                    организаторските роли.
+                </p>
+
+            </div>
+        }
 
     </div>
 
 </div>
 
-<a asp-action="Index"
-   class="btn btn-secondary mt-4">
+<h4 class="fw-bold mt-4 mb-3">
+    Активност на потребителя
+</h4>
 
-    Back to Users
+<div class="row g-3">
+
+    @foreach (var item in statistics)
+    {
+        <div class="col-sm-6 col-xl-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-2">
+                        @item.Label
+                    </p>
+
+                    <h2 class="fw-bold text-@item.Color">
+                        @item.Value
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<a asp-area="Admin"
+   asp-controller="Users"
+   asp-action="Index"
+   class="btn btn-outline-secondary mt-4 mb-4">
+
+    ← Назад към потребителите
 
 </a>

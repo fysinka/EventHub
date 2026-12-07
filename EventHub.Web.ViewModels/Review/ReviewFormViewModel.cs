@@ -9,18 +9,19 @@ namespace EventHub.Web.ViewModels.Review
     public class ReviewFormViewModel : IValidatableObject
     {
         [Range(
-            RatingMinValue,
-            RatingMaxValue,
-            ErrorMessage = "Please select a rating between 1 and 5.")]
-        public int Rating { get; set; }
+            1,
+            5,
+            ErrorMessage = "Оценката трябва да бъде между {1} и {2}.")]
+        [Display(Name = "Оценка")]
+        public int Rating { get; set; } = 5;
 
-        [Required]
+        [Required(ErrorMessage = "Отзивът е задължителен.")]
         [StringLength(
             CommentMaxLength,
             MinimumLength = CommentMinLength,
-            ErrorMessage = "The comment must be between {2} and {1} characters.")]
-        public string Comment { get; set; }
-            = string.Empty;
+            ErrorMessage = "Отзивът трябва да съдържа между {2} и {1} символа.")]
+        [Display(Name = "Отзив")]
+        public string Comment { get; set; } = string.Empty;
 
         public IEnumerable<ValidationResult> Validate(
             ValidationContext validationContext)
@@ -29,7 +30,7 @@ namespace EventHub.Web.ViewModels.Review
                 Comment.Trim().Length < CommentMinLength)
             {
                 yield return new ValidationResult(
-                    "Please enter a valid comment.",
+                    $"Отзивът трябва да съдържа поне {CommentMinLength} символа.",
                     new[] { nameof(Comment) });
             }
         }

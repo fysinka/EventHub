@@ -1,72 +1,175 @@
-﻿@model AdminDashboardViewModel
+﻿@using EventHub.Web.ViewModels.Admin
+@using System.Globalization
+@model AdminDashboardViewModel
 
 @{
-    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Title"] = "Административно табло";
+
+    var statistics = new[]
+    {
+        new { Label = "Потребители",
+              Value = Model.TotalUsers,
+              Color = "primary" },
+
+        new { Label = "Организатори",
+              Value = Model.TotalOrganizers,
+              Color = "primary" },
+
+        new { Label = "Всички събития",
+              Value = Model.TotalEvents,
+              Color = "primary" },
+
+        new { Label = "Одобрени събития",
+              Value = Model.ApprovedEvents,
+              Color = "success" },
+
+        new { Label = "Очакващи одобрение",
+              Value = Model.PendingEvents,
+              Color = "warning" },
+
+        new { Label = "Отменени събития",
+              Value = Model.CancelledEvents,
+              Color = "danger" },
+
+        new { Label = "Предстоящи събития",
+              Value = Model.UpcomingEvents,
+              Color = "info" },
+
+        new { Label = "Приключили събития",
+              Value = Model.CompletedEvents,
+              Color = "secondary" },
+
+        new { Label = "Всички резервации",
+              Value = Model.TotalReservations,
+              Color = "primary" },
+
+        new { Label = "Активни резервации",
+              Value = Model.ActiveReservations,
+              Color = "success" },
+
+        new { Label = "Отменени резервации",
+              Value = Model.CancelledReservations,
+              Color = "danger" },
+
+        new { Label = "Отзиви",
+              Value = Model.TotalReviews,
+              Color = "warning" },
+
+        new { Label = "Любими събития",
+              Value = Model.TotalFavorites,
+              Color = "danger" },
+
+        new { Label = "Категории",
+              Value = Model.TotalCategories,
+              Color = "primary" },
+
+        new { Label = "Места за събития",
+              Value = Model.TotalVenues,
+              Color = "info" }
+    };
 }
 
 <div class="mb-4">
 
     <h1 class="fw-bold">
-        Dashboard Overview
+        Административно табло
     </h1>
 
     <p class="text-muted">
-        Monitor and manage the EventHub platform.
+        Общ преглед на състоянието на EventHub.
     </p>
 
 </div>
 
-<!-- Pending events notification -->
 @if (Model.PendingEvents > 0)
 {
-    <div class="alert alert-warning">
+    <div class="alert alert-warning
+                d-flex justify-content-between
+                align-items-center flex-wrap gap-3">
 
-        <div class="d-flex justify-content-between
-                    align-items-center flex-wrap gap-2">
+        <div>
 
-            <div>
+            <strong>Необходимо е внимание!</strong>
 
-                <strong>Attention!</strong>
+            <p class="mb-0">
 
-                There are @Model.PendingEvents events
-                awaiting approval.
+                @Model.PendingEvents събития
+                очакват административно одобрение.
 
-            </div>
-
-            <a asp-area="Admin"
-               asp-controller="Events"
-               asp-action="Pending"
-               class="btn btn-warning">
-
-                Review Pending Events
-
-            </a>
+            </p>
 
         </div>
+
+        <a asp-area="Admin"
+           asp-controller="Events"
+           asp-action="Pending"
+           class="btn btn-warning">
+
+            Прегледай събитията
+
+        </a>
 
     </div>
 }
 
-
-<!-- User statistics -->
-
-<h4 class="mb-3">Users</h4>
-
 <div class="row g-3 mb-4">
 
-    <div class="col-md-6">
+    @foreach (var item in statistics)
+    {
+        <div class="col-sm-6 col-xl-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-2">
+                        @item.Label
+                    </p>
+
+                    <h2 class="fw-bold text-@item.Color">
+                        @item.Value
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-6">
 
         <div class="card shadow-sm h-100">
 
-            <div class="card-body">
+            <div class="card-body p-4">
 
-                <p class="text-muted">
-                    Total Users
-                </p>
+                <h5 class="fw-bold">
+                    Одобрени събития
+                </h5>
 
-                <h2 class="fw-bold text-primary">
-                    @Model.TotalUsers
+                <h2 class="text-success">
+
+                    @Model.ApprovalPercentage.ToString("F1")%
+
                 </h2>
+
+                <progress value="@Model.ApprovalPercentage.ToString(CultureInfo.InvariantCulture)"
+                          max="100"
+                          class="w-100"
+                          style="height: 16px;"
+                          aria-label="Процент одобрени събития">
+                </progress>
+
+                <p class="text-muted small mt-2 mb-0">
+
+                    @Model.ApprovedEvents от
+                    @Model.TotalEvents събития.
+
+                </p>
 
             </div>
 
@@ -74,19 +177,35 @@
 
     </div>
 
-    <div class="col-md-6">
+    <div class="col-lg-6">
 
         <div class="card shadow-sm h-100">
 
-            <div class="card-body">
+            <div class="card-body p-4">
 
-                <p class="text-muted">
-                    Total Organizers
-                </p>
+                <h5 class="fw-bold">
+                    Отменени резервации
+                </h5>
 
-                <h2 class="fw-bold text-primary">
-                    @Model.TotalOrganizers
+                <h2 class="text-danger">
+
+                    @Model.ReservationCancellationPercentage.ToString("F1")%
+
                 </h2>
+
+                <progress value="@Model.ReservationCancellationPercentage.ToString(CultureInfo.InvariantCulture)"
+                          max="100"
+                          class="w-100"
+                          style="height: 16px;"
+                          aria-label="Процент отменени резервации">
+                </progress>
+
+                <p class="text-muted small mt-2 mb-0">
+
+                    @Model.CancelledReservations от
+                    @Model.TotalReservations резервации.
+
+                </p>
 
             </div>
 
@@ -95,333 +214,91 @@
     </div>
 
 </div>
-
-<!-- Event statistics -->
-
-<h4 class="mb-3">Events</h4>
-
-<div class="row g-3 mb-4">
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Total Events
-                </p>
-
-                <h2 class="fw-bold text-primary">
-                    @Model.TotalEvents
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Approved Events
-                </p>
-
-                <h2 class="fw-bold text-success">
-                    @Model.ApprovedEvents
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Pending Events
-                </p>
-
-                <h2 class="fw-bold text-warning">
-                    @Model.PendingEvents
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Cancelled Events
-                </p>
-
-                <h2 class="fw-bold text-danger">
-                    @Model.CancelledEvents
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Upcoming Events
-                </p>
-
-                <h2 class="fw-bold text-primary">
-                    @Model.UpcomingEvents
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Completed Events
-                </p>
-
-                <h2 class="fw-bold text-secondary">
-                    @Model.CompletedEvents
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Reservation statistics -->
-
-<h4 class="mb-3">Reservations</h4>
-
-<div class="row g-3 mb-4">
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Total Reservations
-                </p>
-
-                <h2 class="fw-bold text-primary">
-                    @Model.TotalReservations
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Active Reservations
-                </p>
-
-                <h2 class="fw-bold text-success">
-                    @Model.ActiveReservations
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Cancelled Reservations
-                </p>
-
-                <h2 class="fw-bold text-danger">
-                    @Model.CancelledReservations
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Engagement and catalog statistics -->
-
-<h4 class="mb-3">
-    Engagement and Catalog
-</h4>
-
-<div class="row g-3 mb-4">
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Total Reviews
-                </p>
-
-                <h2 class="fw-bold text-primary">
-                    @Model.TotalReviews
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Average Rating
-                </p>
-
-                <h2 class="fw-bold text-warning">
-                    @Model.AverageRating.ToString("F1") / 5
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Favorite Events
-                </p>
-
-                <h2 class="fw-bold text-danger">
-                    @Model.TotalFavorites
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-6">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Total Categories
-                </p>
-
-                <h2 class="fw-bold text-primary">
-                    @Model.TotalCategories
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-    <div class="col-md-6">
-
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-
-                <p class="text-muted">
-                    Total Venues
-                </p>
-
-                <h2 class="fw-bold text-primary">
-                    @Model.TotalVenues
-                </h2>
-
-            </div>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Performance indicators -->
-
-<h4 class="mb-3">
-    Platform Indicators
-</h4>
 
 <div class="card shadow-sm mb-4">
 
-    <div class="card-body">
+    <div class="card-body p-4">
 
-        <div class="d-flex justify-content-between mb-2">
+        <h5 class="fw-bold">
+            Средна оценка на платформата
+        </h5>
 
-            <span>Event Approval Rate</span>
+        @if (Model.TotalReviews > 0)
+        {
+            <h2 class="text-warning fw-bold">
 
-            <strong>
-                @Model.ApprovalPercentage.ToString("F1")%
-            </strong>
+                ★ @Model.AverageRating.ToString("F1") / 5
 
-        </div>
+            </h2>
 
-        <progress value="@Model.ApprovalPercentage.ToString(
-                            System.Globalization.CultureInfo.InvariantCulture)"
-                  max="100"
-                  class="w-100"
-                  style="height: 20px; accent-color: #198754;"
-                  aria-label="Event approval rate">
-        </progress>
+            <p class="text-muted mb-0">
 
-        <hr />
+                Въз основа на @Model.TotalReviews отзива.
 
-        <div class="d-flex justify-content-between mb-2">
+            </p>
+        }
+        else
+        {
+            <p class="text-muted mb-0">
 
-            <span>Reservation Cancellation Rate</span>
+                Все още няма публикувани оценки.
 
-            <strong>
-                @Model.ReservationCancellationPercentage.ToString("F1")%
-            </strong>
-
-        </div>
-
-        <progress value="@Model.ReservationCancellationPercentage.ToString(
-                            System.Globalization.CultureInfo.InvariantCulture)"
-                  max="100"
-                  class="w-100"
-                  style="height: 20px; accent-color: #dc3545;"
-                  aria-label="Reservation cancellation rate">
-        </progress>
+            </p>
+        }
 
     </div>
+
+</div>
+
+<h3 class="fw-bold mb-3">
+    Бързи действия
+</h3>
+
+<div class="d-flex gap-2 flex-wrap mb-4">
+
+    <a asp-area="Admin"
+       asp-controller="Events"
+       asp-action="Index"
+       class="btn btn-outline-primary">
+
+        Управление на събития
+
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Users"
+       asp-action="Index"
+       class="btn btn-outline-primary">
+
+        Управление на потребители
+
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Reviews"
+       asp-action="Index"
+       class="btn btn-outline-primary">
+
+        Управление на отзиви
+
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Categories"
+       asp-action="Create"
+       class="btn btn-outline-primary">
+
+        Добави категория
+
+    </a>
+
+    <a asp-area="Admin"
+       asp-controller="Venues"
+       asp-action="Create"
+       class="btn btn-outline-primary">
+
+        Добави място
+
+    </a>
 
 </div>

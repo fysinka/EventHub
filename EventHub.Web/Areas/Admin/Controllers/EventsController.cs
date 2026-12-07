@@ -122,7 +122,7 @@ namespace EventHub.Web.Areas.Admin.Controllers
             if (result == AdminResult.Success)
             {
                 SetSuccessMessage(
-                    "The event was approved successfully.");
+                    "Събитието беше одобрено успешно.");
             }
             else
             {
@@ -162,7 +162,7 @@ namespace EventHub.Web.Areas.Admin.Controllers
             if (result == AdminResult.Success)
             {
                 SetSuccessMessage(
-                    "The event and its active reservations were cancelled.");
+                    "Събитието и всички негови активни резервации бяха отменени успешно.");
             }
             else
             {
@@ -179,24 +179,24 @@ namespace EventHub.Web.Areas.Admin.Controllers
             return result switch
             {
                 AdminResult.EventNotFound =>
-                    "The event could not be found.",
+                    "Събитието не беше намерено.",
 
                 AdminResult.EventAlreadyApproved =>
-                    "This event is already approved.",
+                    "Това събитие вече е одобрено.",
 
                 AdminResult.EventAlreadyCancelled =>
-                    "This event is already cancelled.",
+                    "Това събитие вече е отменено.",
 
                 AdminResult.EventAlreadyStarted =>
-                    "This event has already started.",
+                    "Това събитие вече е започнало.",
 
                 AdminResult.Unauthorized =>
-                    "You are not authorized to perform this operation.",
+                    "Нямате право да извършите тази операция.",
 
                 AdminResult.ConcurrencyConflict =>
-                    "Another operation is in progress. Please try again.",
+                    "Възникна конфликт при обработката. Моля, опитайте отново.",
 
-                _ => "An unexpected error occurred."
+                _ => "Възникна неочаквана грешка."
             };
         }
     }

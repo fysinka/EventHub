@@ -8,13 +8,12 @@ namespace EventHub.Web.ViewModels.Admin
 {
     public class AdminCategoryFormViewModel
     {
-        [Required]
+        [Required(ErrorMessage = "Името на категорията е задължително.")]
         [StringLength(
             NameMaxLength,
             MinimumLength = NameMinLength,
-            ErrorMessage = "The name must be between {2} and {1} characters.")]
-        [Display(Name = "Category name")]
-        public string Name { get; set; }
-            = string.Empty;
+            ErrorMessage = "Името трябва да съдържа между {2} и {1} символа.")]
+        [Display(Name = "Име на категорията")]
+        public string Name { get; set; } = string.Empty;
     }
 }

@@ -8,29 +8,28 @@ namespace EventHub.Web.ViewModels.Admin
 {
     public class AdminVenueFormViewModel
     {
-        [Required]
+        [Required(ErrorMessage = "Името на мястото е задължително.")]
         [StringLength(
             NameMaxLength,
             MinimumLength = NameMinLength,
-            ErrorMessage = "The name must be between {2} and {1} characters.")]
-        [Display(Name = "Venue name")]
-        public string Name { get; set; }
-            = string.Empty;
+            ErrorMessage = "Името трябва да съдържа между {2} и {1} символа.")]
+        [Display(Name = "Име")]
+        public string Name { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Адресът е задължителен.")]
         [StringLength(
             AddressMaxLength,
             MinimumLength = AddressMinLength,
-            ErrorMessage = "The address must be between {2} and {1} characters.")]
-        public string Address { get; set; }
-            = string.Empty;
+            ErrorMessage = "Адресът трябва да съдържа между {2} и {1} символа.")]
+        [Display(Name = "Адрес")]
+        public string Address { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Градът е задължителен.")]
         [StringLength(
             CityMaxLength,
             MinimumLength = CityMinLength,
-            ErrorMessage = "The city must be between {2} and {1} characters.")]
-        public string City { get; set; }
-            = string.Empty;
+            ErrorMessage = "Името на града трябва да съдържа между {2} и {1} символа.")]
+        [Display(Name = "Град")]
+        public string City { get; set; } = string.Empty;
     }
 }

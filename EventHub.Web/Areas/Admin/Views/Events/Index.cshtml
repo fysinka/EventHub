@@ -1,25 +1,44 @@
 ﻿@model IEnumerable<AdminEventViewModel>
 
 @{
-    ViewData["Title"] = "Manage Events";
+    ViewData["Title"] = "Управление на събития";
+
+    var timeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+
+    var statuses = new Dictionary<string, string>
+    {
+        { "Pending", "Очакващи одобрение" },
+        { "Approved", "Одобрени" },
+        { "Upcoming", "Предстоящи" },
+        { "Completed", "Приключили" },
+        { "Cancelled", "Отменени" }
+    };
 }
 
-<h1 class="fw-bold">Manage Events</h1>
+<h1 class="fw-bold">
+    Управление на събития
+</h1>
 
 <p class="text-muted">
-    Review, approve and manage platform events.
+    Преглеждайте, одобрявайте и управлявайте
+    събитията в платформата.
 </p>
 
 <div class="d-flex gap-2 flex-wrap mb-4">
 
     <a asp-action="Index"
        class="btn btn-outline-primary">
-        All Events
+
+        Всички събития
+
     </a>
 
     <a asp-action="Pending"
        class="btn btn-outline-warning">
-        Pending Approval
+
+        Очакващи одобрение
+
     </a>
 
 </div>
@@ -36,7 +55,7 @@
                name="search"
                value="@ViewBag.Search"
                class="form-control"
-               placeholder="Search events, organizers..." />
+               placeholder="Търсене по събитие, организатор, категория или град..." />
 
     </div>
 
@@ -44,21 +63,16 @@
 
         <select name="status" class="form-select">
 
-            <option value="">All statuses</option>
+            <option value="">
+                Всички статуси
+            </option>
 
-            @foreach (var status in new[]
+            @foreach (var status in statuses)
             {
-            "Pending",
-            "Approved",
-            "Upcoming",
-            "Completed",
-            "Cancelled"
-            })
-            {
-                <option value="@status"
-                        selected="@(ViewBag.Status == status)">
+                <option value="@status.Key"
+                        selected="@(ViewBag.Status == status.Key)">
 
-                    @status
+                    @status.Value
 
                 </option>
             }
@@ -72,7 +86,7 @@
         <button type="submit"
                 class="btn btn-primary w-100">
 
-            Search
+            Търсене
 
         </button>
 
@@ -80,13 +94,17 @@
 
 </form>
 
-<p>Total results: @Model.Count()</p>
+<p class="text-muted">
+
+    Намерени събития: @Model.Count()
+
+</p>
 
 @if (!Model.Any())
 {
     <div class="alert alert-info">
 
-        No events found.
+        Няма намерени събития.
 
     </div>
 }
@@ -94,12 +112,26 @@ else
 {
     @foreach (var item in Model)
     {
+        var localStartDate =
+            TimeZoneInfo.ConvertTimeFromUtc(
+                DateTime.SpecifyKind(
+                    item.StartDate,
+                    DateTimeKind.Utc),
+                timeZone);
+
+        var localEndDate =
+            TimeZoneInfo.ConvertTimeFromUtc(
+                DateTime.SpecifyKind(
+                    item.EndDate,
+                    DateTimeKind.Utc),
+                timeZone);
+
         <div class="card shadow-sm mb-3">
 
             <div class="card-body">
 
                 <div class="d-flex justify-content-between
-                            align-items-start flex-wrap">
+                            align-items-start flex-wrap gap-2">
 
                     <div>
 
@@ -117,26 +149,50 @@ else
                     @if (item.IsCancelled)
                     {
                         <span class="badge bg-danger">
-                            Cancelled
+
+                            Отменено
+
                         </span>
                     }
                     else if (!item.IsApproved &&
                     item.StartDate > DateTime.UtcNow)
                     {
                         <span class="badge bg-warning text-dark">
-                            Pending approval
+
+                            Очаква одобрение
+
                         </span>
                     }
                     else if (!item.IsApproved)
                     {
                         <span class="badge bg-secondary">
-                            Expired without approval
+
+                            Изтекло без одобрение
+
+                        </span>
+                    }
+                    else if (item.EndDate <= DateTime.UtcNow)
+                    {
+                        <span class="badge bg-secondary">
+
+                            Приключило
+
+                        </span>
+                    }
+                    else if (item.StartDate <= DateTime.UtcNow)
+                    {
+                        <span class="badge bg-primary">
+
+                            В процес
+
                         </span>
                     }
                     else
                     {
                         <span class="badge bg-success">
-                            @item.Status
+
+                            Одобрено – предстоящо
+
                         </span>
                     }
 
@@ -149,22 +205,22 @@ else
                     <div class="col-md-6">
 
                         <p>
-                            <strong>Organizer:</strong>
+                            <strong>Организатор:</strong>
                             @item.OrganizerName
                         </p>
 
                         <p>
-                            <strong>Email:</strong>
+                            <strong>Имейл адрес:</strong>
                             @item.OrganizerEmail
                         </p>
 
                         <p>
-                            <strong>Venue:</strong>
+                            <strong>Място на провеждане:</strong>
                             @item.VenueName
                         </p>
 
                         <p>
-                            <strong>Address:</strong>
+                            <strong>Адрес:</strong>
                             @item.VenueAddress
                         </p>
 
@@ -173,24 +229,24 @@ else
                     <div class="col-md-6">
 
                         <p>
-                            <strong>Start (UTC):</strong>
-                            @item.StartDate.ToString(
-                                     "dd.MM.yyyy HH:mm")
+                            <strong>Начална дата:</strong>
+                            @localStartDate.ToString(
+                                     "dd.MM.yyyy HH:mm") ч.
                         </p>
 
                         <p>
-                            <strong>End (UTC):</strong>
-                            @item.EndDate.ToString(
-                                     "dd.MM.yyyy HH:mm")
+                            <strong>Крайна дата:</strong>
+                            @localEndDate.ToString(
+                                     "dd.MM.yyyy HH:mm") ч.
                         </p>
 
                         <p>
-                            <strong>Reservations:</strong>
+                            <strong>Резервации:</strong>
                             @item.ReservedSeats / @item.Capacity
                         </p>
 
                         <p>
-                            <strong>Available seats:</strong>
+                            <strong>Свободни места:</strong>
                             @item.AvailableSeats
                         </p>
 
@@ -198,9 +254,14 @@ else
 
                 </div>
 
-                <h6>Description</h6>
+                <h6 class="fw-bold">
 
-                <p style="white-space: pre-wrap;">@item.Description</p>
+                    Описание на събитието
+
+                </h6>
+
+                <p style="white-space: pre-wrap;
+                          overflow-wrap: anywhere;">@item.Description</p>
 
                 <hr />
 
@@ -214,7 +275,7 @@ else
                            asp-route-id="@item.Id"
                            class="btn btn-outline-primary">
 
-                            View Event
+                            Виж събитието
 
                         </a>
                     }
@@ -228,7 +289,7 @@ else
                             <button type="submit"
                                     class="btn btn-success">
 
-                                Approve Event
+                                Одобри събитието
 
                             </button>
 
@@ -240,12 +301,12 @@ else
                         <form asp-action="Cancel"
                               asp-route-id="@item.Id"
                               method="post"
-                              onsubmit="return confirm('Cancel this event and all active reservations?');">
+                              onsubmit="return confirm('Сигурни ли сте, че искате да отмените събитието и всички негови активни резервации?');">
 
                             <button type="submit"
                                     class="btn btn-outline-danger">
 
-                                Cancel Event
+                                Отмени събитието
 
                             </button>
 

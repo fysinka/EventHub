@@ -53,7 +53,7 @@ namespace EventHub.Web.Controllers
             if (result == FavoriteResult.Success)
             {
                 SetSuccessMessage(
-                    "Event added to your favorites.");
+                    "Събитието беше добавено в любими.");
             }
             else if (result == FavoriteResult.EventNotFound)
             {
@@ -101,7 +101,7 @@ namespace EventHub.Web.Controllers
             if (result == FavoriteResult.Success)
             {
                 SetSuccessMessage(
-                    "Event removed from your favorites.");
+                    "Събитието беше премахнато от любими.");
             }
             else
             {
@@ -126,28 +126,28 @@ namespace EventHub.Web.Controllers
             return result switch
             {
                 FavoriteResult.EventNotFound =>
-                    "The event could not be found.",
+                    "Събитието не беше намерено.",
 
                 FavoriteResult.EventNotApproved =>
-                    "This event has not been approved.",
+                    "Събитието все още не е одобрено.",
 
                 FavoriteResult.EventCancelled =>
-                    "This event has been cancelled.",
+                    "Събитието е отменено.",
 
                 FavoriteResult.EventAlreadyStarted =>
-                    "This event has already started.",
+                    "Събитието вече е започнало.",
 
                 FavoriteResult.AlreadyFavorite =>
-                    "This event is already in your favorites.",
+                    "Събитието вече е в любимите ви.",
 
                 FavoriteResult.FavoriteNotFound =>
-                    "This event is not in your favorites.",
+                    "Събитието не е намерено сред любимите ви.",
 
                 FavoriteResult.UserNotFound =>
-                    "The user account could not be found.",
+                    "Потребителят не беше намерен.",
 
                 FavoriteResult.ConcurrencyConflict =>
-                    "Another operation is in progress. Please try again.",
+                    "Възникна конфликт. Моля, опитайте отново.",
 
                 _ => "An unexpected error occurred."
             };

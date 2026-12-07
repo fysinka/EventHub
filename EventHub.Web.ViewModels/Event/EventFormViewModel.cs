@@ -11,50 +11,58 @@ namespace EventHub.Web.ViewModels.Event
 {
     public class EventFormViewModel : IValidatableObject
     {
-        [Required]
+        [Required(ErrorMessage = "Заглавието е задължително.")]
         [StringLength(
             TitleMaxLength,
             MinimumLength = TitleMinLength,
-            ErrorMessage = "The title must be between {2} and {1} characters.")]
-        [Display(Name = "Event title")]
+            ErrorMessage = "Заглавието трябва да съдържа между {2} и {1} символа.")]
+        [Display(Name = "Заглавие")]
         public string Title { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Описанието е задължително.")]
         [StringLength(
             DescriptionMaxLength,
             MinimumLength = DescriptionMinLength,
-            ErrorMessage = "The description must be between {2} and {1} characters.")]
+            ErrorMessage = "Описанието трябва да съдържа между {2} и {1} символа.")]
+        [Display(Name = "Описание")]
         public string Description { get; set; } = string.Empty;
 
-        [StringLength(ImageUrlMaxLength)]
-        [Url]
-        [Display(Name = "Image URL")]
+        [StringLength(
+            ImageUrlMaxLength,
+            ErrorMessage = "Линкът към изображението е прекалено дълъг.")]
+        [Url(ErrorMessage = "Въведете валиден интернет адрес.")]
+        [Display(Name = "Изображение")]
         public string? ImageUrl { get; set; }
 
-        [Required]
-        [DataType(DataType.DateTime)]
-        [Display(Name = "Start date")]
+        [Required(ErrorMessage = "Началната дата е задължителна.")]
+        [Display(Name = "Начална дата")]
         public DateTime? StartDate { get; set; }
 
-        [Required]
-        [DataType(DataType.DateTime)]
-        [Display(Name = "End date")]
+        [Required(ErrorMessage = "Крайната дата е задължителна.")]
+        [Display(Name = "Крайна дата")]
         public DateTime? EndDate { get; set; }
 
+
         [Range(
-            CapacityMinValue,
-            CapacityMaxValue,
-            ErrorMessage = "Capacity must be between {1} and {2}.")]
+            1,
+            10000,
+            ErrorMessage = "Капацитетът трябва да бъде между {1} и {2} участници.")]
+        [Display(Name = "Капацитет")]
         public int Capacity { get; set; } = 100;
 
-        [Range(1, int.MaxValue,
-            ErrorMessage = "Please select a category.")]
-        [Display(Name = "Category")]
+
+        [Range(
+            1,
+            int.MaxValue,
+            ErrorMessage = "Изберете категория.")]
+        [Display(Name = "Категория")]
         public int CategoryId { get; set; }
 
-        [Range(1, int.MaxValue,
-            ErrorMessage = "Please select a venue.")]
-        [Display(Name = "Venue")]
+        [Range(
+            1,
+            int.MaxValue,
+            ErrorMessage = "Изберете място за провеждане.")]
+        [Display(Name = "Място")]
         public int VenueId { get; set; }
 
         public IEnumerable<CategoryViewModel> Categories
@@ -72,17 +80,19 @@ namespace EventHub.Web.ViewModels.Event
         public IEnumerable<ValidationResult> Validate(
             ValidationContext validationContext)
         {
-            if (Title.Trim().Length < TitleMinLength)
+            if (string.IsNullOrWhiteSpace(Title) ||
+                Title.Trim().Length < TitleMinLength)
             {
                 yield return new ValidationResult(
-                    "Please enter a valid event title.",
+                    $"Заглавието трябва да съдържа поне {TitleMinLength} символа.",
                     new[] { nameof(Title) });
             }
 
-            if (Description.Trim().Length < DescriptionMinLength)
+            if (string.IsNullOrWhiteSpace(Description) ||
+                Description.Trim().Length < DescriptionMinLength)
             {
                 yield return new ValidationResult(
-                    "Please enter a valid description.",
+                    $"Описанието трябва да съдържа поне {DescriptionMinLength} символа.",
                     new[] { nameof(Description) });
             }
 
@@ -91,21 +101,21 @@ namespace EventHub.Web.ViewModels.Event
                 EndDate.Value <= StartDate.Value)
             {
                 yield return new ValidationResult(
-                    "The end date must be after the start date.",
+                    "Крайната дата трябва да бъде след началната.",
                     new[] { nameof(EndDate) });
             }
 
             if (!string.IsNullOrWhiteSpace(ImageUrl))
             {
                 if (!Uri.TryCreate(
-                        ImageUrl,
+                        ImageUrl.Trim(),
                         UriKind.Absolute,
                         out var uri) ||
                     (uri.Scheme != Uri.UriSchemeHttp &&
                      uri.Scheme != Uri.UriSchemeHttps))
                 {
                     yield return new ValidationResult(
-                        "Please enter a valid HTTP or HTTPS image URL.",
+                        "Линкът към изображението трябва да започва с http:// или https://.",
                         new[] { nameof(ImageUrl) });
                 }
             }

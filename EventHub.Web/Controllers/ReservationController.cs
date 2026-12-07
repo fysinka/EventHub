@@ -55,7 +55,7 @@ namespace EventHub.Web.Controllers
             if (result == ReservationResult.Success)
             {
                 SetSuccessMessage(
-                    "Your reservation was successful.");
+                    "Резервацията беше направена успешно.");
 
                 return RedirectToAction(nameof(Mine));
             }
@@ -103,7 +103,7 @@ namespace EventHub.Web.Controllers
             if (result == ReservationResult.Success)
             {
                 SetSuccessMessage(
-                    "Your reservation was cancelled.");
+                    "Резервацията беше отменена успешно.");
             }
             else
             {
@@ -120,40 +120,40 @@ namespace EventHub.Web.Controllers
             return result switch
             {
                 ReservationResult.EventNotFound =>
-                    "The event could not be found.",
+                    "Събитието не беше намерено.",
 
                 ReservationResult.EventNotApproved =>
-                    "This event has not been approved.",
+                    "Събитието все още не е одобрено.",
 
                 ReservationResult.EventCancelled =>
-                    "This event has been cancelled.",
+                    "Събитието е отменено.",
 
                 ReservationResult.EventAlreadyStarted =>
-                    "This event has already started.",
+                    "Събитието вече е започнало.",
 
                 ReservationResult.AlreadyReserved =>
-                    "You already have a reservation for this event.",
+                    "Вече имате резервация за това събитие.",
 
                 ReservationResult.NoAvailableSeats =>
-                    "There are no available seats.",
+                    "Няма свободни места.",
 
                 ReservationResult.CannotReserveOwnEvent =>
-                    "You cannot reserve a place at your own event.",
+                    "Не можете да резервирате собственото си събитие.",
 
                 ReservationResult.UserNotFound =>
-                    "The user account could not be found.",
+                    "Потребителят не беше намерен.",
 
                 ReservationResult.ReservationNotFound =>
-                    "The reservation could not be found.",
+                    "Резервацията не беше намерена.",
 
                 ReservationResult.ReservationAlreadyCancelled =>
-                    "This reservation is already cancelled.",
+                    "Резервацията вече е отменена.",
 
                 ReservationResult.CannotCancelReservation =>
-                    "This reservation can no longer be cancelled.",
+                    "Резервацията не може да бъде отменена.",
 
                 ReservationResult.ConcurrencyConflict =>
-                    "Another operation is in progress. Please try again.",
+                    "Възникна конфликт. Моля, опитайте отново.",
 
                 _ => "An unexpected reservation error occurred."
             };

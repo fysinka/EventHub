@@ -75,10 +75,10 @@ namespace EventHub.Web.Controllers
                         userId);
 
                 SetSuccessMessage(
-                    "Event created successfully.");
+                    "Събитието беше създадено успешно.");
 
                 SetWarningMessage(
-                    "Your event is awaiting approval.");
+                    "Вашето събитие очаква административно одобрение.");
 
                 return RedirectToAction(
                     nameof(Details),
@@ -88,19 +88,19 @@ namespace EventHub.Web.Controllers
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Please check the event information.");
+                    "Моля, проверете въведената информация за събитието.");
             }
             catch (ArgumentException)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Please check the event dates and details.");
+                    "Моля, проверете датите и данните за събитието.");
             }
             catch (InvalidOperationException)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "The event could not be created. Check the selected category, venue and dates.");
+                    "Събитието не може да бъде създадено. Проверете избраната категория, място и дати.");
             }
 
             await PopulateEventFormAsync(model);
@@ -139,7 +139,7 @@ namespace EventHub.Web.Controllers
             if (model == null)
             {
                 SetErrorMessage(
-                    "This event cannot be edited.");
+                    "Това събитие не може да бъде редактирано.");
 
                 return RedirectToAction(nameof(Mine));
             }
@@ -197,10 +197,10 @@ namespace EventHub.Web.Controllers
                 if (success)
                 {
                     SetSuccessMessage(
-                        "Event updated successfully.");
+                        "Промените по събитието бяха запазени успешно.");
 
                     SetWarningMessage(
-                        "The updated event is awaiting approval.");
+                        "Редактираното събитие очаква повторно административно одобрение.");
 
                     return RedirectToAction(
                         nameof(Details),
@@ -209,25 +209,25 @@ namespace EventHub.Web.Controllers
 
                 ModelState.AddModelError(
                     string.Empty,
-                    "The event could not be updated. Check its status, dates and existing reservations.");
+                    "Събитието не може да бъде редактирано. Проверете неговия статус, датите и съществуващите резервации.");
             }
             catch (ValidationException)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Please check the event information.");
+                    "Моля, проверете въведената информация за събитието.");
             }
             catch (ArgumentException)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Please check the event dates and details.");
+                    "Моля, проверете датите и данните за събитието.");
             }
             catch (InvalidOperationException)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "The requested changes could not be saved.");
+                    "Промените не можаха да бъдат запазени.");
             }
 
             await PopulateEventFormAsync(model);
@@ -267,12 +267,12 @@ namespace EventHub.Web.Controllers
             if (!success)
             {
                 SetErrorMessage(
-                    "This event could not be cancelled.");
+                    "Това събитие не може да бъде отменено.");
             }
             else
             {
                 SetSuccessMessage(
-                    "Event cancelled successfully.");
+                    "Събитието и всички негови активни резервации бяха отменени успешно.");
             }
 
             return RedirectToAction(nameof(Mine));

@@ -104,7 +104,7 @@ namespace EventHub.Web.Areas.Admin.Controllers
             if (result == AdminResult.Success)
             {
                 SetSuccessMessage(
-                    "The Organizer role was assigned successfully.");
+                    "Ролята „Организатор“ беше предоставена успешно.");
             }
             else
             {
@@ -138,7 +138,7 @@ namespace EventHub.Web.Areas.Admin.Controllers
             if (result == AdminResult.Success)
             {
                 SetSuccessMessage(
-                    "The Organizer role was removed successfully.");
+                    "Ролята „Организатор“ беше премахната успешно.");
             }
             else
             {
@@ -154,30 +154,30 @@ namespace EventHub.Web.Areas.Admin.Controllers
             return result switch
             {
                 AdminResult.UserNotFound =>
-                    "User not found.",
+                    "Потребителят не беше намерен.",
 
                 AdminResult.AlreadyOrganizer =>
-                    "This user is already an organizer.",
+                    "Този потребител вече е организатор.",
 
                 AdminResult.NotOrganizer =>
-                    "This user is not an organizer.",
+                    "Този потребител няма организаторска роля.",
 
                 AdminResult.CannotModifyAdministrator =>
-                    "Administrator accounts are protected.",
+                    "Административните профили са защитени и не могат да бъдат променяни чрез тази операция.",
 
                 AdminResult.CannotModifyOwnAccount =>
-                    "You cannot modify your own account.",
+                    "Не можете да променяте ролите на собствения си профил.",
 
                 AdminResult.OrganizerHasUpcomingEvents =>
-                    "This organizer has unfinished events.",
+                    "Организаторът има предстоящи или незавършени събития. Ролята не може да бъде премахната.",
 
                 AdminResult.RoleOperationFailed =>
-                    "The role could not be updated.",
+                    "Ролята на потребителя не можа да бъде променена.",
 
                 AdminResult.ConcurrencyConflict =>
-                    "Please try again.",
+                    "Възникна конфликт при обработката. Моля, опитайте отново.",
 
-                _ => "An unexpected error occurred."
+                _ => "Възникна неочаквана грешка."
             };
         }
     }

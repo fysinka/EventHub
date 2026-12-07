@@ -52,7 +52,7 @@ namespace EventHub.Web.Controllers
             if (!canReview)
             {
                 SetErrorMessage(
-                    "You are not eligible to review this event.");
+                    "Нямате право да публикувате отзив за това събитие.");
 
                 return RedirectToAction(
                     "Details",
@@ -98,7 +98,7 @@ namespace EventHub.Web.Controllers
             if (result == ReviewResult.Success)
             {
                 SetSuccessMessage(
-                    "Your review was published successfully.");
+                    "Отзивът беше публикуван успешно.");
 
                 return RedirectToAction(
                     "Details",
@@ -183,7 +183,7 @@ namespace EventHub.Web.Controllers
             if (result == ReviewResult.Success)
             {
                 SetSuccessMessage(
-                    "Your review was updated successfully.");
+                    "Отзивът беше редактиран успешно.");
 
                 return RedirectToAction(nameof(Mine));
             }
@@ -223,7 +223,7 @@ namespace EventHub.Web.Controllers
             if (result == ReviewResult.Success)
             {
                 SetSuccessMessage(
-                    "Your review was deleted successfully.");
+                    "Отзивът беше изтрит успешно.");
             }
             else
             {
@@ -240,39 +240,39 @@ namespace EventHub.Web.Controllers
             return result switch
             {
                 ReviewResult.EventNotFound =>
-                    "The event could not be found.",
+                    "Събитието не беше намерено.",
 
                 ReviewResult.EventNotApproved =>
-                    "The event has not been approved.",
+                    "Събитието не е одобрено.",
 
                 ReviewResult.EventCancelled =>
-                    "Cancelled events cannot be reviewed.",
+                    "Събитието е отменено.",
 
                 ReviewResult.EventNotEnded =>
-                    "You can review this event after it ends.",
+                    "Можете да оставите отзив след края на събитието.",
 
                 ReviewResult.NoActiveReservation =>
-                    "You must have a valid reservation to review this event.",
+                    "Трябва да имате неотменена резервация, за да оцените това събитие.",
 
                 ReviewResult.AlreadyReviewed =>
-                    "You have already reviewed this event.",
+                    "Вече сте публикували отзив за това събитие.",
 
                 ReviewResult.CannotReviewOwnEvent =>
-                    "You cannot review your own event.",
+                    "Не можете да оценявате собственото си събитие.",
 
                 ReviewResult.UserNotFound =>
-                    "The user account could not be found.",
+                    "Потребителският профил не беше намерен.",
 
                 ReviewResult.ReviewNotFound =>
-                    "The review could not be found.",
+                    "Отзивът не беше намерен.",
 
                 ReviewResult.InvalidData =>
-                    "Please enter a valid rating and comment.",
+                    "Моля, въведете валидна оценка и коментар.",
 
                 ReviewResult.ConcurrencyConflict =>
-                    "Another operation is in progress. Please try again.",
+                    "Възникна конфликт при обработката. Моля, опитайте отново.",
 
-                _ => "An unexpected review error occurred."
+                _ => "Възникна неочаквана грешка при обработката на отзива."
             };
         }
     }
