@@ -9,16 +9,16 @@ namespace EventHub.Data.Seeding
         {
             return new Category[]
             {
-                new Category { Id = 1, Name = "Music" },
-                new Category { Id = 2, Name = "Sports" },
-                new Category { Id = 3, Name = "Education" },
-                new Category { Id = 4, Name = "Technology" },
-                new Category { Id = 5, Name = "Art and Culture" },
-                new Category { Id = 6, Name = "Business" },
-                new Category { Id = 7, Name = "Festivals" },
-                new Category { Id = 8, Name = "Food and Drinks" },
-                new Category { Id = 9, Name = "Gaming" },
-                new Category { Id = 10, Name = "Other" }
+                new Category { Id = 1, Name = "Музика" },
+                new Category { Id = 2, Name = "Спорт" },
+                new Category { Id = 3, Name = "Образование" },
+                new Category { Id = 4, Name = "Технологии" },
+                new Category { Id = 5, Name = "Изкуство и култура" },
+                new Category { Id = 6, Name = "Бизнес" },
+                new Category { Id = 7, Name = "Фестивали" },
+                new Category { Id = 8, Name = "Храни и напитки" },
+                new Category { Id = 9, Name = "Видеоигри" },
+                new Category { Id = 10, Name = "Други" }
             };
         }
     }

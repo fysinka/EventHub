@@ -17,7 +17,7 @@ namespace EventHub.Web.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.13")
+                .HasAnnotation("ProductVersion", "8.0.23")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -124,52 +124,52 @@ namespace EventHub.Web.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Music"
+                            Name = "Музика"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Sports"
+                            Name = "Спорт"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Education"
+                            Name = "Образование"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Technology"
+                            Name = "Технологии"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Art and Culture"
+                            Name = "Изкуство и култура"
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Business"
+                            Name = "Бизнес"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "Festivals"
+                            Name = "Фестивали"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Food and Drinks"
+                            Name = "Храни и напитки"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Gaming"
+                            Name = "Видеоигри"
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Other"
+                            Name = "Други"
                         });
                 });
 
@@ -368,37 +368,37 @@ namespace EventHub.Web.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Address = "10 Example Boulevard",
-                            City = "Sofia",
-                            Name = "Sofia Event Center"
+                            Address = "бул. Примерен 10",
+                            City = "София",
+                            Name = "Център за събития – София"
                         },
                         new
                         {
                             Id = 2,
-                            Address = "25 Example Street",
-                            City = "Plovdiv",
-                            Name = "Plovdiv Cultural Hall"
+                            Address = "ул. Примерна 25",
+                            City = "Пловдив",
+                            Name = "Културна зала – Пловдив"
                         },
                         new
                         {
                             Id = 3,
-                            Address = "15 Example Boulevard",
-                            City = "Varna",
-                            Name = "Varna Conference Center"
+                            Address = "бул. Примерен 15",
+                            City = "Варна",
+                            Name = "Конферентен център – Варна"
                         },
                         new
                         {
                             Id = 4,
-                            Address = "8 Example Street",
-                            City = "Burgas",
-                            Name = "Burgas Music Hall"
+                            Address = "ул. Примерна 8",
+                            City = "Бургас",
+                            Name = "Музикална зала – Бургас"
                         },
                         new
                         {
                             Id = 5,
-                            Address = "12 Example Street",
-                            City = "Stara Zagora",
-                            Name = "Stara Zagora Youth Center"
+                            Address = "ул. Примерна 12",
+                            City = "Стара Загора",
+                            Name = "Младежки център – Стара Загора"
                         });
                 });
 

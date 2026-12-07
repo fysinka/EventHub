@@ -12,37 +12,37 @@ namespace EventHub.Data.Seeding
                 new Venue
                 {
                     Id = 1,
-                    Name = "Sofia Event Center",
-                    Address = "10 Example Boulevard",
-                    City = "Sofia"
+                    Name = "Център за събития – София",
+                    Address = "бул. Примерен 10",
+                    City = "София"
                 },
                 new Venue
                 {
                     Id = 2,
-                    Name = "Plovdiv Cultural Hall",
-                    Address = "25 Example Street",
-                    City = "Plovdiv"
+                    Name = "Културна зала – Пловдив",
+                    Address = "ул. Примерна 25",
+                    City = "Пловдив"
                 },
                 new Venue
                 {
                     Id = 3,
-                    Name = "Varna Conference Center",
-                    Address = "15 Example Boulevard",
-                    City = "Varna"
+                    Name = "Конферентен център – Варна",
+                    Address = "бул. Примерен 15",
+                    City = "Варна"
                 },
                 new Venue
                 {
                     Id = 4,
-                    Name = "Burgas Music Hall",
-                    Address = "8 Example Street",
-                    City = "Burgas"
+                    Name = "Музикална зала – Бургас",
+                    Address = "ул. Примерна 8",
+                    City = "Бургас"
                 },
                 new Venue
                 {
                     Id = 5,
-                    Name = "Stara Zagora Youth Center",
-                    Address = "12 Example Street",
-                    City = "Stara Zagora"
+                    Name = "Младежки център – Стара Загора",
+                    Address = "ул. Примерна 12",
+                    City = "Стара Загора"
                 }
             };
         }
