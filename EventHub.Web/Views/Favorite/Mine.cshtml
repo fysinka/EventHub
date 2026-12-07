@@ -1,116 +1,154 @@
-﻿@model IEnumerable<EventHub.Web.ViewModels.Favorite.FavoriteViewModel>
+﻿@using EventHub.Web.ViewModels.Favorite
+@model IEnumerable<FavoriteViewModel>
 
 @{
-    ViewData["Title"] = "My Favorites";
+    ViewData["Title"] = "Любими събития";
+
+    var timeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
 }
 
 <div class="container py-4">
 
-    <div class="d-flex justify-content-between
-                align-items-center mb-4">
+    <h1 class="fw-bold mb-2">
+        ♥ Любими събития
+    </h1>
 
-        <div>
-            <h1>My Favorites</h1>
-
-            <p class="text-muted">
-                Keep track of events that interest you.
-            </p>
-        </div>
-
-        <a asp-controller="Event"
-           asp-action="All"
-           class="btn btn-primary">
-
-            Explore Events
-
-        </a>
-
-    </div>
+    <p class="text-muted mb-4">
+        Всички събития, които сте запазили на едно място.
+    </p>
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">
+        <div class="card shadow-sm">
 
-            You have no favorite events yet.
+            <div class="card-body text-center py-5">
+
+                <div class="display-4 text-danger">♡</div>
+
+                <h3>Все още нямате любими събития</h3>
+
+                <p class="text-muted">
+                    Разгледайте каталога и запазете
+                    събитията, които ви интересуват.
+                </p>
+
+                <a asp-area=""
+                   asp-controller="Event"
+                   asp-action="All"
+                   class="btn btn-primary">
+
+                    Разгледай събитията
+
+                </a>
+
+            </div>
 
         </div>
     }
     else
     {
-        <p class="text-muted">
-            Saved events: @Model.Count()
-        </p>
-
         <div class="row g-4">
 
             @foreach (var item in Model)
             {
+                var localDate =
+                TimeZoneInfo.ConvertTimeFromUtc(
+                DateTime.SpecifyKind(
+                item.StartDate,
+                DateTimeKind.Utc),
+                timeZone);
+
                 <div class="col-md-6 col-lg-4">
 
-                    <div class="card h-100 shadow-sm">
+                    <div class="card shadow-sm h-100 overflow-hidden">
 
                         @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                         {
                             <img src="@item.ImageUrl"
-                                 class="card-img-top"
                                  alt="@item.Title"
                                  loading="lazy"
-                                 style="height: 200px; object-fit: cover;" />
+                                 class="card-img-top"
+                                 style="height: 210px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-dark text-white
+                                        d-flex justify-content-center
+                                        align-items-center"
+                                 style="height: 210px;">
+
+                                <h2>EventHub</h2>
+
+                            </div>
                         }
 
-                        <div class="card-body">
+                        <div class="card-body d-flex flex-column">
+
+                            <span class="text-primary small mb-2">
+                                @item.CategoryName
+                            </span>
 
                             <h4>@item.Title</h4>
 
                             <p class="text-muted">
-                                @item.CategoryName
-                            </p>
 
-                            <hr />
+                                @localDate.ToString("dd.MM.yyyy HH:mm") ч.
 
-                            <p>
-                                <strong>Venue:</strong>
-                                @item.VenueName
                             </p>
 
                             <p>
-                                <strong>City:</strong>
-                                @item.City
+                                @item.VenueName, @item.City
                             </p>
 
-                            <p>
-                                <strong>Status:</strong>
-                                @item.Status
-                            </p>
+                            @if (item.IsCancelled)
+                            {
+                                <p class="text-danger">
+                                    Събитието е отменено.
+                                </p>
+                            }
+                            else if (item.EndDate <= DateTime.UtcNow)
+                            {
+                                <p class="text-muted">
+                                    Събитието е приключило.
+                                </p>
+                            }
+                            else if (item.StartDate <= DateTime.UtcNow)
+                            {
+                                <p class="text-primary">
+                                    Събитието е в процес.
+                                </p>
+                            }
+                            else if (item.IsSoldOut)
+                            {
+                                <p class="text-danger">
+                                    Няма свободни места.
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="text-success">
 
-                            <p>
-                                <strong>Available seats:</strong>
-                                @item.AvailableSeats
-                            </p>
+                                    Свободни места:
+                                    @item.AvailableSeats
 
-                            <p>
-                                <strong>Average rating:</strong>
-                                @item.AverageRating.ToString("F1")
-                            </p>
+                                </p>
+                            }
 
-                            <p class="text-muted small">
-                                Saved on (UTC):
-                                @item.AddedOn.ToString(
-                                         "dd.MM.yyyy HH:mm")
-                            </p>
+                            <div class="mt-auto">
 
-                            <div class="d-flex gap-2 flex-wrap">
-
-                                <a asp-controller="Event"
+                                <a asp-area=""
+                                   asp-controller="Event"
                                    asp-action="Details"
                                    asp-route-id="@item.Id"
-                                   class="btn btn-outline-primary">
+                                   class="btn btn-primary w-100 mb-2">
 
-                                    Details
+                                    Виж детайли
 
                                 </a>
 
-                                <form asp-controller="Favorite"
+                                <form asp-area=""
+                                      asp-controller="Favorite"
                                       asp-action="Remove"
                                       asp-route-id="@item.Id"
                                       method="post">
@@ -120,9 +158,9 @@
                                            value="true" />
 
                                     <button type="submit"
-                                            class="btn btn-outline-danger">
+                                            class="btn btn-outline-danger w-100">
 
-                                        Remove
+                                        Премахни от любими
 
                                     </button>
 

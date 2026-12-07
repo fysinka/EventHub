@@ -1,4 +1,5 @@
-﻿@model EventHub.Web.ViewModels.Review.ReviewFormViewModel
+﻿@using EventHub.Web.ViewModels.Review
+@model ReviewFormViewModel
 
 <div asp-validation-summary="All"
      class="text-danger mb-3">
@@ -6,33 +7,17 @@
 
 <div class="mb-3">
 
-    <label asp-for="Rating"
-           class="form-label">
-        Your rating
+    <label asp-for="Rating" class="form-label fw-semibold">
+        Оценка на събитието
     </label>
 
-    <select asp-for="Rating"
-            class="form-select">
+    <select asp-for="Rating" class="form-select">
 
-        <option value="5">
-            ★★★★★ - Excellent
-        </option>
-
-        <option value="4">
-            ★★★★☆ - Very good
-        </option>
-
-        <option value="3">
-            ★★★☆☆ - Average
-        </option>
-
-        <option value="2">
-            ★★☆☆☆ - Poor
-        </option>
-
-        <option value="1">
-            ★☆☆☆☆ - Very poor
-        </option>
+        <option value="5">★★★★★ – Отлично</option>
+        <option value="4">★★★★☆ – Много добро</option>
+        <option value="3">★★★☆☆ – Добро</option>
+        <option value="2">★★☆☆☆ – Незадоволително</option>
+        <option value="1">★☆☆☆☆ – Лошо</option>
 
     </select>
 
@@ -43,9 +28,8 @@
 
 <div class="mb-3">
 
-    <label asp-for="Comment"
-           class="form-label">
-        Your review
+    <label asp-for="Comment" class="form-label fw-semibold">
+        Вашият отзив
     </label>
 
     <textarea asp-for="Comment"
@@ -53,15 +37,17 @@
               rows="6"
               minlength="10"
               maxlength="1000"
-              placeholder="Share your experience...">
+              placeholder="Споделете впечатленията си от събитието...">
     </textarea>
-
-    <div class="form-text">
-        Your review must contain between
-        10 and 1000 characters.
-    </div>
 
     <span asp-validation-for="Comment"
           class="text-danger"></span>
+
+    <div class="form-text">
+
+        Отзивът трябва да съдържа между
+        10 и 1000 символа.
+
+    </div>
 
 </div>

@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <Folder Include="Areas\Identity\Data\" />
+    <Folder Include="Controllers\Reservation\" />
     <Folder Include="Views\NewFolder1\" />
     <Folder Include="Views\NewFolder2\" />
   </ItemGroup>

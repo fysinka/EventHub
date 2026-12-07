@@ -1,0 +1,145 @@
+﻿@using EventHub.Web.ViewModels.Review
+@model IEnumerable<ReviewViewModel>
+
+@{
+    ViewData["Title"] = "Моите отзиви";
+
+    var timeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+}
+
+<div class="container py-4">
+
+    <h1 class="fw-bold">Моите отзиви</h1>
+
+    <p class="text-muted mb-4">
+        Преглеждайте и управлявайте публикуваните
+        от вас оценки и отзиви.
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-body text-center py-5">
+
+                <div class="display-4 text-warning">
+                    ☆☆☆☆☆
+                </div>
+
+                <h3>Все още нямате публикувани отзиви</h3>
+
+                <p class="text-muted">
+                    Можете да оставите отзив след приключване
+                    на събитие, за което имате неотменена
+                    резервация.
+                </p>
+
+                <a asp-area=""
+                   asp-controller="Reservation"
+                   asp-action="Mine"
+                   class="btn btn-primary">
+
+                    Моите резервации
+
+                </a>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            var localDate =
+            TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(
+            item.CreatedOn,
+            DateTimeKind.Utc),
+            timeZone);
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                                align-items-start flex-wrap gap-2">
+
+                        <div>
+                            <h4>@item.EventTitle</h4>
+
+                            <p class="text-muted small">
+
+                                @localDate.ToString("dd.MM.yyyy HH:mm") ч.
+
+                                @if (item.IsEdited)
+                                {
+                                    <span> · Редактирано</span>
+                                }
+
+                            </p>
+                        </div>
+
+                        <div class="text-warning fs-4">
+
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                if (i <= item.Rating)
+                                {
+                                    <span>★</span>
+                                }
+                                else
+                                {
+                                    <span>☆</span>
+                                }
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <p style="white-space: pre-wrap;
+                              overflow-wrap: anywhere;">@item.Comment</p>
+
+                    <hr />
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <a asp-area=""
+                           asp-controller="Event"
+                           asp-action="Details"
+                           asp-route-id="@item.EventId"
+                           class="btn btn-outline-primary">
+
+                            Към събитието
+
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-secondary">
+
+                            Редактирай
+
+                        </a>
+
+                        <form asp-action="Delete"
+                              asp-route-id="@item.Id"
+                              method="post"
+                              onsubmit="return confirm('Сигурни ли сте, че искате да изтриете отзива?');">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger">
+
+                                Изтрий
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

@@ -1,7 +1,8 @@
-﻿@model EventHub.Web.ViewModels.Event.EventFormViewModel
+﻿@using EventHub.Web.ViewModels.Event
+@model EventFormViewModel
 
 @{
-    ViewData["Title"] = "Edit Event";
+    ViewData["Title"] = "Редактиране на събитие";
 }
 
 <div class="container py-4">
@@ -10,20 +11,30 @@
 
         <div class="col-lg-8">
 
-            <h1 class="mb-3">
-                Edit Event
+            <h1 class="fw-bold">
+                Редактиране на събитие
             </h1>
 
+            <p class="text-muted">
+                Актуализирайте информацията за събитието.
+            </p>
+
             <div class="alert alert-warning">
-                Updated events must be approved again
-                by an administrator.
+
+                След успешна редакция събитието
+                ще трябва да бъде одобрено отново.
+
+                При активни резервации промяната
+                на датите и мястото не е позволена.
+
             </div>
 
             <div class="card shadow-sm">
 
                 <div class="card-body p-4">
 
-                    <form asp-controller="Event"
+                    <form asp-area=""
+                          asp-controller="Event"
                           asp-action="Edit"
                           asp-route-id="@ViewBag.EventId"
                           method="post">
@@ -31,20 +42,19 @@
                         <partial name="_EventFormPartial"
                                  model="Model" />
 
-                        <div class="d-flex gap-2 mt-4">
+                        <div class="d-flex gap-2 flex-wrap mt-4">
 
                             <button type="submit"
                                     class="btn btn-primary">
 
-                                Save Changes
+                                Запази промените
 
                             </button>
 
-                            <a asp-controller="Event"
-                               asp-action="Mine"
-                               class="btn btn-secondary">
+                            <a asp-action="Mine"
+                               class="btn btn-outline-secondary">
 
-                                Cancel
+                                Отказ
 
                             </a>
 

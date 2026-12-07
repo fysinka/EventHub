@@ -1,87 +1,115 @@
-﻿@model EventHub.Web.ViewModels.Event.EventFormViewModel
+﻿@using EventHub.Web.ViewModels.Event
+@model EventFormViewModel
 
 <div asp-validation-summary="All"
      class="text-danger mb-3">
 </div>
 
 <div class="mb-3">
-    <label asp-for="Title"
-           class="form-label"></label>
+
+    <label asp-for="Title" class="form-label fw-semibold">
+        Заглавие на събитието
+    </label>
 
     <input asp-for="Title"
-           class="form-control" />
+           class="form-control"
+           placeholder="Въведете заглавие"
+           minlength="5"
+           maxlength="100" />
 
     <span asp-validation-for="Title"
           class="text-danger"></span>
+
 </div>
 
 <div class="mb-3">
-    <label asp-for="Description"
-           class="form-label"></label>
+
+    <label asp-for="Description" class="form-label fw-semibold">
+        Описание
+    </label>
 
     <textarea asp-for="Description"
               class="form-control"
-              rows="6"></textarea>
+              rows="6"
+              minlength="20"
+              maxlength="2000"
+              placeholder="Разкажете повече за събитието...">
+    </textarea>
 
     <span asp-validation-for="Description"
           class="text-danger"></span>
+
+    <div class="form-text">
+        Между 20 и 2000 символа.
+    </div>
+
 </div>
 
 <div class="mb-3">
-    <label asp-for="ImageUrl"
-           class="form-label">
-        Image URL
+
+    <label asp-for="ImageUrl" class="form-label fw-semibold">
+        Линк към изображение
     </label>
 
     <input asp-for="ImageUrl"
+           type="url"
            class="form-control"
            placeholder="https://example.com/image.jpg" />
 
     <span asp-validation-for="ImageUrl"
           class="text-danger"></span>
+
+    <div class="form-text">
+        Незадължително поле.
+    </div>
+
 </div>
 
-<div class="row">
+<div class="row g-3 mb-3">
 
-    <div class="col-md-6 mb-3">
-        <label asp-for="StartDate"
-               class="form-label">
-            Start date
+    <div class="col-md-6">
+
+        <label asp-for="StartDate" class="form-label fw-semibold">
+            Начална дата и час
         </label>
 
         <input asp-for="StartDate"
-               type="datetime-local"
                asp-format="{0:yyyy-MM-ddTHH:mm}"
+               type="datetime-local"
                class="form-control" />
 
         <span asp-validation-for="StartDate"
               class="text-danger"></span>
+
     </div>
 
-    <div class="col-md-6 mb-3">
-        <label asp-for="EndDate"
-               class="form-label">
-            End date
+    <div class="col-md-6">
+
+        <label asp-for="EndDate" class="form-label fw-semibold">
+            Крайна дата и час
         </label>
 
         <input asp-for="EndDate"
-               type="datetime-local"
                asp-format="{0:yyyy-MM-ddTHH:mm}"
+               type="datetime-local"
                class="form-control" />
 
         <span asp-validation-for="EndDate"
               class="text-danger"></span>
+
     </div>
 
 </div>
 
 <p class="text-muted small">
-    All dates and times use Bulgarian local time.
+    Датите и часовете се въвеждат по българско местно време.
 </p>
 
 <div class="mb-3">
-    <label asp-for="Capacity"
-           class="form-label"></label>
+
+    <label asp-for="Capacity" class="form-label fw-semibold">
+        Максимален брой участници
+    </label>
 
     <input asp-for="Capacity"
            type="number"
@@ -91,20 +119,18 @@
 
     <span asp-validation-for="Capacity"
           class="text-danger"></span>
+
 </div>
 
 <div class="mb-3">
-    <label asp-for="CategoryId"
-           class="form-label">
-        Category
+
+    <label asp-for="CategoryId" class="form-label fw-semibold">
+        Категория
     </label>
 
-    <select asp-for="CategoryId"
-            class="form-select">
+    <select asp-for="CategoryId" class="form-select">
 
-        <option value="">
-            Select a category
-        </option>
+        <option value="">Изберете категория</option>
 
         @foreach (var category in Model.Categories)
         {
@@ -117,20 +143,18 @@
 
     <span asp-validation-for="CategoryId"
           class="text-danger"></span>
+
 </div>
 
 <div class="mb-3">
-    <label asp-for="VenueId"
-           class="form-label">
-        Venue
+
+    <label asp-for="VenueId" class="form-label fw-semibold">
+        Място на провеждане
     </label>
 
-    <select asp-for="VenueId"
-            class="form-select">
+    <select asp-for="VenueId" class="form-select">
 
-        <option value="">
-            Select a venue
-        </option>
+        <option value="">Изберете място</option>
 
         @foreach (var venue in Model.Venues)
         {
@@ -143,4 +167,5 @@
 
     <span asp-validation-for="VenueId"
           class="text-danger"></span>
+
 </div>

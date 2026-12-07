@@ -1,7 +1,8 @@
-﻿@model EventHub.Web.ViewModels.Review.ReviewFormViewModel
+﻿@using EventHub.Web.ViewModels.Review
+@model ReviewFormViewModel
 
 @{
-    ViewData["Title"] = "Write a Review";
+    ViewData["Title"] = "Напиши отзив";
 }
 
 <div class="container py-4">
@@ -10,18 +11,20 @@
 
         <div class="col-lg-7">
 
-            <h1>Write a Review</h1>
+            <h1 class="fw-bold">
+                Напиши отзив
+            </h1>
 
             <p class="text-muted">
-                Share your experience with the
-                EventHub community.
+                Споделете своето мнение за събитието.
             </p>
 
             <div class="card shadow-sm">
 
                 <div class="card-body p-4">
 
-                    <form asp-controller="Review"
+                    <form asp-area=""
+                          asp-controller="Review"
                           asp-action="Create"
                           asp-route-id="@ViewBag.EventId"
                           method="post">
@@ -29,21 +32,21 @@
                         <partial name="_ReviewFormPartial"
                                  model="Model" />
 
-                        <div class="d-flex gap-2">
+                        <div class="d-flex gap-2 flex-wrap">
 
                             <button type="submit"
                                     class="btn btn-primary">
 
-                                Publish Review
+                                Публикувай отзива
 
                             </button>
 
                             <a asp-controller="Event"
                                asp-action="Details"
                                asp-route-id="@ViewBag.EventId"
-                               class="btn btn-secondary">
+                               class="btn btn-outline-secondary">
 
-                                Cancel
+                                Отказ
 
                             </a>
 

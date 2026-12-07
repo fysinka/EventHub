@@ -1,7 +1,8 @@
-﻿@model EventHub.Web.ViewModels.Review.ReviewFormViewModel
+﻿@using EventHub.Web.ViewModels.Review
+@model ReviewFormViewModel
 
 @{
-    ViewData["Title"] = "Edit Review";
+    ViewData["Title"] = "Редактиране на отзив";
 }
 
 <div class="container py-4">
@@ -10,17 +11,20 @@
 
         <div class="col-lg-7">
 
-            <h1>Edit Review</h1>
+            <h1 class="fw-bold">
+                Редактиране на отзив
+            </h1>
 
             <p class="text-muted">
-                Update your rating and comment.
+                Променете своята оценка или коментар.
             </p>
 
             <div class="card shadow-sm">
 
                 <div class="card-body p-4">
 
-                    <form asp-controller="Review"
+                    <form asp-area=""
+                          asp-controller="Review"
                           asp-action="Edit"
                           asp-route-id="@ViewBag.ReviewId"
                           method="post">
@@ -28,20 +32,19 @@
                         <partial name="_ReviewFormPartial"
                                  model="Model" />
 
-                        <div class="d-flex gap-2">
+                        <div class="d-flex gap-2 flex-wrap">
 
                             <button type="submit"
                                     class="btn btn-primary">
 
-                                Save Changes
+                                Запази промените
 
                             </button>
 
-                            <a asp-controller="Review"
-                               asp-action="Mine"
-                               class="btn btn-secondary">
+                            <a asp-action="Mine"
+                               class="btn btn-outline-secondary">
 
-                                Cancel
+                                Отказ
 
                             </a>
 

@@ -1,27 +1,32 @@
-﻿@model IEnumerable<EventHub.Web.ViewModels.Event.EventAllViewModel>
+﻿@using EventHub.Web.ViewModels.Event
+@model IEnumerable<EventAllViewModel>
 
 @{
-    ViewData["Title"] = "My Events";
+    ViewData["Title"] = "Моите събития";
+
+    var timeZone =
+        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
 }
 
 <div class="container py-4">
 
     <div class="d-flex justify-content-between
-                align-items-center mb-4">
+                align-items-center flex-wrap gap-3 mb-4">
 
         <div>
-            <h1>My Events</h1>
+
+            <h1 class="fw-bold">Моите събития</h1>
 
             <p class="text-muted">
-                Manage your created events.
+                Управлявайте събитията, които организирате.
             </p>
+
         </div>
 
-        <a asp-controller="Event"
-           asp-action="Create"
+        <a asp-action="Create"
            class="btn btn-primary">
 
-            + Create Event
+            + Създай събитие
 
         </a>
 
@@ -30,96 +35,132 @@
     @if (!Model.Any())
     {
         <div class="alert alert-info">
-            You have not created any events yet.
+            Все още нямате създадени събития.
         </div>
     }
     else
     {
         <div class="table-responsive">
 
-            <table class="table table-hover
-                          align-middle">
+            <table class="table table-hover align-middle">
 
-                <thead>
+                <thead class="table-light">
+
                     <tr>
-                        <th>Event</th>
-                        <th>Category</th>
-                        <th>Status</th>
-                        <th>Reservations</th>
-                        <th>Actions</th>
+                        <th>Събитие</th>
+                        <th>Начало</th>
+                        <th>Резервации</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
                     </tr>
+
                 </thead>
 
                 <tbody>
 
                     @foreach (var item in Model)
                     {
+                        var localDate =
+                        TimeZoneInfo.ConvertTimeFromUtc(
+                        DateTime.SpecifyKind(
+                        item.StartDate,
+                        DateTimeKind.Utc),
+                        timeZone);
+
                         <tr>
 
                             <td>
-                                <strong>
-                                    @item.Title
-                                </strong>
 
-                                <br />
+                                <strong>@item.Title</strong>
 
-                                <small class="text-muted">
-                                    @item.City
-                                </small>
+                                <div class="text-muted small">
+                                    @item.CategoryName
+                                </div>
+
                             </td>
 
                             <td>
-                                @item.CategoryName
+                                @localDate.ToString("dd.MM.yyyy HH:mm")
                             </td>
 
                             <td>
-                                @item.Status
-                            </td>
-
-                            <td>
-                                @item.ReservedSeats /
-                                @item.Capacity
+                                @item.ReservedSeats / @item.Capacity
                             </td>
 
                             <td>
 
-                                <div class="d-flex
-                                            gap-2 flex-wrap">
+                                @if (item.IsCancelled)
+                                {
+                                    <span class="badge bg-danger">
+                                        Отменено
+                                    </span>
+                                }
+                                else if (!item.IsApproved &&
+                                item.StartDate <= DateTime.UtcNow)
+                                {
+                                    <span class="badge bg-secondary">
+                                        Изтекло без одобрение
+                                    </span>
+                                }
+                                else if (!item.IsApproved)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Очаква одобрение
+                                    </span>
+                                }
+                                else if (item.EndDate <= DateTime.UtcNow)
+                                {
+                                    <span class="badge bg-secondary">
+                                        Приключило
+                                    </span>
+                                }
+                                else if (item.StartDate <= DateTime.UtcNow)
+                                {
+                                    <span class="badge bg-primary">
+                                        В процес
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">
+                                        Публикувано
+                                    </span>
+                                }
 
-                                    <a asp-controller="Event"
-                                       asp-action="Details"
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex gap-2 flex-wrap">
+
+                                    <a asp-action="Details"
                                        asp-route-id="@item.Id"
-                                       class="btn btn-sm
-                                              btn-outline-primary">
+                                       class="btn btn-sm btn-outline-primary">
 
-                                        Details
+                                        Детайли
 
                                     </a>
 
                                     @if (!item.IsCancelled &&
                                    item.StartDate > DateTime.UtcNow)
                                     {
-                                        <a asp-controller="Event"
-                                           asp-action="Edit"
+                                        <a asp-action="Edit"
                                            asp-route-id="@item.Id"
-                                           class="btn btn-sm
-                                                  btn-outline-secondary">
+                                           class="btn btn-sm btn-outline-secondary">
 
-                                            Edit
+                                            Редактирай
 
                                         </a>
 
-                                        <form asp-controller="Event"
-                                              asp-action="Cancel"
+                                        <form asp-action="Cancel"
                                               asp-route-id="@item.Id"
                                               method="post"
-                                              onsubmit="return confirm('Are you sure you want to cancel this event?');">
+                                              onsubmit="return confirm('Събитието и активните резервации ще бъдат отменени. Сигурни ли сте?');">
 
                                             <button type="submit"
-                                                    class="btn btn-sm
-                                                           btn-outline-danger">
+                                                    class="btn btn-sm btn-outline-danger">
 
-                                                Cancel
+                                                Отмени
 
                                             </button>
 
