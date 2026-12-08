@@ -278,7 +278,9 @@ function initializeEventForm() {
 
         try {
 
-            imageUrl = new URL(value);
+            imageUrl = value === imageInput.dataset.demoImagePath
+                ? new URL(imageInput.dataset.demoImageUrl, window.location.origin)
+                : new URL(value);
 
             if (
                 (imageUrl.protocol !== "http:" &&

@@ -1,5 +1,6 @@
 ﻿
 using System.ComponentModel.DataAnnotations;
+using EventHub.Common.Constants;
 
 using EventHub.Web.ViewModels.Category;
 using EventHub.Web.ViewModels.Venue;
@@ -30,7 +31,6 @@ namespace EventHub.Web.ViewModels.Event
         [StringLength(
             ImageUrlMaxLength,
             ErrorMessage = "Линкът към изображението е прекалено дълъг.")]
-        [Url(ErrorMessage = "Въведете валиден интернет адрес.")]
         [Display(Name = "Изображение")]
         public string? ImageUrl { get; set; }
 
@@ -105,7 +105,7 @@ namespace EventHub.Web.ViewModels.Event
                     new[] { nameof(EndDate) });
             }
 
-            if (!string.IsNullOrWhiteSpace(ImageUrl))
+            if (!string.IsNullOrWhiteSpace(ImageUrl) && !DemoEventImages.IsLocalPath(ImageUrl.Trim()))
             {
                 if (!Uri.TryCreate(
                         ImageUrl.Trim(),

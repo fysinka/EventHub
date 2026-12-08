@@ -536,7 +536,7 @@
                                 @if (!string.IsNullOrWhiteSpace(
                                item.ImageUrl))
                                 {
-                                    <img src="@item.ImageUrl"
+                                    <img src="@Url.Content(item.ImageUrl)"
                                          referrerpolicy="no-referrer"
                                          alt="@item.Title"
                                          class="eh-event-image eh-fallback-image"

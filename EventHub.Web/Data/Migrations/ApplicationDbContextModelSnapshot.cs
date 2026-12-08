@@ -173,6 +173,20 @@ namespace EventHub.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EventHub.Data.Models.DemoSeedRun", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("AppliedOnUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DemoSeedRuns");
+                });
+
             modelBuilder.Entity("EventHub.Data.Models.Event", b =>
                 {
                     b.Property<int>("Id")

@@ -19,9 +19,10 @@ public abstract class SqlServerTest : IAsyncLifetime
     protected const int MissingId = int.MaxValue;
     protected static CancellationToken Cancellation => TestContext.Current.CancellationToken;
     protected DateTime Now { get; } = DateTime.UtcNow;
-    protected ApplicationDbContext Db => scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    protected IServiceProvider Services => scope.ServiceProvider;
+    protected ApplicationDbContext Db => Services.GetRequiredService<ApplicationDbContext>();
     protected UserManager<ApplicationUser> Users =>
-        scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        Services.GetRequiredService<UserManager<ApplicationUser>>();
 
     private readonly ServiceProvider provider;
     private readonly AsyncServiceScope scope;

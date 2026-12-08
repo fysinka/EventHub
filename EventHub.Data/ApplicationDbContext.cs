@@ -15,6 +15,8 @@ namespace EventHub.Data
         {
         }
 
+        public DbSet<DemoSeedRun> DemoSeedRuns { get; set; } = null!;
+
         public DbSet<Event> Events { get; set; } = null!;
 
         public DbSet<Category> Categories { get; set; } = null!;

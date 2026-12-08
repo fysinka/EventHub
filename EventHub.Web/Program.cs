@@ -109,6 +109,20 @@ public class Program
 
             if (app.Environment.IsDevelopment())
             {
+                if (app.Configuration.GetValue<bool>("DemoData:Enabled"))
+                {
+                    var seeder = new DemoDataSeeder(
+                        services.GetRequiredService<ApplicationDbContext>(),
+                        services.GetRequiredService<UserManager<ApplicationUser>>(),
+                        roleManager);
+
+                    if (await seeder.SeedAsync(() => new ConfigurationBuilder()
+                            .AddUserSecrets<Program>().Build()["DemoData:Password"]))
+                    {
+                        app.Logger.LogInformation("The EventHub demonstration data was initialized.");
+                    }
+                }
+
                 var adminEmail = app.Configuration["AdminAccount:Email"];
                 var adminPassword = app.Configuration["AdminAccount:Password"];
 
