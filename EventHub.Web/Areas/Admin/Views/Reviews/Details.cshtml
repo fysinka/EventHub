@@ -2,110 +2,183 @@
 
 @{
     ViewData["Title"] = "Детайли за отзив";
+
+    var timeZone =
+        TimeZoneInfo.FindSystemTimeZoneById(
+            "FLE Standard Time");
+
+    DateTime ToLocalTime(DateTime date)
+    {
+        return TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(
+                date,
+                DateTimeKind.Utc),
+            timeZone);
+    }
+
+    var localCreatedOn =
+        ToLocalTime(Model.CreatedOn);
+
+    string initial =
+        string.IsNullOrWhiteSpace(Model.UserName)
+        ? "?"
+        : Model.UserName.Substring(0, 1)
+            .ToUpperInvariant();
 }
 
-<h1 class="fw-bold">
-    Детайли за отзив
-</h1>
+<div class="eh-admin-management">
 
-<div class="card shadow-sm mt-4">
+    <a asp-area="Admin"
+       asp-controller="Reviews"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
 
-    <div class="card-body">
+        ← Назад към отзивите
 
-        <h4>Информация за автора</h4>
+    </a>
 
-        <p>
-            <strong>Име:</strong>
-            @Model.UserName
-        </p>
+    <!-- ЗАГЛАВНА СЕКЦИЯ -->
 
-        <p>
-            <strong>Имейл:</strong>
-            @Model.UserEmail
-        </p>
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-        <hr />
+        <div class="eh-hero-content">
 
-        <h4>Информация за събитието</h4>
+            <div class="eh-hero-label mb-3">
 
-        <p>
-            <strong>Заглавие:</strong>
-            @Model.EventTitle
-        </p>
+                Модериране на съдържанието
 
-        <p>
-            <strong>Одобрено:</strong>
-            @(Model.IsEventApproved ? "Да" : "Не")
-        </p>
+            </div>
 
-        <p>
-            <strong>Отменено:</strong>
-            @(Model.IsEventCancelled ? "Да" : "Не")
-        </p>
+            <h1 class="mb-3">
 
-        <hr />
+                Детайли за отзив
 
-        <h4>Съдържание на отзива</h4>
+            </h1>
 
-        <div class="text-warning fs-3 mb-3">
+            <p class="mb-0">
 
-            @for (int i = 1; i <= 5; i++)
-            {
-                if (i <= Model.Rating)
+                Преглед на автора, събитието
+                и съдържанието на публикувания отзив.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ОСНОВНА ИНФОРМАЦИЯ -->
+
+    <div class="eh-admin-information-grid my-4">
+
+        <!-- АВТОР -->
+
+        <article class="eh-admin-panel">
+
+            <div class="eh-eyebrow mb-4">
+                Информация за автора
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+
+                <div class="eh-admin-user-avatar eh-tone-indigo"
+                     aria-hidden="true">
+
+                    @initial
+
+                </div>
+
+                <div class="eh-admin-review-identity">
+
+                    <h5 class="mb-1">
+
+                        @Model.UserName
+
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+
+                        @Model.UserEmail
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a asp-area="Admin"
+               asp-controller="Users"
+               asp-action="Details"
+               asp-route-id="@Model.UserId"
+               class="btn btn-outline-primary w-100">
+
+                Виж профила на автора →
+
+            </a>
+
+        </article>
+
+        <!-- СЪБИТИЕ -->
+
+        <article class="eh-admin-panel">
+
+            <div class="eh-eyebrow mb-4">
+                Информация за събитието
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-3">
+
+                <div class="eh-category-icon eh-tone-purple"
+                     aria-hidden="true">
+
+                    📅
+
+                </div>
+
+                <h5 class="mb-0 eh-admin-break-text">
+
+                    @Model.EventTitle
+
+                </h5>
+
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+
+                @if (Model.IsEventApproved)
                 {
-                    <span>★</span>
+                    <span class="badge bg-success">
+
+                        Одобрено
+
+                    </span>
                 }
                 else
                 {
-                    <span>☆</span>
+                    <span class="badge bg-warning">
+
+                        Неодобрено
+
+                    </span>
                 }
-            }
 
-        </div>
+                @if (Model.IsEventCancelled)
+                {
+                    <span class="badge bg-danger">
 
-        <p>
-            <strong>Оценка:</strong>
-            @Model.Rating / 5
-        </p>
+                        Отменено
 
-        <div class="bg-light rounded p-3 mb-3">
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">
 
-            <p class="mb-0"
-               style="white-space: pre-wrap;">@Model.Comment</p>
+                        Не е отменено
 
-        </div>
+                    </span>
+                }
 
-        <p>
-            <strong>Брой символи:</strong>
-            @Model.CommentLength
-        </p>
-
-        <p>
-            <strong>Публикувано (UTC):</strong>
-
-            @Model.CreatedOn.ToString("dd.MM.yyyy HH:mm")
-        </p>
-
-        @if (Model.ModifiedOn.HasValue)
-        {
-            <p>
-                <strong>Последна редакция (UTC):</strong>
-
-                @Model.ModifiedOn.Value.ToString(
-                         "dd.MM.yyyy HH:mm")
-            </p>
-        }
-
-        <hr />
-
-        <div class="d-flex gap-2 flex-wrap">
-
-            <a asp-action="Index"
-               class="btn btn-secondary">
-
-                Назад към отзивите
-
-            </a>
+            </div>
 
             @if (Model.IsEventApproved)
             {
@@ -113,29 +186,225 @@
                    asp-controller="Event"
                    asp-action="Details"
                    asp-route-id="@Model.EventId"
-                   class="btn btn-outline-primary">
+                   class="btn btn-outline-primary w-100">
 
-                    Към събитието
+                    Към събитието →
 
                 </a>
             }
 
-            <form asp-action="Delete"
-                  asp-route-id="@Model.Id"
-                  method="post"
-                  onsubmit="return confirm('Изтриването е окончателно. Сигурни ли сте?');">
+        </article>
 
-                <button type="submit"
-                        class="btn btn-danger">
+    </div>
 
-                    Изтрий отзива
+    <!-- СЪДЪРЖАНИЕ НА ОТЗИВА -->
 
-                </button>
+    <section class="eh-admin-panel mb-4">
 
-            </form>
+        <div class="eh-section-header">
+
+            <div>
+
+                <div class="eh-eyebrow mb-2">
+
+                    Потребителско мнение
+
+                </div>
+
+                <h3 class="mb-0">
+
+                    Съдържание на отзива
+
+                </h3>
+
+            </div>
+
+            @if (Model.IsEdited)
+            {
+                <span class="badge bg-secondary">
+
+                    Редактиран отзив
+
+                </span>
+            }
 
         </div>
 
-    </div>
+        <div class="eh-admin-review-score mb-4">
+
+            <div class="eh-rating-large">
+
+                @Model.Rating
+
+                <small>/ 5</small>
+
+            </div>
+
+            <div class="eh-review-stars"
+                 aria-label="@($"{Model.Rating} от 5 звезди")">
+
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <span aria-hidden="true">@(i <= Model.Rating ? "★" : "☆")</span>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="eh-admin-review-comment">
+
+            <p class="eh-review-comment mb-0">@Model.Comment</p>
+
+        </div>
+
+        <div class="eh-admin-review-meta mt-3">
+
+            <span>
+
+                Брой символи: @Model.CommentLength
+
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- ИСТОРИЯ НА ОТЗИВА -->
+
+    <section class="eh-admin-panel mb-4">
+
+        <h5 class="mb-4">
+
+            Информация за публикацията
+
+        </h5>
+
+        <div class="eh-admin-information-grid">
+
+            <div class="eh-admin-info-block">
+
+                <div class="eh-eyebrow mb-3">
+
+                    Публикувано на
+
+                </div>
+
+                <strong>
+
+                    @localCreatedOn.ToString(
+                             "dd.MM.yyyy HH:mm") ч.
+
+                </strong>
+
+            </div>
+
+            <div class="eh-admin-info-block">
+
+                <div class="eh-eyebrow mb-3">
+
+                    Последна редакция
+
+                </div>
+
+                @if (Model.ModifiedOn.HasValue)
+                {
+                    <strong>
+
+                        @ToLocalTime(Model.ModifiedOn.Value)
+                        .ToString("dd.MM.yyyy HH:mm") ч.
+
+                    </strong>
+                }
+                else
+                {
+                    <span class="text-muted">
+
+                        Не е редактиран
+
+                    </span>
+                }
+
+            </div>
+
+        </div>
+
+        <p class="text-muted small mt-3 mb-0">
+
+            Всички часове са по българско местно време.
+
+        </p>
+
+    </section>
+
+    <!-- МОДЕРИРАНЕ -->
+
+    <section class="eh-admin-danger-panel mb-4">
+
+        <div class="d-flex align-items-center gap-3 mb-3">
+
+            <div class="eh-category-icon eh-tone-pink"
+                 aria-hidden="true">
+
+                !
+
+            </div>
+
+            <div>
+
+                <h5 class="mb-1">
+
+                    Модериране на отзива
+
+                </h5>
+
+                <p class="text-muted small mb-0">
+
+                    Административно действие
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="text-muted">
+
+            Използвай изтриването при неподходящо
+            съдържание, обиди, спам или нарушение
+            на правилата на платформата.
+
+        </p>
+
+        <div class="alert alert-danger">
+
+            <strong>Внимание!</strong>
+
+            <p class="small mb-0 mt-1">
+
+                Изтриването е окончателно.
+                Отзивът няма да може да бъде възстановен.
+
+            </p>
+
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Reviews"
+              asp-action="Delete"
+              asp-route-id="@Model.Id"
+              method="post"
+              onsubmit="return confirm('Изтриването е окончателно. Сигурни ли сте, че искате да изтриете този отзив?');">
+
+            <button type="submit"
+                    class="btn btn-danger">
+
+                Изтрий окончателно отзива
+
+            </button>
+
+        </form>
+
+    </section>
 
 </div>

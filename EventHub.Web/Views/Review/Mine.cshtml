@@ -1,127 +1,432 @@
 ﻿@using EventHub.Web.ViewModels.Review
+
 @model IEnumerable<ReviewViewModel>
 
 @{
     ViewData["Title"] = "Моите отзиви";
 
+    var reviews = Model.ToList();
+
     var timeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+        TimeZoneInfo.FindSystemTimeZoneById(
+            "FLE Standard Time");
+
+    DateTime ToLocalTime(DateTime date)
+    {
+        return TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(date, DateTimeKind.Utc),
+            timeZone);
+    }
+
+    double averageRating =
+        reviews.Any()
+        ? reviews.Average(r => r.Rating)
+        : 0;
+
+    int editedCount =
+        reviews.Count(r => r.IsEdited);
 }
 
-<div class="container py-4">
+<div class="eh-activity-page">
 
-    <h1 class="fw-bold">Моите отзиви</h1>
+    <section class="eh-hero eh-activity-hero eh-fade-in">
 
-    <p class="text-muted mb-4">
-        Преглеждайте и управлявайте публикуваните
-        от вас оценки и отзиви.
-    </p>
+        <div class="eh-hero-content">
 
-    @if (!Model.Any())
-    {
-        <div class="card shadow-sm">
-            <div class="card-body text-center py-5">
+            <div class="eh-hero-label mb-3">
 
-                <div class="display-4 text-warning">
-                    ☆☆☆☆☆
-                </div>
-
-                <h3>Все още нямате публикувани отзиви</h3>
-
-                <p class="text-muted">
-                    Можете да оставите отзив след приключване
-                    на събитие, за което имате неотменена
-                    резервация.
-                </p>
-
-                <a asp-area=""
-                   asp-controller="Reservation"
-                   asp-action="Mine"
-                   class="btn btn-primary">
-
-                    Моите резервации
-
-                </a>
+                Моята активност
 
             </div>
+
+            <h1 class="mb-3">
+
+                Моите отзиви
+
+            </h1>
+
+            <p class="mb-0">
+
+                Споделяй своите преживявания
+                и помагай на другите да откриват
+                интересни събития.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <partial name="/Views/Shared/_ActivityNavPartial.cshtml" />
+
+    <!-- СТАТИСТИКИ -->
+
+    <section class="row g-3 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="eh-home-stat h-100">
+
+                <div class="eh-category-icon eh-tone-indigo"
+                     aria-hidden="true">
+
+                    💬
+
+                </div>
+
+                <div>
+
+                    <div class="eh-stat-value">
+
+                        @reviews.Count
+
+                    </div>
+
+                    <div class="eh-stat-label">
+
+                        Публикувани отзиви
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-6 col-md-4">
+
+            <div class="eh-home-stat h-100">
+
+                <div class="eh-category-icon eh-tone-orange"
+                     aria-hidden="true">
+
+                    ★
+
+                </div>
+
+                <div>
+
+                    <div class="eh-stat-value">
+
+                        @(reviews.Any()
+                            ? averageRating.ToString("F1")
+                            : "—")
+
+                    </div>
+
+                    <div class="eh-stat-label">
+
+                        Средна дадена оценка
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-6 col-md-4">
+
+            <div class="eh-home-stat h-100">
+
+                <div class="eh-category-icon eh-tone-purple"
+                     aria-hidden="true">
+
+                    ✎
+
+                </div>
+
+                <div>
+
+                    <div class="eh-stat-value">
+
+                        @editedCount
+
+                    </div>
+
+                    <div class="eh-stat-label">
+
+                        Редактирани отзиви
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="eh-section-header">
+
+        <div>
+
+            <div class="eh-eyebrow mb-2">
+
+                Твоето мнение има значение
+
+            </div>
+
+            <h2 class="mb-2">
+
+                Публикувани отзиви
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Преглеждай и управлявай своите оценки.
+
+            </p>
+
+        </div>
+
+        <a asp-area=""
+           asp-controller="Reservation"
+           asp-action="Mine"
+           class="btn btn-outline-primary">
+
+            Моите резервации →
+
+        </a>
+
+    </div>
+
+    @if (!reviews.Any())
+    {
+        <div class="eh-empty-state">
+
+            <div class="eh-review-stars mb-3"
+                 aria-hidden="true">
+
+                ☆☆☆☆☆
+
+            </div>
+
+            <h3 class="mb-3">
+
+                Все още нямаш публикувани отзиви
+
+            </h3>
+
+            <p class="text-muted mb-4">
+
+                Можеш да оставиш отзив след
+                приключване на събитие, за което
+                имаш неотменена резервация.
+
+            </p>
+
+            <a asp-area=""
+               asp-controller="Reservation"
+               asp-action="Mine"
+               class="btn btn-primary">
+
+                Моите резервации
+
+            </a>
+
         </div>
     }
     else
     {
-        @foreach (var item in Model)
-        {
-            var localDate =
-            TimeZoneInfo.ConvertTimeFromUtc(
-            DateTime.SpecifyKind(
-            item.CreatedOn,
-            DateTimeKind.Utc),
-            timeZone);
+        <!-- РАЗПРЕДЕЛЕНИЕ НА ОЦЕНКИТЕ -->
 
-            <div class="card shadow-sm mb-3">
-                <div class="card-body p-4">
+        <section class="eh-details-panel mb-4">
+
+            <h4 class="mb-4">
+
+                Твоите оценки
+
+            </h4>
+
+            <div class="eh-rating-summary">
+
+                <div class="eh-rating-summary-main">
+
+                    <div class="eh-rating-large">
+
+                        @averageRating.ToString("F1")
+
+                    </div>
+
+                    <div class="eh-review-stars"
+                         aria-hidden="true">
+
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <span>@(i <= Math.Round(averageRating) ? "★" : "☆")</span>
+                        }
+
+                    </div>
+
+                    <p class="text-muted small mb-0">
+
+                        Средно от @reviews.Count отзива
+
+                    </p>
+
+                </div>
+
+                <div class="eh-rating-distribution">
+
+                    @for (int rating = 5; rating >= 1; rating--)
+                    {
+                        int count =
+                        reviews.Count(
+                        r => r.Rating == rating);
+
+                        <div class="eh-rating-row">
+
+                            <span>
+
+                                @rating ★
+
+                            </span>
+
+                            <progress value="@count"
+                                      max="@reviews.Count"
+                                      class="eh-rating-progress"
+                                      aria-label="@($"{rating} звезди: {count} отзива")">
+                            </progress>
+
+                            <span class="text-muted">
+
+                                @count
+
+                            </span>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- СПИСЪК С ОТЗИВИ -->
+
+        <div class="eh-review-list">
+
+            @foreach (var item in reviews)
+            {
+                var localDate =
+                ToLocalTime(item.CreatedOn);
+
+                <article class="eh-review-card eh-my-review-card">
 
                     <div class="d-flex justify-content-between
-                                align-items-start flex-wrap gap-2">
+                                align-items-start flex-wrap
+                                gap-3 mb-4">
 
-                        <div>
-                            <h4>@item.EventTitle</h4>
+                        <div class="d-flex align-items-center gap-3">
 
-                            <p class="text-muted small">
+                            <div class="eh-category-icon
+                                        eh-tone-orange"
+                                 aria-hidden="true">
 
-                                @localDate.ToString("dd.MM.yyyy HH:mm") ч.
+                                ★
 
-                                @if (item.IsEdited)
-                                {
-                                    <span> · Редактирано</span>
-                                }
+                            </div>
 
-                            </p>
+                            <div>
+
+                                <div class="eh-eyebrow mb-1">
+
+                                    Отзив за събитие
+
+                                </div>
+
+                                <h4 class="mb-2">
+
+                                    @item.EventTitle
+
+                                </h4>
+
+                                <div class="text-muted small">
+
+                                    @localDate.ToString(
+                                             "dd.MM.yyyy HH:mm") ч.
+
+                                    @if (item.IsEdited)
+                                    {
+                                        <span> · Редактирано</span>
+                                    }
+
+                                </div>
+
+                            </div>
+
                         </div>
 
-                        <div class="text-warning fs-4">
+                        <div class="text-end">
 
-                            @for (int i = 1; i <= 5; i++)
-                            {
-                                if (i <= item.Rating)
+                            <div class="eh-review-stars"
+                                 aria-label="@($"{item.Rating} от 5 звезди")">
+
+                                @for (int i = 1; i <= 5; i++)
                                 {
-                                    <span>★</span>
+                                    <span aria-hidden="true">@(i <= item.Rating ? "★" : "☆")</span>
                                 }
-                                else
-                                {
-                                    <span>☆</span>
-                                }
-                            }
+
+                            </div>
+
+                            <span class="text-muted small">
+
+                                @item.Rating / 5
+
+                            </span>
 
                         </div>
 
                     </div>
 
-                    <p style="white-space: pre-wrap;
-                              overflow-wrap: anywhere;">@item.Comment</p>
+                    <div class="eh-my-review-comment">
 
-                    <hr />
+                        <p class="eh-review-comment mb-0">@item.Comment</p>
 
-                    <div class="d-flex gap-2 flex-wrap">
+                    </div>
+
+                    @if (item.ModifiedOn.HasValue)
+                    {
+                        <p class="text-muted small mt-3 mb-0">
+
+                            Последна редакция:
+                            @ToLocalTime(item.ModifiedOn.Value).ToString(
+                                     "dd.MM.yyyy HH:mm") ч.
+
+                        </p>
+                    }
+
+                    <div class="eh-review-actions">
 
                         <a asp-area=""
                            asp-controller="Event"
                            asp-action="Details"
                            asp-route-id="@item.EventId"
-                           class="btn btn-outline-primary">
+                           class="btn btn-primary">
 
-                            Към събитието
+                            Към събитието →
 
                         </a>
 
-                        <a asp-action="Edit"
+                        <a asp-area=""
+                           asp-controller="Review"
+                           asp-action="Edit"
                            asp-route-id="@item.Id"
-                           class="btn btn-outline-secondary">
+                           class="btn btn-outline-primary">
 
                             Редактирай
 
                         </a>
 
-                        <form asp-action="Delete"
+                        <form asp-area=""
+                              asp-controller="Review"
+                              asp-action="Delete"
                               asp-route-id="@item.Id"
                               method="post"
                               onsubmit="return confirm('Сигурни ли сте, че искате да изтриете отзива?');">
@@ -137,9 +442,10 @@
 
                     </div>
 
-                </div>
-            </div>
-        }
+                </article>
+            }
+
+        </div>
     }
 
 </div>

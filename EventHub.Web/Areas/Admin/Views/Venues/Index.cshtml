@@ -3,236 +3,508 @@
 @{
     ViewData["Title"] = "Управление на места";
 
+    var venues = Model.ToList();
+
     var cities = ViewBag.Cities as IEnumerable<string>
         ?? Enumerable.Empty<string>();
+
+    string search =
+        Convert.ToString(ViewBag.Search) ?? "";
+
+    string selectedCity =
+        Convert.ToString(ViewBag.City) ?? "";
+
+    int citiesCount = venues
+        .Select(v => v.City)
+        .Distinct()
+        .Count();
+
+    int usedCount = venues.Count(
+        v => v.EventsCount > 0);
+
+    int totalEvents = venues.Sum(
+        v => v.EventsCount);
 }
 
-<div class="d-flex justify-content-between
-            align-items-center flex-wrap gap-3 mb-4">
+<div class="eh-admin-management">
 
-    <div>
+    <!-- ЗАГЛАВНА СЕКЦИЯ -->
 
-        <h1 class="fw-bold">
-            Управление на места
-        </h1>
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-        <p class="text-muted mb-0">
-            Управлявайте местата за провеждане
-            на събития.
-        </p>
+        <div class="eh-hero-content">
+
+            <div class="eh-hero-label mb-3">
+                Администрация
+            </div>
+
+            <h1 class="mb-3">
+                Управление на места
+            </h1>
+
+            <p class="mb-4">
+
+                Управлявай местата за провеждане
+                на събития и разширявай възможностите
+                на организаторите в EventHub.
+
+            </p>
+
+            <a asp-area="Admin"
+               asp-controller="Venues"
+               asp-action="Create"
+               class="btn eh-btn-white">
+
+                + Ново място
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- СТАТИСТИКИ -->
+
+    <section class="eh-admin-primary-grid my-4"
+             aria-label="Статистики за намерените места">
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-indigo mb-3"
+                 aria-hidden="true">
+
+                📍
+
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @venues.Count
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Намерени места
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-blue mb-3"
+                 aria-hidden="true">
+
+                🏙
+
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @citiesCount
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Градове в резултатите
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-green mb-3"
+                 aria-hidden="true">
+
+                ✓
+
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @usedCount
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Използвани места
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-purple mb-3"
+                 aria-hidden="true">
+
+                📅
+
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @totalEvents
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Свързани събития
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- ТЪРСЕНЕ И ФИЛТРИРАНЕ -->
+
+    <section class="eh-admin-panel mb-4">
+
+        <div class="eh-section-header">
+
+            <div>
+
+                <h5 class="mb-1">
+                    Търсене и филтриране
+                </h5>
+
+                <p class="text-muted small mb-0">
+
+                    Намери място по име, адрес или град.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <form asp-area="Admin"
+              asp-controller="Venues"
+              asp-action="Index"
+              method="get"
+              class="row g-3">
+
+            <div class="col-xl-8">
+
+                <label for="venueSearch"
+                       class="form-label">
+
+                    Търсене
+
+                </label>
+
+                <div class="eh-catalog-search">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="7" />
+
+                        <path d="m16 16 5 5" />
+
+                    </svg>
+
+                    <input type="search"
+                           id="venueSearch"
+                           name="search"
+                           value="@search"
+                           class="form-control"
+                           placeholder="Потърси по име, адрес или град..." />
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-4">
+
+                <label for="venueCity"
+                       class="form-label">
+
+                    Град
+
+                </label>
+
+                <select id="venueCity"
+                        name="city"
+                        class="form-select">
+
+                    <option value="">
+                        Всички градове
+                    </option>
+
+                    @foreach (var city in cities)
+                    {
+                        <option value="@city"
+                                selected="@(selectedCity == city)">
+
+                            @city
+
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-12 d-flex gap-2 flex-wrap">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Покажи резултатите
+
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Venues"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Изчисти филтрите
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- СПИСЪК С МЕСТА -->
+
+    <div class="eh-section-header">
+
+        <div>
+
+            <div class="eh-eyebrow mb-2">
+
+                Локации
+
+            </div>
+
+            <h3 class="mb-2">
+
+                Места за провеждане на събития
+
+            </h3>
+
+            <p class="text-muted small mb-0">
+
+                Намерени места: @venues.Count
+
+            </p>
+
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Venues"
+           asp-action="Create"
+           class="btn btn-primary">
+
+            + Добави място
+
+        </a>
 
     </div>
 
-    <a asp-action="Create"
-       class="btn btn-primary">
+    @if (!venues.Any())
+    {
+        <div class="eh-empty-state">
 
-        + Ново място
+            <div class="eh-empty-icon mb-3"
+                 aria-hidden="true">
 
-    </a>
+                📍
 
-</div>
+            </div>
 
-<!-- Търсене и филтриране -->
+            <h4 class="mb-3">
 
-<form asp-area="Admin"
-      asp-controller="Venues"
-      asp-action="Index"
-      method="get"
-      class="row g-3 mb-4">
+                Няма намерени места
 
-    <div class="col-md-6">
+            </h4>
 
-        <input type="text"
-               name="search"
-               value="@ViewBag.Search"
-               class="form-control"
-               placeholder="Търсене по име, адрес или град..." />
+            <p class="text-muted mb-4">
 
-    </div>
+                Промени критериите за търсене
+                или добави ново място.
 
-    <div class="col-md-4">
+            </p>
 
-        <select name="city" class="form-select">
+            <div class="d-flex justify-content-center
+                        gap-2 flex-wrap">
 
-            <option value="">
-                Всички градове
-            </option>
+                <a asp-area="Admin"
+                   asp-controller="Venues"
+                   asp-action="Index"
+                   class="btn btn-outline-primary">
 
-            @foreach (var city in cities)
+                    Всички места
+
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Venues"
+                   asp-action="Create"
+                   class="btn btn-primary">
+
+                    Добави място
+
+                </a>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="eh-admin-category-grid">
+
+            @foreach (var item in venues)
             {
-                <option value="@city"
-                        selected="@(ViewBag.City == city)">
+                <article class="eh-admin-category-card
+                                eh-admin-venue-card">
 
-                    @city
+                    <div class="eh-admin-venue-cover"
+                         aria-hidden="true">
 
-                </option>
-            }
+                        <svg viewBox="0 0 24 24"
+                             width="52"
+                             height="52"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.3"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
 
-        </select>
+                            <path d="M3 21h18" />
 
-    </div>
+                            <path d="M5 21V7l8-4v18" />
 
-    <div class="col-md-2">
+                            <path d="M13 21V11l6-3v13" />
 
-        <button type="submit"
-                class="btn btn-primary w-100">
+                            <path d="M9 9v.01M9 13v.01M9 17v.01M16 13v.01M16 17v.01" />
 
-            Търсене
+                        </svg>
 
-        </button>
+                        <span>EVENTHUB VENUES</span>
 
-    </div>
+                    </div>
 
-</form>
+                    <div class="eh-admin-category-content">
 
-<!-- Статистики -->
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-center
+                                    flex-wrap gap-2 mb-3">
 
-<div class="row g-3 mb-4">
+                            <span class="badge bg-primary">
 
-    <div class="col-md-6">
+                                @item.City
 
-        <div class="card shadow-sm h-100">
+                            </span>
 
-            <div class="card-body">
+                            @if (item.EventsCount > 0)
+                            {
+                                <span class="badge bg-success">
 
-                <p class="text-muted mb-1">
-                    Намерени места
-                </p>
+                                    Използвано
 
-                <h2 class="fw-bold text-primary">
-                    @Model.Count()
-                </h2>
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
 
-            </div>
+                                    Неизползвано
 
-        </div>
+                                </span>
+                            }
 
-    </div>
+                        </div>
 
-    <div class="col-md-6">
+                        <h5 class="eh-admin-category-name">
 
-        <div class="card shadow-sm h-100">
-
-            <div class="card-body">
-
-                <p class="text-muted mb-1">
-                    Градове в резултатите
-                </p>
-
-                <h2 class="fw-bold text-success">
-                    @Model.Select(v => v.City).Distinct().Count()
-                </h2>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-@if (!Model.Any())
-{
-    <div class="alert alert-info">
-
-        Няма намерени места.
-
-    </div>
-}
-else
-{
-    <div class="table-responsive">
-
-        <table class="table table-hover align-middle">
-
-            <thead class="table-light">
-
-                <tr>
-
-                    <th>Име</th>
-
-                    <th>Град</th>
-
-                    <th>Адрес</th>
-
-                    <th>Събития</th>
-
-                    <th>Действия</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @foreach (var item in Model)
-                {
-                    <tr>
-
-                        <td class="fw-semibold">
                             @item.Name
-                        </td>
 
-                        <td>
-                            @item.City
-                        </td>
+                        </h5>
 
-                        <td>
-                            @item.Address
-                        </td>
+                        <div class="eh-venue-address mb-3">
 
-                        <td>
-                            @item.EventsCount
-                        </td>
+                            <span aria-hidden="true">📍</span>
 
-                        <td>
+                            <div>
 
-                            <div class="d-flex gap-2 flex-wrap">
+                                <strong>@item.City</strong>
 
-                                <a asp-action="Edit"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-sm btn-outline-primary">
+                                <p class="text-muted small mb-0">
 
-                                    Редактиране
+                                    @item.Address
 
-                                </a>
-
-                                @if (item.CanDelete)
-                                {
-                                    <form asp-action="Delete"
-                                          asp-route-id="@item.Id"
-                                          method="post"
-                                          onsubmit="return confirm('Сигурни ли сте, че искате да изтриете това място?');">
-
-                                        <button type="submit"
-                                                class="btn btn-sm btn-outline-danger">
-
-                                            Изтриване
-
-                                        </button>
-
-                                    </form>
-                                }
-                                else
-                                {
-                                    <span class="text-muted small
-                                                 align-self-center">
-
-                                        Използва се от събития
-
-                                    </span>
-                                }
+                                </p>
 
                             </div>
 
-                        </td>
+                        </div>
 
-                    </tr>
-                }
+                        <div class="eh-admin-category-metric">
 
-            </tbody>
+                            <strong>
 
-        </table>
+                                @item.EventsCount
 
-    </div>
-}
+                            </strong>
+
+                            <span>
+
+                                Свързани събития
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="eh-admin-category-actions">
+
+                        <a asp-area="Admin"
+                           asp-controller="Venues"
+                           asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-primary w-100">
+
+                            Редактирай
+
+                        </a>
+
+                        @if (item.CanDelete)
+                        {
+                            <form asp-area="Admin"
+                                  asp-controller="Venues"
+                                  asp-action="Delete"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Сигурни ли сте, че искате да изтриете това място?');">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger w-100">
+
+                                    Изтрий
+
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="eh-admin-category-protected">
+
+                                <span aria-hidden="true">🔒</span>
+
+                                Използва се от събития
+
+                            </div>
+                        }
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</div>

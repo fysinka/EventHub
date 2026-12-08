@@ -1,17 +1,41 @@
 ﻿@model AdminVenueFormViewModel
 
 <div asp-validation-summary="All"
-     class="text-danger mb-3">
+     class="text-danger mb-3"
+     role="alert">
 </div>
 
-<!-- Име на мястото -->
+<!-- ОСНОВНА ИНФОРМАЦИЯ -->
 
-<div class="mb-3">
+<div class="eh-form-section-heading">
+
+    <div class="eh-form-step">01</div>
+
+    <div>
+
+        <h4 class="mb-1">
+
+            Основна информация
+
+        </h4>
+
+        <p class="text-muted small mb-0">
+
+            Въведи разпознаваемо име на мястото.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="mb-4">
 
     <label asp-for="Name"
-           class="form-label fw-semibold">
+           class="form-label">
 
         Име на мястото
+        <span class="text-danger">*</span>
 
     </label>
 
@@ -27,25 +51,50 @@
     </span>
 
     <div class="form-text">
+
         Между 3 и 100 символа.
+
     </div>
 
 </div>
 
-<!-- Град -->
+<!-- МЕСТОПОЛОЖЕНИЕ -->
 
-<div class="mb-3">
+<div class="eh-form-section-heading mt-5">
+
+    <div class="eh-form-step">02</div>
+
+    <div>
+
+        <h4 class="mb-1">
+
+            Местоположение
+
+        </h4>
+
+        <p class="text-muted small mb-0">
+
+            Посочи точния град и адрес.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="mb-4">
 
     <label asp-for="City"
-           class="form-label fw-semibold">
+           class="form-label">
 
         Град
+        <span class="text-danger">*</span>
 
     </label>
 
     <input asp-for="City"
            class="form-control"
-           placeholder="Например: София"
+           placeholder="Например: Стара Загора"
            minlength="2"
            maxlength="100"
            required />
@@ -55,19 +104,20 @@
     </span>
 
     <div class="form-text">
+
         Между 2 и 100 символа.
+
     </div>
 
 </div>
 
-<!-- Адрес -->
-
-<div class="mb-3">
+<div>
 
     <label asp-for="Address"
-           class="form-label fw-semibold">
+           class="form-label">
 
         Адрес
+        <span class="text-danger">*</span>
 
     </label>
 
@@ -83,7 +133,23 @@
     </span>
 
     <div class="form-text">
+
         Между 5 и 200 символа.
+
     </div>
+
+</div>
+
+<div class="eh-form-hint mt-4">
+
+    <span aria-hidden="true">📍</span>
+
+    <span>
+
+        Информацията за местоположението
+        ще бъде показвана на страниците
+        на свързаните събития.
+
+    </span>
 
 </div>

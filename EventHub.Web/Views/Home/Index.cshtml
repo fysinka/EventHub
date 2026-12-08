@@ -1,4 +1,5 @@
 ﻿@using EventHub.Web.ViewModels.Home
+@using EventHub.Common.Constants
 
 @model HomeIndexViewModel
 
@@ -6,80 +7,227 @@
     ViewData["Title"] = "Начало";
 
     var bulgarianTimeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+        TimeZoneInfo.FindSystemTimeZoneById(
+            "FLE Standard Time");
+
+    string GetCategoryIcon(string name)
+    {
+        return name.ToLowerInvariant() switch
+        {
+            "музика" => "🎵",
+            "спорт" => "🏆",
+            "образование" => "🎓",
+            "технологии" => "💻",
+            "изкуство и култура" => "🎨",
+            "бизнес" => "💼",
+            "фестивали" => "🎉",
+            "храни и напитки" => "🍴",
+            "видеоигри" => "🎮",
+            _ => "✨"
+        };
+    }
+
+    string GetCategoryColor(string name)
+    {
+        return name.ToLowerInvariant() switch
+        {
+            "музика" => "purple",
+            "спорт" => "green",
+            "образование" => "blue",
+            "технологии" => "indigo",
+            "изкуство и култура" => "pink",
+            "бизнес" => "blue",
+            "фестивали" => "orange",
+            "храни и напитки" => "orange",
+            "видеоигри" => "purple",
+            _ => "indigo"
+        };
+    }
 }
 
-<div class="container py-4">
+<div class="eh-home">
 
-    <section class="bg-dark text-white rounded-3
-                    p-4 p-md-5 mb-5">
+    <!-- HERO SECTION -->
 
-        <div class="py-4">
+    <section class="eh-hero eh-home-hero eh-fade-in">
 
-            <p class="text-uppercase text-white-50 fw-semibold">
+        <div class="eh-hero-content">
 
-                Откривай. Общувай. Преживявай.
+            <div class="row align-items-center g-5">
 
-            </p>
+                <div class="col-lg-8">
 
-            <h1 class="display-4 fw-bold mb-3">
+                    <div class="eh-hero-label mb-4">
 
-                Следващото ти преживяване
-                започва тук.
+                        <span class="eh-live-dot"></span>
 
-            </h1>
+                        Откривай. Общувай. Преживявай.
 
-            <p class="lead mb-4">
+                    </div>
 
-                Открий интересни събития,
-                резервирай своето място и
-                създай незабравими спомени.
+                    <h1 class="eh-hero-title mb-4">
 
-            </p>
+                        Следващото ти преживяване
+                        започва <span>тук.</span>
 
-            <div class="d-flex gap-3 flex-wrap">
+                    </h1>
 
-                <a asp-area=""
-                   asp-controller="Event"
-                   asp-action="All"
-                   class="btn btn-primary btn-lg">
+                    <p class="eh-hero-description mb-4">
 
-                    Разгледай събитията
+                        Открий интересни събития,
+                        срещни нови хора и резервирай
+                        своето място.
+                        Всичко на едно място.
 
-                </a>
+                    </p>
 
-                @if (User.Identity?.IsAuthenticated != true)
-                {
-                    <a asp-area="Identity"
-                       asp-page="/Account/Register"
-                       class="btn btn-outline-light btn-lg">
+                    <form asp-area=""
+                          asp-controller="Event"
+                          asp-action="All"
+                          method="get"
+                          class="eh-hero-search mb-4"
+                          role="search">
 
-                        Регистрирай се
+                        <div class="eh-search-icon">
 
-                    </a>
-                }
-                else if (User.IsInRole("Organizer"))
-                {
-                    <a asp-area=""
-                       asp-controller="Event"
-                       asp-action="Create"
-                       class="btn btn-outline-light btn-lg">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 aria-hidden="true">
 
-                        Създай събитие
+                                <circle cx="11" cy="11" r="7" />
 
-                    </a>
-                }
-                else
-                {
-                    <a asp-area=""
-                       asp-controller="Reservation"
-                       asp-action="Mine"
-                       class="btn btn-outline-light btn-lg">
+                                <path d="m16 16 5 5" />
 
-                        Моите резервации
+                            </svg>
 
-                    </a>
-                }
+                        </div>
+
+                        <input type="search"
+                               name="SearchTerm"
+                               maxlength="100"
+                               placeholder="Какво събитие търсиш?"
+                               aria-label="Търсене на събития" />
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Търси събития
+
+                        </button>
+
+                    </form>
+
+                    <div class="d-flex gap-3 flex-wrap">
+
+                        <a asp-area=""
+                           asp-controller="Event"
+                           asp-action="All"
+                           class="btn eh-btn-white">
+
+                            Разгледай всички събития →
+
+                        </a>
+
+                        @if (User.Identity?.IsAuthenticated != true)
+                        {
+                            <a asp-area="Identity"
+                               asp-page="/Account/Register"
+                               class="btn eh-btn-glass">
+
+                                Създай профил
+
+                            </a>
+                        }
+                        else if (User.IsInRole(
+                        RoleConstants.Organizer))
+                        {
+                            <a asp-area=""
+                               asp-controller="Event"
+                               asp-action="Create"
+                               class="btn eh-btn-glass">
+
+                                Създай събитие
+
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-area=""
+                               asp-controller="Reservation"
+                               asp-action="Mine"
+                               class="btn eh-btn-glass">
+
+                                Моите резервации
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+
+                <!-- Декоративна визуализация -->
+
+                <div class="col-lg-4 d-none d-lg-block">
+
+                    <div class="eh-hero-visual"
+                         aria-hidden="true">
+
+                        <div class="eh-hero-orbit"></div>
+
+                        <div class="eh-floating-ticket">
+
+                            <div class="eh-ticket-icon">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.6"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+
+                                    <rect x="3" y="5"
+                                          width="18" height="16"
+                                          rx="3" />
+
+                                    <path d="M8 3v4M16 3v4M3 10h18" />
+
+                                    <path d="m8 15 3 3 5-5" />
+
+                                </svg>
+
+                            </div>
+
+                            <div class="eh-ticket-caption">
+
+                                ТВОЕТО СЛЕДВАЩО СЪБИТИЕ
+
+                            </div>
+
+                            <div class="eh-ticket-title">
+
+                                Време за нови
+                                преживявания.
+
+                            </div>
+
+                            <div class="eh-ticket-divider"></div>
+
+                            <div class="eh-ticket-bottom">
+
+                                <span>EVENTHUB</span>
+
+                                <span>✦ ✦ ✦</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -87,27 +235,35 @@
 
     </section>
 
-    <!-- Статистики -->
+    <!-- BENTO GRID СТАТИСТИКИ -->
 
-    <section class="row g-3 mb-5">
+    <section class="row g-3 mt-2 eh-reveal"
+             aria-label="Статистики на платформата">
 
-        <div class="col-md-4">
+        <div class="col-12 col-md-4">
 
-            <div class="card shadow-sm h-100">
+            <div class="eh-home-stat h-100">
 
-                <div class="card-body text-center p-4">
+                <div class="eh-category-icon eh-tone-indigo"
+                     aria-hidden="true">
 
-                    <h2 class="display-5 fw-bold text-primary">
+                    📅
+
+                </div>
+
+                <div>
+
+                    <div class="eh-stat-value">
 
                         @Model.TotalUpcomingEvents
 
-                    </h2>
+                    </div>
 
-                    <p class="text-muted mb-0">
+                    <div class="eh-stat-label">
 
                         Предстоящи събития
 
-                    </p>
+                    </div>
 
                 </div>
 
@@ -115,23 +271,30 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-6 col-md-4">
 
-            <div class="card shadow-sm h-100">
+            <div class="eh-home-stat h-100">
 
-                <div class="card-body text-center p-4">
+                <div class="eh-category-icon eh-tone-purple"
+                     aria-hidden="true">
 
-                    <h2 class="display-5 fw-bold text-primary">
+                    ✨
+
+                </div>
+
+                <div>
+
+                    <div class="eh-stat-value">
 
                         @Model.TotalCategories
 
-                    </h2>
+                    </div>
 
-                    <p class="text-muted mb-0">
+                    <div class="eh-stat-label">
 
                         Категории
 
-                    </p>
+                    </div>
 
                 </div>
 
@@ -139,23 +302,30 @@
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-6 col-md-4">
 
-            <div class="card shadow-sm h-100">
+            <div class="eh-home-stat h-100">
 
-                <div class="card-body text-center p-4">
+                <div class="eh-category-icon eh-tone-green"
+                     aria-hidden="true">
 
-                    <h2 class="display-5 fw-bold text-primary">
+                    📍
+
+                </div>
+
+                <div>
+
+                    <div class="eh-stat-value">
 
                         @Model.TotalCities
 
-                    </h2>
+                    </div>
 
-                    <p class="text-muted mb-0">
+                    <div class="eh-stat-label">
 
                         Градове
 
-                    </p>
+                    </div>
 
                 </div>
 
@@ -165,16 +335,109 @@
 
     </section>
 
-    <!-- Предстоящи събития -->
+    <!-- КАТЕГОРИИ -->
 
-    <section class="mb-5">
+    <section class="eh-section eh-reveal">
 
-        <div class="d-flex justify-content-between
-                    align-items-center flex-wrap gap-3 mb-4">
+        <div class="eh-section-header">
 
             <div>
 
-                <h2 class="fw-bold">
+                <div class="eh-eyebrow mb-2">
+
+                    Намери своето вдъхновение
+
+                </div>
+
+                <h2 class="mb-2">
+
+                    Разгледай по категории
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Избери това, което те вълнува.
+
+                </p>
+
+            </div>
+
+            <a asp-area=""
+               asp-controller="Event"
+               asp-action="All"
+               class="btn btn-outline-primary">
+
+                Всички събития →
+
+            </a>
+
+        </div>
+
+        @if (Model.Categories.Any())
+        {
+            <div class="eh-category-grid">
+
+                @foreach (var category in Model.Categories)
+                {
+                    <a asp-area=""
+                       asp-controller="Event"
+                       asp-action="All"
+                       asp-route-CategoryId="@category.Id"
+                       class="eh-category-card">
+
+                        <div class="eh-category-icon
+                                    eh-tone-@GetCategoryColor(category.Name)"
+                             aria-hidden="true">
+
+                            @GetCategoryIcon(category.Name)
+
+                        </div>
+
+                        <h5>
+
+                            @category.Name
+
+                        </h5>
+
+                        <span class="eh-category-arrow"
+                              aria-hidden="true">
+
+                            ↗
+
+                        </span>
+
+                    </a>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="eh-empty-state">
+
+                Все още няма добавени категории.
+
+            </div>
+        }
+
+    </section>
+
+    <!-- ПРЕДСТОЯЩИ СЪБИТИЯ -->
+
+    <section class="eh-section eh-reveal">
+
+        <div class="eh-section-header">
+
+            <div>
+
+                <div class="eh-eyebrow mb-2">
+
+                    Не пропускай
+
+                </div>
+
+                <h2 class="mb-2">
 
                     Предстоящи събития
 
@@ -193,7 +456,7 @@
                asp-action="All"
                class="btn btn-outline-primary">
 
-                Всички събития →
+                Виж всички →
 
             </a>
 
@@ -201,10 +464,38 @@
 
         @if (!Model.UpcomingEvents.Any())
         {
-            <div class="alert alert-info">
+            <div class="eh-empty-state">
 
-                В момента няма предстоящи събития.
-                Провери отново скоро.
+                <div class="eh-empty-icon mb-3"
+                     aria-hidden="true">
+
+                    📅
+
+                </div>
+
+                <h4>
+
+                    Все още няма предстоящи събития
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Провери отново скоро за нови преживявания.
+
+                </p>
+
+                @if (User.IsInRole(RoleConstants.Organizer))
+                {
+                    <a asp-area=""
+                       asp-controller="Event"
+                       asp-action="Create"
+                       class="btn btn-primary">
+
+                        Създай събитие
+
+                    </a>
+                }
 
             </div>
         }
@@ -223,36 +514,70 @@
 
                     <div class="col-md-6 col-lg-4">
 
-                        <div class="card shadow-sm h-100
-                                    overflow-hidden">
+                        <article class="card eh-event-card
+                                        overflow-hidden h-100">
 
-                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
-                            {
-                                <img src="@item.ImageUrl"
-                                     alt="@item.Title"
-                                     class="card-img-top"
-                                     loading="lazy"
-                                     style="height: 210px; object-fit: cover;" />
-                            }
-                            else
-                            {
-                                <div class="bg-dark text-white
-                                            d-flex align-items-center
-                                            justify-content-center"
-                                     style="height: 210px;">
+                            <div class="eh-event-media">
 
-                                    <span class="fs-2 fw-bold">
+                                <div class="eh-event-placeholder
+                                            eh-tone-@GetCategoryColor(item.CategoryName)"
+                                     aria-hidden="true">
 
-                                        EventHub
+                                    <span>
+
+                                        @GetCategoryIcon(item.CategoryName)
+
+                                    </span>
+
+                                    <strong>EventHub</strong>
+
+                                </div>
+
+                                @if (!string.IsNullOrWhiteSpace(
+                               item.ImageUrl))
+                                {
+                                    <img src="@item.ImageUrl"
+                                         referrerpolicy="no-referrer"
+                                         alt="@item.Title"
+                                         class="eh-event-image eh-fallback-image"
+                                         loading="lazy"
+                                         decoding="async" />
+                                }
+
+                                <div class="eh-event-date">
+
+                                    <strong>
+
+                                        @localStartDate.Day
+
+                                    </strong>
+
+                                    <span>
+
+                                        @localStartDate.ToString("MMM")
 
                                     </span>
 
                                 </div>
-                            }
+
+                                @if (item.IsFavorite)
+                                {
+                                    <span class="eh-favorite-indicator"
+                                          title="Добавено в любими"
+                                          aria-label="Добавено в любими">
+
+                                        ♥
+
+                                    </span>
+                                }
+
+                            </div>
 
                             <div class="card-body d-flex flex-column">
 
-                                <p>
+                                <div class="d-flex align-items-center
+                                            justify-content-between
+                                            gap-2 flex-wrap mb-3">
 
                                     <span class="badge bg-primary">
 
@@ -260,53 +585,96 @@
 
                                     </span>
 
-                                </p>
+                                    @if (item.ReviewCount > 0)
+                                    {
+                                        <span class="eh-rating">
 
-                                <h4>@item.Title</h4>
+                                            ★
+                                            @item.AverageRating.ToString("0.0")
 
-                                <p class="text-muted">
+                                            <small class="text-muted">
 
-                                    @localStartDate.ToString("dd.MM.yyyy HH:mm") ч.
+                                                (@item.ReviewCount)
 
-                                </p>
+                                            </small>
 
-                                <p>
+                                        </span>
+                                    }
 
-                                    @item.VenueName, @item.City
+                                </div>
 
-                                </p>
+                                <h4 class="eh-event-title mb-3">
 
-                                @if (item.IsSoldOut)
-                                {
-                                    <p class="text-danger fw-semibold">
+                                    <a asp-area=""
+                                       asp-controller="Event"
+                                       asp-action="Details"
+                                       asp-route-id="@item.Id">
 
-                                        Няма свободни места
+                                        @item.Title
 
-                                    </p>
-                                }
-                                else
-                                {
-                                    <p class="text-success fw-semibold">
+                                    </a>
 
-                                        Свободни места:
-                                        @item.AvailableSeats
+                                </h4>
 
-                                    </p>
-                                }
+                                <div class="eh-event-info mb-2">
 
-                                <a asp-area=""
-                                   asp-controller="Event"
-                                   asp-action="Details"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-primary mt-auto">
+                                    <span aria-hidden="true">📅</span>
 
-                                    Виж детайли
+                                    <span>
 
-                                </a>
+                                        @localStartDate.ToString(
+                                                 "dd.MM.yyyy HH:mm") ч.
+
+                                    </span>
+
+                                </div>
+
+                                <div class="eh-event-info mb-3">
+
+                                    <span aria-hidden="true">📍</span>
+
+                                    <span>
+
+                                        @item.VenueName, @item.City
+
+                                    </span>
+
+                                </div>
+
+                                <div class="eh-event-card-bottom mt-auto">
+
+                                    @if (item.IsSoldOut)
+                                    {
+                                        <span class="badge bg-danger">
+
+                                            Няма свободни места
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">
+
+                                            @item.AvailableSeats свободни места
+
+                                        </span>
+                                    }
+
+                                    <a asp-area=""
+                                       asp-controller="Event"
+                                       asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-primary w-100 mt-3">
+
+                                        Виж детайли →
+
+                                    </a>
+
+                                </div>
 
                             </div>
 
-                        </div>
+                        </article>
 
                     </div>
                 }
@@ -316,44 +684,67 @@
 
     </section>
 
-    <!-- Категории -->
+    <!-- ГРАДОВЕ -->
 
-    <section class="mb-5">
+    <section class="eh-section eh-reveal">
 
-        <h2 class="fw-bold mb-2">
+        <div class="eh-section-header">
 
-            Разгледай по категории
+            <div>
 
-        </h2>
+                <div class="eh-eyebrow mb-2">
 
-        <p class="text-muted mb-4">
+                    Близо до теб
 
-            Избери събития според интересите си.
+                </div>
 
-        </p>
+                <h2 class="mb-2">
+
+                    Събития по градове
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Открий какво се случва в твоя град.
+
+                </p>
+
+            </div>
+
+        </div>
 
         <div class="row g-3">
 
-            @foreach (var category in Model.Categories)
+            @foreach (var city in Model.Cities)
             {
                 <div class="col-6 col-md-4 col-lg-3">
 
                     <a asp-area=""
                        asp-controller="Event"
                        asp-action="All"
-                       asp-route-CategoryId="@category.Id"
-                       class="card shadow-sm h-100
-                              text-decoration-none text-dark">
+                       asp-route-City="@city"
+                       class="eh-city-card">
 
-                        <div class="card-body text-center p-4">
+                        <span class="eh-city-icon"
+                              aria-hidden="true">
 
-                            <h5 class="mb-0">
+                            📍
 
-                                @category.Name
+                        </span>
 
-                            </h5>
+                        <strong>
 
-                        </div>
+                            @city
+
+                        </strong>
+
+                        <span class="eh-city-arrow"
+                              aria-hidden="true">
+
+                            →
+
+                        </span>
 
                     </a>
 
@@ -364,36 +755,61 @@
 
     </section>
 
-    <!-- Градове -->
+    <!-- ПРИЗИВ ЗА ДЕЙСТВИЕ -->
 
-    <section class="mb-5">
+    <section class="eh-home-cta eh-reveal">
 
-        <h2 class="fw-bold">
+        <div class="row align-items-center g-4">
 
-            Събития по градове
+            <div class="col-lg-8">
 
-        </h2>
+                <div class="eh-eyebrow mb-2">
 
-        <p class="text-muted">
+                    Твоето място е тук
 
-            Открий какво се случва в твоя град.
+                </div>
 
-        </p>
+                <h2 class="mb-3">
 
-        <div class="d-flex gap-2 flex-wrap">
+                    Повече преживявания.
+                    Повече възможности.
 
-            @foreach (var city in Model.Cities)
-            {
-                <a asp-area=""
-                   asp-controller="Event"
-                   asp-action="All"
-                   asp-route-City="@city"
-                   class="btn btn-outline-primary">
+                </h2>
 
-                    @city
+                <p class="text-muted mb-0">
 
-                </a>
-            }
+                    Откривай събития, запазвай любимите си
+                    и бъди част от общността на EventHub.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Register"
+                       class="btn btn-primary btn-lg">
+
+                        Присъедини се →
+
+                    </a>
+                }
+                else
+                {
+                    <a asp-area=""
+                       asp-controller="Event"
+                       asp-action="All"
+                       class="btn btn-primary btn-lg">
+
+                        Открий събития →
+
+                    </a>
+                }
+
+            </div>
 
         </div>
 

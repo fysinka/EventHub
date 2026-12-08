@@ -2,170 +2,388 @@
 @model EventFormViewModel
 
 <div asp-validation-summary="All"
-     class="text-danger mb-3">
+     class="text-danger mb-3"
+     role="alert">
 </div>
 
-<div class="mb-3">
+<!-- СЕКЦИЯ 1 -->
 
-    <label asp-for="Title" class="form-label fw-semibold">
-        Заглавие на събитието
-    </label>
+<section class="eh-form-section">
 
-    <input asp-for="Title"
-           class="form-control"
-           placeholder="Въведете заглавие"
-           minlength="5"
-           maxlength="100" />
+    <div class="eh-form-section-heading">
 
-    <span asp-validation-for="Title"
-          class="text-danger"></span>
+        <div class="eh-form-step">01</div>
 
-</div>
+        <div>
 
-<div class="mb-3">
+            <h4 class="mb-1">
+                Основна информация
+            </h4>
 
-    <label asp-for="Description" class="form-label fw-semibold">
-        Описание
-    </label>
+            <p class="text-muted small mb-0">
+                Представи събитието пред бъдещите участници.
+            </p>
 
-    <textarea asp-for="Description"
-              class="form-control"
-              rows="6"
-              minlength="20"
-              maxlength="2000"
-              placeholder="Разкажете повече за събитието...">
-    </textarea>
+        </div>
 
-    <span asp-validation-for="Description"
-          class="text-danger"></span>
-
-    <div class="form-text">
-        Между 20 и 2000 символа.
     </div>
 
-</div>
+    <div class="mb-4">
 
-<div class="mb-3">
+        <label asp-for="Title"
+               class="form-label">
 
-    <label asp-for="ImageUrl" class="form-label fw-semibold">
-        Линк към изображение
-    </label>
+            Заглавие на събитието
+            <span class="text-danger">*</span>
 
-    <input asp-for="ImageUrl"
-           type="url"
-           class="form-control"
-           placeholder="https://example.com/image.jpg" />
-
-    <span asp-validation-for="ImageUrl"
-          class="text-danger"></span>
-
-    <div class="form-text">
-        Незадължително поле.
-    </div>
-
-</div>
-
-<div class="row g-3 mb-3">
-
-    <div class="col-md-6">
-
-        <label asp-for="StartDate" class="form-label fw-semibold">
-            Начална дата и час
         </label>
 
-        <input asp-for="StartDate"
-               asp-format="{0:yyyy-MM-ddTHH:mm}"
-               type="datetime-local"
-               class="form-control" />
+        <input asp-for="Title"
+               class="form-control"
+               placeholder="Например: Технологична конференция в София"
+               minlength="5"
+               maxlength="100" />
 
-        <span asp-validation-for="StartDate"
-              class="text-danger"></span>
+        <span asp-validation-for="Title"
+              class="text-danger">
+        </span>
+
+        <div class="eh-field-footer">
+
+            <span>Между 5 и 100 символа.</span>
+
+            <span id="eh-title-count"
+                  aria-hidden="true">
+                0 / 100
+            </span>
+
+        </div>
 
     </div>
 
-    <div class="col-md-6">
+    <div class="mb-4">
 
-        <label asp-for="EndDate" class="form-label fw-semibold">
-            Крайна дата и час
+        <label asp-for="Description"
+               class="form-label">
+
+            Описание
+            <span class="text-danger">*</span>
+
         </label>
 
-        <input asp-for="EndDate"
-               asp-format="{0:yyyy-MM-ddTHH:mm}"
-               type="datetime-local"
-               class="form-control" />
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="7"
+                  minlength="20"
+                  maxlength="2000"
+                  placeholder="Какво представлява събитието? Какво могат да очакват участниците?"></textarea>
 
-        <span asp-validation-for="EndDate"
-              class="text-danger"></span>
+        <span asp-validation-for="Description"
+              class="text-danger">
+        </span>
+
+        <div class="eh-field-footer">
+
+            <span>Между 20 и 2000 символа.</span>
+
+            <span id="eh-description-count"
+                  aria-hidden="true">
+                0 / 2000
+            </span>
+
+        </div>
 
     </div>
 
-</div>
+    <div>
 
-<p class="text-muted small">
-    Датите и часовете се въвеждат по българско местно време.
-</p>
+        <label asp-for="CategoryId"
+               class="form-label">
 
-<div class="mb-3">
+            Категория
+            <span class="text-danger">*</span>
 
-    <label asp-for="Capacity" class="form-label fw-semibold">
-        Максимален брой участници
-    </label>
+        </label>
 
-    <input asp-for="Capacity"
-           type="number"
-           min="1"
-           max="10000"
-           class="form-control" />
+        <select asp-for="CategoryId"
+                class="form-select">
 
-    <span asp-validation-for="Capacity"
-          class="text-danger"></span>
-
-</div>
-
-<div class="mb-3">
-
-    <label asp-for="CategoryId" class="form-label fw-semibold">
-        Категория
-    </label>
-
-    <select asp-for="CategoryId" class="form-select">
-
-        <option value="">Изберете категория</option>
-
-        @foreach (var category in Model.Categories)
-        {
-            <option value="@category.Id">
-                @category.Name
+            <option value="">
+                Избери категория
             </option>
-        }
 
-    </select>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id">
+                    @category.Name
+                </option>
+            }
 
-    <span asp-validation-for="CategoryId"
-          class="text-danger"></span>
+        </select>
 
-</div>
+        <span asp-validation-for="CategoryId"
+              class="text-danger">
+        </span>
 
-<div class="mb-3">
+    </div>
 
-    <label asp-for="VenueId" class="form-label fw-semibold">
-        Място на провеждане
-    </label>
+</section>
 
-    <select asp-for="VenueId" class="form-select">
+<!-- СЕКЦИЯ 2 -->
 
-        <option value="">Изберете място</option>
+<section class="eh-form-section">
 
-        @foreach (var venue in Model.Venues)
-        {
-            <option value="@venue.Id">
-                @venue.DisplayName
+    <div class="eh-form-section-heading">
+
+        <div class="eh-form-step">02</div>
+
+        <div>
+
+            <h4 class="mb-1">
+                Изображение
+            </h4>
+
+            <p class="text-muted small mb-0">
+                Направи събитието визуално разпознаваемо.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="eh-image-preview">
+
+        <div class="eh-image-preview-placeholder">
+
+            <svg viewBox="0 0 24 24"
+                 width="42"
+                 height="42"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3" y="3"
+                      width="18" height="18"
+                      rx="3" />
+
+                <circle cx="8.5" cy="8.5" r="1.5" />
+
+                <path d="m21 15-5-5L5 21" />
+
+            </svg>
+
+            <strong>Изображение на събитието</strong>
+
+            <span class="small">
+                Визуализацията ще се появи тук.
+            </span>
+
+        </div>
+
+        <img id="eh-image-preview"
+             alt="Преглед на изображението"
+             hidden />
+
+    </div>
+
+    <div class="mt-4">
+
+        <label asp-for="ImageUrl"
+               class="form-label">
+
+            Линк към изображение
+
+        </label>
+
+        <input asp-for="ImageUrl"
+               type="url"
+               maxlength="2048"
+               class="form-control"
+               placeholder="https://example.com/image.jpg" />
+
+        <span asp-validation-for="ImageUrl"
+              class="text-danger">
+        </span>
+
+        <div class="form-text">
+            Незадължително поле. Използвай валиден
+            HTTP или HTTPS адрес на изображение.
+        </div>
+
+        <p id="eh-image-status"
+           class="small mt-2 mb-0"
+           role="status">
+        </p>
+
+    </div>
+
+</section>
+
+<!-- СЕКЦИЯ 3 -->
+
+<section class="eh-form-section">
+
+    <div class="eh-form-section-heading">
+
+        <div class="eh-form-step">03</div>
+
+        <div>
+
+            <h4 class="mb-1">
+                Дата и час
+            </h4>
+
+            <p class="text-muted small mb-0">
+                Определи кога ще се проведе събитието.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+
+            <label asp-for="StartDate"
+                   class="form-label">
+
+                Начална дата и час
+                <span class="text-danger">*</span>
+
+            </label>
+
+            <input asp-for="StartDate"
+                   asp-format="{0:yyyy-MM-ddTHH:mm}"
+                   type="datetime-local"
+                   class="form-control" />
+
+            <span asp-validation-for="StartDate"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label asp-for="EndDate"
+                   class="form-label">
+
+                Крайна дата и час
+                <span class="text-danger">*</span>
+
+            </label>
+
+            <input asp-for="EndDate"
+                   asp-format="{0:yyyy-MM-ddTHH:mm}"
+                   type="datetime-local"
+                   class="form-control" />
+
+            <span asp-validation-for="EndDate"
+                  class="text-danger">
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="eh-form-hint mt-3">
+
+        <span aria-hidden="true">🕒</span>
+
+        <span>
+            Датите и часовете се въвеждат
+            по българско местно време.
+        </span>
+
+    </div>
+
+</section>
+
+<!-- СЕКЦИЯ 4 -->
+
+<section class="eh-form-section">
+
+    <div class="eh-form-section-heading">
+
+        <div class="eh-form-step">04</div>
+
+        <div>
+
+            <h4 class="mb-1">
+                Място и капацитет
+            </h4>
+
+            <p class="text-muted small mb-0">
+                Определи къде и за колко участници
+                ще бъде събитието.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="mb-4">
+
+        <label asp-for="VenueId"
+               class="form-label">
+
+            Място на провеждане
+            <span class="text-danger">*</span>
+
+        </label>
+
+        <select asp-for="VenueId"
+                class="form-select">
+
+            <option value="">
+                Избери място
             </option>
-        }
 
-    </select>
+            @foreach (var venue in Model.Venues)
+            {
+                <option value="@venue.Id">
+                    @venue.DisplayName
+                </option>
+            }
 
-    <span asp-validation-for="VenueId"
-          class="text-danger"></span>
+        </select>
 
-</div>
+        <span asp-validation-for="VenueId"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div>
+
+        <label asp-for="Capacity"
+               class="form-label">
+
+            Максимален брой участници
+            <span class="text-danger">*</span>
+
+        </label>
+
+        <input asp-for="Capacity"
+               type="number"
+               min="1"
+               max="10000"
+               class="form-control" />
+
+        <span asp-validation-for="Capacity"
+              class="text-danger">
+        </span>
+
+        <div class="form-text">
+            Между 1 и 10 000 участници.
+            След достигане на капацитета
+            нови резервации няма да се приемат.
+        </div>
+
+    </div>
+
+</section>

@@ -10,34 +10,56 @@
     }
 }
 
-<div class="container py-4">
+<div class="eh-profile-page">
 
-    <div class="mb-4">
+    <!-- ЗАГЛАВНА СЕКЦИЯ -->
 
-        <h1 class="fw-bold">
-            Моят профил
-        </h1>
+    <section class="eh-hero eh-profile-hero eh-fade-in">
 
-        <p class="text-muted">
-            Управлявайте личната си информация,
-            настройките и сигурността на своя профил.
-        </p>
+        <div class="eh-hero-content">
 
-    </div>
+            <div class="eh-profile-hero-content">
 
-    <div class="row g-4">
+                <div class="eh-profile-avatar"
+                     aria-hidden="true">
 
-        <div class="col-md-4 col-lg-3">
+                    <svg viewBox="0 0 24 24"
+                         width="42"
+                         height="42"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
 
-            <div class="card shadow-sm">
+                        <circle cx="12" cy="8" r="4" />
 
-                <div class="card-body">
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
 
-                    <h6 class="fw-bold mb-3">
-                        Настройки на профила
-                    </h6>
+                    </svg>
 
-                    <partial name="_ManageNav" />
+                </div>
+
+                <div>
+
+                    <div class="eh-hero-label mb-3">
+
+                        Твоят акаунт
+
+                    </div>
+
+                    <h1 class="mb-2">
+
+                        Моят профил
+
+                    </h1>
+
+                    <p class="mb-0">
+
+                        Управлявай личната си информация,
+                        настройките и сигурността на профила си.
+
+                    </p>
 
                 </div>
 
@@ -45,17 +67,94 @@
 
         </div>
 
-        <div class="col-md-8 col-lg-9">
+    </section>
 
-            <div class="card shadow-sm">
+    <!-- НАСТРОЙКИ -->
 
-                <div class="card-body p-4">
+    <div class="eh-profile-grid">
 
-                    @RenderBody()
+        <aside class="eh-profile-sidebar">
+
+            <div class="eh-profile-navigation">
+
+                <div class="eh-eyebrow mb-3">
+
+                    Настройки
 
                 </div>
 
+                <partial name="_ManageNav" />
+
+                <hr class="my-4" />
+
+                <div class="eh-eyebrow mb-3">
+
+                    Моята активност
+
+                </div>
+
+                <nav aria-label="Моята активност">
+
+                    <a asp-area=""
+                       asp-controller="Reservation"
+                       asp-action="Mine"
+                       class="eh-profile-activity-link">
+
+                        <span aria-hidden="true">🎟</span>
+                        Моите резервации
+
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Favorite"
+                       asp-action="Mine"
+                       class="eh-profile-activity-link">
+
+                        <span aria-hidden="true">♡</span>
+                        Любими събития
+
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Review"
+                       asp-action="Mine"
+                       class="eh-profile-activity-link">
+
+                        <span aria-hidden="true">★</span>
+                        Моите отзиви
+
+                    </a>
+
+                </nav>
+
             </div>
+
+            <div class="eh-profile-security">
+
+                <div class="eh-category-icon eh-tone-indigo mb-3"
+                     aria-hidden="true">
+                    🛡
+                </div>
+
+                <strong>
+                    Твоята сигурност
+                </strong>
+
+                <p class="small mb-0 mt-2">
+
+                    Използвай силна парола и активирай
+                    двуфакторната защита за допълнителна
+                    сигурност на профила.
+
+                </p>
+
+            </div>
+
+        </aside>
+
+        <div class="eh-profile-content">
+
+            @RenderBody()
 
         </div>
 

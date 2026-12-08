@@ -2,167 +2,418 @@
 
 @{
     ViewData["Title"] = "Управление на категории";
+
+    var categories = Model.ToList();
+
+    string search =
+        Convert.ToString(ViewBag.Search) ?? "";
+
+    int usedCount = categories.Count(
+        c => c.EventsCount > 0);
+
+    int unusedCount = categories.Count(
+        c => c.EventsCount == 0);
+
+    int totalEvents = categories.Sum(
+        c => c.EventsCount);
+
+    string GetCategoryIcon(string name)
+    {
+        return name.ToLowerInvariant() switch
+        {
+            "музика" => "🎵",
+            "спорт" => "🏆",
+            "образование" => "🎓",
+            "технологии" => "💻",
+            "изкуство и култура" => "🎨",
+            "бизнес" => "💼",
+            "фестивали" => "🎉",
+            "храни и напитки" => "🍴",
+            "видеоигри" => "🎮",
+            _ => "✨"
+        };
+    }
+
+    string GetCategoryColor(string name)
+    {
+        return name.ToLowerInvariant() switch
+        {
+            "музика" => "purple",
+            "спорт" => "green",
+            "образование" => "blue",
+            "технологии" => "indigo",
+            "изкуство и култура" => "pink",
+            "бизнес" => "blue",
+            "фестивали" => "orange",
+            "храни и напитки" => "orange",
+            "видеоигри" => "purple",
+            _ => "indigo"
+        };
+    }
 }
 
-<div class="d-flex justify-content-between
-            align-items-center flex-wrap gap-3 mb-4">
+<div class="eh-admin-management">
 
-    <div>
+    <!-- ЗАГЛАВНА СЕКЦИЯ -->
 
-        <h1 class="fw-bold">
-            Управление на категории
-        </h1>
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-        <p class="text-muted mb-0">
-            Управлявайте категориите на събитията.
-        </p>
+        <div class="eh-hero-content">
+
+            <div class="eh-hero-label mb-3">
+                Администрация
+            </div>
+
+            <h1 class="mb-3">
+                Управление на категории
+            </h1>
+
+            <p class="mb-4">
+
+                Организирай събитията в платформата
+                и помогни на потребителите да откриват
+                съдържание според интересите си.
+
+            </p>
+
+            <a asp-area="Admin"
+               asp-controller="Categories"
+               asp-action="Create"
+               class="btn eh-btn-white">
+
+                + Нова категория
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- СТАТИСТИКИ -->
+
+    <section class="eh-admin-primary-grid my-4"
+             aria-label="Статистики за намерените категории">
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-indigo mb-3"
+                 aria-hidden="true">
+                ▦
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @categories.Count
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Намерени категории
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-green mb-3"
+                 aria-hidden="true">
+                ✓
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @usedCount
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Използвани категории
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-orange mb-3"
+                 aria-hidden="true">
+                ▤
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @unusedCount
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Неизползвани категории
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-purple mb-3"
+                 aria-hidden="true">
+                📅
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @totalEvents
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Свързани събития
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- ТЪРСЕНЕ -->
+
+    <section class="eh-admin-panel mb-4">
+
+        <h5 class="mb-3">
+            Търсене на категория
+        </h5>
+
+        <form asp-area="Admin"
+              asp-controller="Categories"
+              asp-action="Index"
+              method="get"
+              class="row g-3">
+
+            <div class="col-12">
+
+                <label for="categorySearch"
+                       class="form-label">
+
+                    Име на категорията
+
+                </label>
+
+                <div class="eh-catalog-search">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16 16 5 5" />
+
+                    </svg>
+
+                    <input type="search"
+                           id="categorySearch"
+                           name="search"
+                           value="@search"
+                           class="form-control"
+                           placeholder="Потърси категория..." />
+
+                </div>
+
+            </div>
+
+            <div class="col-12 d-flex gap-2 flex-wrap">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Търсене
+
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Categories"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Изчисти търсенето
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- СПИСЪК С КАТЕГОРИИ -->
+
+    <div class="eh-section-header">
+
+        <div>
+
+            <div class="eh-eyebrow mb-2">
+                Организация на съдържанието
+            </div>
+
+            <h3 class="mb-2">
+                Категории на събитията
+            </h3>
+
+            <p class="text-muted small mb-0">
+
+                Намерени категории: @categories.Count
+
+            </p>
+
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Categories"
+           asp-action="Create"
+           class="btn btn-primary">
+
+            + Добави категория
+
+        </a>
 
     </div>
 
-    <a asp-action="Create"
-       class="btn btn-primary">
+    @if (!categories.Any())
+    {
+        <div class="eh-empty-state">
 
-        + Нова категория
+            <div class="eh-empty-icon mb-3"
+                 aria-hidden="true">
 
-    </a>
+                ▦
 
-</div>
+            </div>
 
-<form asp-area="Admin"
-      asp-controller="Categories"
-      asp-action="Index"
-      method="get"
-      class="row g-3 mb-4">
+            <h4 class="mb-3">
+                Няма намерени категории
+            </h4>
 
-    <div class="col-md-9">
+            <p class="text-muted mb-4">
 
-        <input type="text"
-               name="search"
-               value="@ViewBag.Search"
-               class="form-control"
-               placeholder="Търсене по име на категория..." />
+                Промени търсенето или създай
+                нова категория.
 
-    </div>
+            </p>
 
-    <div class="col-md-3">
+            <a asp-area="Admin"
+               asp-controller="Categories"
+               asp-action="Create"
+               class="btn btn-primary">
 
-        <button type="submit"
-                class="btn btn-primary w-100">
+                Създай категория
 
-            Търсене
+            </a>
 
-        </button>
+        </div>
+    }
+    else
+    {
+        <div class="eh-admin-category-grid">
 
-    </div>
+            @foreach (var item in categories)
+            {
+                <article class="eh-admin-category-card">
 
-</form>
+                    <div class="eh-admin-category-content">
 
-<div class="card shadow-sm mb-4">
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-start
+                                    flex-wrap gap-2 mb-4">
 
-    <div class="card-body">
+                            <div class="eh-category-icon
+                                        eh-tone-@GetCategoryColor(item.Name)"
+                                 aria-hidden="true">
 
-        <p class="text-muted mb-1">
-            Намерени категории
-        </p>
-
-        <h2 class="fw-bold text-primary">
-            @Model.Count()
-        </h2>
-
-    </div>
-
-</div>
-
-@if (!Model.Any())
-{
-    <div class="alert alert-info">
-
-        Няма намерени категории.
-
-    </div>
-}
-else
-{
-    <div class="table-responsive">
-
-        <table class="table table-hover align-middle">
-
-            <thead class="table-light">
-
-                <tr>
-
-                    <th>Име на категорията</th>
-
-                    <th>Брой събития</th>
-
-                    <th>Действия</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @foreach (var item in Model)
-                {
-                    <tr>
-
-                        <td class="fw-semibold">
-                            @item.Name
-                        </td>
-
-                        <td>
-                            @item.EventsCount
-                        </td>
-
-                        <td>
-
-                            <div class="d-flex gap-2 flex-wrap">
-
-                                <a asp-action="Edit"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-sm btn-outline-primary">
-
-                                    Редактиране
-
-                                </a>
-
-                                @if (item.CanDelete)
-                                {
-                                    <form asp-action="Delete"
-                                          asp-route-id="@item.Id"
-                                          method="post"
-                                          onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази категория?');">
-
-                                        <button type="submit"
-                                                class="btn btn-sm btn-outline-danger">
-
-                                            Изтриване
-
-                                        </button>
-
-                                    </form>
-                                }
-                                else
-                                {
-                                    <span class="text-muted small
-                                                 align-self-center">
-
-                                        Използва се от събития
-
-                                    </span>
-                                }
+                                @GetCategoryIcon(item.Name)
 
                             </div>
 
-                        </td>
+                            @if (item.EventsCount > 0)
+                            {
+                                <span class="badge bg-success">
 
-                    </tr>
-                }
+                                    Използвана
 
-            </tbody>
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
 
-        </table>
+                                    Неизползвана
 
-    </div>
-}
+                                </span>
+                            }
+
+                        </div>
+
+                        <h5 class="eh-admin-category-name">
+
+                            @item.Name
+
+                        </h5>
+
+                        <div class="eh-admin-category-metric">
+
+                            <strong>
+
+                                @item.EventsCount
+
+                            </strong>
+
+                            <span>
+
+                                Свързани събития
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="eh-admin-category-actions">
+
+                        <a asp-area="Admin"
+                           asp-controller="Categories"
+                           asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-primary w-100">
+
+                            Редактирай
+
+                        </a>
+
+                        @if (item.CanDelete)
+                        {
+                            <form asp-area="Admin"
+                                  asp-controller="Categories"
+                                  asp-action="Delete"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази категория?');">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger w-100">
+
+                                    Изтрий
+
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="eh-admin-category-protected">
+
+                                <span aria-hidden="true">🔒</span>
+
+                                Използва се от събития
+
+                            </div>
+                        }
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</div>

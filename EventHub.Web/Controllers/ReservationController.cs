@@ -155,7 +155,7 @@ namespace EventHub.Web.Controllers
                 ReservationResult.ConcurrencyConflict =>
                     "Възникна конфликт. Моля, опитайте отново.",
 
-                _ => "An unexpected reservation error occurred."
+                _ => "Възникна неочаквана грешка."
             };
         }
     }

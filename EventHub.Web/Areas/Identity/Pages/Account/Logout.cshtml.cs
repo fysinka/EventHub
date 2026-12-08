@@ -28,7 +28,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
         {
             await _signInManager.SignOutAsync();
             _logger.LogInformation("User logged out.");
-            if (returnUrl != null)
+            if (Url.IsLocalUrl(returnUrl))
             {
                 return LocalRedirect(returnUrl);
             }

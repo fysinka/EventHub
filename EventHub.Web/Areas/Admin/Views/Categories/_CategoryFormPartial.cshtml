@@ -1,24 +1,53 @@
 ﻿@model AdminCategoryFormViewModel
 
 <div asp-validation-summary="All"
-     class="text-danger mb-3">
+     class="text-danger mb-3"
+     role="alert">
 </div>
 
-<div class="mb-3">
+<div class="eh-form-section-heading">
+
+    <div class="eh-form-step"
+         aria-hidden="true">
+
+        ▦
+
+    </div>
+
+    <div>
+
+        <h4 class="mb-1">
+
+            Основна информация
+
+        </h4>
+
+        <p class="text-muted small mb-0">
+
+            Въведи ясно и разпознаваемо
+            име на категорията.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div>
 
     <label asp-for="Name"
-           class="form-label fw-semibold">
+           class="form-label">
 
         Име на категорията
+        <span class="text-danger">*</span>
 
     </label>
 
     <input asp-for="Name"
            class="form-control"
-           placeholder="Например: Наука и иновации"
            minlength="2"
            maxlength="50"
-           required />
+           placeholder="Например: Пътувания" />
 
     <span asp-validation-for="Name"
           class="text-danger">

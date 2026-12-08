@@ -1,0 +1,735 @@
+﻿
+/* =========================================
+   EVENTHUB IDENTITY DESIGN
+   ========================================= */
+
+.eh-auth-page {
+    max-width: 1150px;
+    margin: 20px auto 40px;
+}
+
+.eh-auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    min-height: 580px;
+    overflow: hidden;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-xl);
+    box-shadow: var(--eh-shadow-lg);
+}
+
+/* =========================================
+   AUTHENTICATION VISUAL PANEL
+   ========================================= */
+
+.eh-auth-visual {
+    position: relative;
+    display: flex;
+    padding: clamp(30px, 5vw, 52px);
+    overflow: hidden;
+    background: linear-gradient( 145deg, #1e1b4b, #4338ca 55%, #7c3aed );
+    color: #ffffff;
+}
+
+    .eh-auth-visual::before,
+    .eh-auth-visual::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255,255,255,.15);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .eh-auth-visual::before {
+        width: 340px;
+        height: 340px;
+        top: -160px;
+        right: -120px;
+        box-shadow: 0 0 0 45px rgba(255,255,255,.035), 0 0 0 90px rgba(255,255,255,.025);
+    }
+
+    .eh-auth-visual::after {
+        width: 260px;
+        height: 260px;
+        bottom: -100px;
+        left: -100px;
+        box-shadow: 0 0 0 40px rgba(255,255,255,.04);
+    }
+
+.eh-auth-visual-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.eh-auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.05em;
+}
+
+.eh-auth-brand-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+.eh-auth-intro {
+    margin-top: 70px;
+    margin-bottom: 30px;
+}
+
+.eh-auth-eyebrow {
+    color: #c7d2fe;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 18px;
+}
+
+.eh-auth-intro h2 {
+    color: #ffffff;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -.045em;
+    margin-bottom: 22px;
+}
+
+.eh-auth-intro p {
+    color: #e0e7ff;
+    line-height: 1.8;
+    font-size: .95rem;
+}
+
+.eh-auth-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+    .eh-auth-benefits > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #e0e7ff;
+        font-size: .88rem;
+        font-weight: 500;
+    }
+
+        .eh-auth-benefits > div > span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            background: rgba(255,255,255,.12);
+            color: #ffffff;
+            border-radius: 50%;
+        }
+
+.eh-auth-visual-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #c7d2fe;
+    font-size: .75rem;
+    border-top: 1px solid rgba(255,255,255,.18);
+}
+
+/* =========================================
+   AUTHENTICATION FORM
+   ========================================= */
+
+.eh-auth-form-panel {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: clamp(24px, 5vw, 48px);
+}
+
+.eh-auth-form-content {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.eh-auth-back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--eh-muted);
+    font-size: .8rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .eh-auth-back-link:hover {
+        color: var(--eh-primary);
+    }
+
+.eh-auth-heading {
+    margin-bottom: 28px;
+}
+
+    .eh-auth-heading h1 {
+        color: var(--eh-dark);
+        font-size: clamp(1.7rem, 3vw, 2.2rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -.04em;
+        margin-bottom: 12px;
+    }
+
+    .eh-auth-heading p {
+        color: var(--eh-muted);
+        font-size: .9rem;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+.eh-auth-form-panel .form-control {
+    min-height: 48px;
+}
+
+.eh-auth-form-panel .form-control-lg {
+    font-size: .95rem;
+}
+
+.eh-auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: .84rem;
+}
+
+.eh-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 24px 0;
+    color: var(--eh-muted);
+    font-size: .8rem;
+    text-align: center;
+}
+
+    .eh-auth-divider::before,
+    .eh-auth-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--eh-border);
+    }
+
+.eh-auth-footer-note {
+    margin-top: 28px;
+    margin-bottom: 0;
+    color: var(--eh-muted);
+    text-align: center;
+    font-size: .72rem;
+}
+
+.eh-auth-register .eh-auth-form-panel {
+    align-items: flex-start;
+}
+
+.eh-auth-register .eh-auth-intro {
+    margin-top: 100px;
+}
+
+/* =========================================
+   PASSWORD VISIBILITY
+   ========================================= */
+
+.eh-password-field {
+    position: relative;
+}
+
+    .eh-password-field .form-control {
+        padding-right: 90px;
+    }
+
+.eh-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 6px 8px;
+    background: transparent;
+    color: var(--eh-primary);
+    border: none;
+    border-radius: 6px;
+    font-size: .75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .eh-password-toggle:hover {
+        background: var(--eh-primary-light);
+    }
+
+    .eh-password-toggle:focus-visible {
+        outline: 2px solid var(--eh-primary);
+        outline-offset: 2px;
+    }
+
+/* =========================================
+   PASSWORD REQUIREMENTS
+   ========================================= */
+
+.eh-password-rules {
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--eh-background);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-sm);
+}
+
+.eh-password-rules-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--eh-text);
+    font-size: .75rem;
+}
+
+    .eh-password-rules-heading > span {
+        color: var(--eh-muted);
+    }
+
+.eh-password-rules ul {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+.eh-password-rules li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--eh-muted);
+    font-size: .76rem;
+    transition: color var(--eh-transition);
+}
+
+    .eh-password-rules li > span {
+        width: 15px;
+        flex-shrink: 0;
+        font-size: .95rem;
+        font-weight: 700;
+    }
+
+    .eh-password-rules li.is-valid {
+        color: #15803d;
+    }
+
+.eh-password-progress {
+    width: 100%;
+    height: 6px;
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e2e8f0;
+    --eh-password-color: #dc2626;
+}
+
+    .eh-password-progress::-webkit-progress-bar {
+        background: #e2e8f0;
+        border-radius: 20px;
+    }
+
+    .eh-password-progress::-webkit-progress-value {
+        background: var(--eh-password-color);
+        border-radius: 20px;
+        transition: width var(--eh-transition), background var(--eh-transition);
+    }
+
+    .eh-password-progress::-moz-progress-bar {
+        background: var(--eh-password-color);
+        border-radius: 20px;
+    }
+
+    .eh-password-progress.is-medium {
+        --eh-password-color: #d97706;
+    }
+
+    .eh-password-progress.is-complete {
+        --eh-password-color: #16a34a;
+    }
+
+/* =========================================
+   PROFILE MANAGEMENT
+   ========================================= */
+
+.eh-profile-page {
+    width: 100%;
+}
+
+.eh-profile-hero {
+    padding: clamp(26px, 4vw, 44px);
+}
+
+.eh-profile-hero-content {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.eh-profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 86px;
+    height: 86px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,.14);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 24px;
+}
+
+.eh-profile-hero h1 {
+    color: #ffffff;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+.eh-profile-hero p {
+    color: #e0e7ff;
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.eh-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.eh-profile-sidebar {
+    position: sticky;
+    top: 100px;
+    min-width: 0;
+}
+
+.eh-profile-navigation {
+    padding: 20px 14px;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-lg);
+    box-shadow: var(--eh-shadow-sm);
+}
+
+    .eh-profile-navigation > .eh-eyebrow {
+        padding-left: 10px;
+    }
+
+.eh-profile-nav {
+    gap: 5px;
+}
+
+    .eh-profile-nav .nav-link,
+    .eh-profile-activity-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 10px 12px;
+        color: var(--eh-muted);
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: .83rem;
+        font-weight: 500;
+        transition: background var(--eh-transition), color var(--eh-transition);
+    }
+
+        .eh-profile-nav .nav-link:hover,
+        .eh-profile-activity-link:hover {
+            background: var(--eh-background);
+            color: var(--eh-primary);
+        }
+
+        .eh-profile-nav .nav-link.active {
+            background: var(--eh-primary-light);
+            color: var(--eh-primary);
+            font-weight: 600;
+        }
+
+        .eh-profile-nav-icon,
+        .eh-profile-activity-link > span {
+            width: 24px;
+            flex-shrink: 0;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+.eh-profile-security {
+    margin-top: 18px;
+    padding: 20px;
+    background: var(--eh-primary-light);
+    color: var(--eh-primary-dark);
+    border: 1px solid #e0e7ff;
+    border-radius: var(--eh-radius);
+}
+
+    .eh-profile-security p {
+        line-height: 1.8;
+    }
+
+.eh-profile-content {
+    min-width: 0;
+    padding: clamp(20px, 4vw, 32px);
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-lg);
+    box-shadow: var(--eh-shadow-sm);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PERSONAL PROFILE SUMMARY
+   ========================================= */
+
+.eh-profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    background: linear-gradient( 135deg, #eef2ff, #f5f3ff );
+    border: 1px solid #e0e7ff;
+    border-radius: var(--eh-radius);
+}
+
+.eh-profile-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    background: var(--eh-gradient);
+    color: #ffffff;
+    border-radius: 22px;
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+.eh-profile-summary-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .eh-profile-summary-content h4 {
+        font-weight: 700;
+    }
+
+/* =========================================
+   PROFILE FORM
+   ========================================= */
+
+.eh-profile-form-section {
+    margin-bottom: 26px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--eh-border);
+}
+
+.eh-profile-content .form-control:disabled {
+    background: #f1f5f9;
+    color: var(--eh-muted);
+    cursor: not-allowed;
+}
+
+.eh-profile-content .form-control,
+.eh-profile-content .form-select {
+    max-width: 100%;
+}
+
+/* =========================================
+   IDENTITY RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 991px) {
+
+    .eh-auth-shell {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    }
+
+    .eh-auth-visual {
+        padding: 28px;
+    }
+
+    .eh-auth-intro h2 {
+        font-size: 1.9rem;
+    }
+
+    .eh-auth-benefits > div {
+        font-size: .8rem;
+    }
+
+    .eh-profile-grid {
+        grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .eh-auth-page {
+        margin-top: 0;
+    }
+
+    .eh-auth-shell {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .eh-auth-visual {
+        padding: 28px;
+    }
+
+    .eh-auth-intro,
+    .eh-auth-register .eh-auth-intro {
+        margin-top: 26px;
+        margin-bottom: 0;
+    }
+
+        .eh-auth-intro h2 {
+            font-size: 1.8rem;
+        }
+
+    .eh-auth-benefits,
+    .eh-auth-visual-footer {
+        display: none;
+    }
+
+    .eh-auth-form-panel {
+        padding: 26px;
+    }
+
+    .eh-profile-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh-profile-sidebar {
+        position: static;
+    }
+
+    .eh-profile-security {
+        display: none;
+    }
+
+    .eh-profile-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+
+    .eh-auth-shell {
+        border-radius: var(--eh-radius-lg);
+    }
+
+    .eh-auth-visual,
+    .eh-auth-form-panel {
+        padding: 22px;
+    }
+
+    .eh-auth-intro h2 {
+        font-size: 1.55rem;
+    }
+
+    .eh-auth-intro p {
+        font-size: .83rem;
+    }
+
+    .eh-auth-heading h1 {
+        font-size: 1.65rem;
+    }
+
+    .eh-auth-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .eh-profile-hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .eh-profile-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+    }
+
+        .eh-profile-avatar svg {
+            width: 32px;
+            height: 32px;
+        }
+
+    .eh-profile-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh-profile-summary {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .eh-profile-initials {
+        width: 56px;
+        height: 56px;
+        font-size: 1.3rem;
+        border-radius: 16px;
+    }
+
+    .eh-profile-summary-content h4 {
+        font-size: 1.05rem;
+    }
+
+    .eh-profile-content {
+        padding: 18px;
+    }
+
+    .eh-profile-form-section .eh-form-step {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .eh-password-progress::-webkit-progress-value,
+    .eh-password-rules li {
+        transition: none;
+    }
+}

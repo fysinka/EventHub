@@ -112,10 +112,12 @@ namespace EventHub.Web.ViewModels.Event
                         UriKind.Absolute,
                         out var uri) ||
                     (uri.Scheme != Uri.UriSchemeHttp &&
-                     uri.Scheme != Uri.UriSchemeHttps))
+                     uri.Scheme != Uri.UriSchemeHttps) ||
+                    string.IsNullOrEmpty(uri.Host) ||
+                    !string.IsNullOrEmpty(uri.UserInfo))
                 {
                     yield return new ValidationResult(
-                        "Линкът към изображението трябва да започва с http:// или https://.",
+                        "Въведете валиден HTTP или HTTPS адрес на изображение без потребителско име и парола.",
                         new[] { nameof(ImageUrl) });
                 }
             }

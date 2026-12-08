@@ -4,48 +4,201 @@
     ViewData["Title"] = "Ново място";
 }
 
-<h1 class="fw-bold">
-    Добавяне на място
-</h1>
+<div class="eh-admin-management">
 
-<p class="text-muted">
+    <a asp-area="Admin"
+       asp-controller="Venues"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
 
-    Добавете ново място за провеждане
-    на събития.
+        ← Назад към местата
 
-</p>
+    </a>
 
-<div class="card shadow-sm mt-4">
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-    <div class="card-body">
+        <div class="eh-hero-content">
 
-        <form asp-area="Admin"
-              asp-controller="Venues"
-              asp-action="Create"
-              method="post">
+            <div class="eh-hero-label mb-3">
 
-            <partial name="_VenueFormPartial"
-                     model="Model" />
-
-            <div class="d-flex gap-2 flex-wrap mt-4">
-
-                <button type="submit"
-                        class="btn btn-primary">
-
-                    Добави място
-
-                </button>
-
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary">
-
-                    Отказ
-
-                </a>
+                Управление на места
 
             </div>
 
-        </form>
+            <h1 class="mb-3">
+
+                Добави ново място
+
+            </h1>
+
+            <p class="mb-0">
+
+                Разшири възможностите за провеждане
+                на събития в EventHub.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-xl-8">
+
+            <form asp-area="Admin"
+                  asp-controller="Venues"
+                  asp-action="Create"
+                  method="post">
+
+                <section class="eh-form-section">
+
+                    <partial name="_VenueFormPartial"
+                             model="Model" />
+
+                </section>
+
+                <div class="eh-form-submit-panel">
+
+                    <h5 class="mb-2">
+
+                        Добавяне на място
+
+                    </h5>
+
+                    <p class="text-muted small mb-4">
+
+                        След успешно добавяне мястото
+                        ще бъде достъпно за организаторите
+                        при създаване на събития.
+
+                    </p>
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
+
+                            Добави място →
+
+                        </button>
+
+                        <a asp-area="Admin"
+                           asp-controller="Venues"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            Отказ
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="col-xl-4">
+
+            <aside class="eh-admin-panel mb-4">
+
+                <div class="eh-category-icon eh-tone-indigo mb-3"
+                     aria-hidden="true">
+
+                    📍
+
+                </div>
+
+                <h5 class="mb-3">
+
+                    Подходящо местоположение
+
+                </h5>
+
+                <p class="text-muted small">
+
+                    Точната информация за мястото
+                    помага на участниците да планират
+                    посещението си.
+
+                </p>
+
+                <ul class="eh-editor-tips">
+
+                    <li>
+
+                        Използвай действителното име
+                        на мястото.
+
+                    </li>
+
+                    <li>
+
+                        Провери правилното изписване
+                        на града.
+
+                    </li>
+
+                    <li>
+
+                        Посочи пълен и точен адрес.
+
+                    </li>
+
+                    <li>
+
+                        Избягвай дублиращи се записи.
+
+                    </li>
+
+                </ul>
+
+            </aside>
+
+            <aside class="eh-admin-panel">
+
+                <div class="eh-eyebrow mb-3">
+
+                    Примерна информация
+
+                </div>
+
+                <div class="eh-admin-venue-cover rounded-3 mb-3"
+                     aria-hidden="true">
+
+                    <span class="fs-1">🏛</span>
+
+                </div>
+
+                <h5 class="mb-2">
+
+                    Младежки център
+
+                </h5>
+
+                <p class="text-muted small mb-0">
+
+                    Стара Загора
+
+                </p>
+
+                <p class="text-muted small mb-3">
+
+                    ул. Примерна 15
+
+                </p>
+
+                <small class="text-muted">
+
+                    Примерни данни за попълване.
+
+                </small>
+
+            </aside>
+
+        </div>
 
     </div>
 

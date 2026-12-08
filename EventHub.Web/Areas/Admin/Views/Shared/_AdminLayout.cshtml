@@ -1,103 +1,259 @@
 ﻿@{
     Layout = "/Views/Shared/_Layout.cshtml";
+
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var navigation = new[]
+    {
+        new
+        {
+            Controller = "Dashboard",
+            Label = "Начално табло",
+            Icon = "▦"
+        },
+        new
+        {
+            Controller = "Events",
+            Label = "Събития",
+            Icon = "📅"
+        },
+        new
+        {
+            Controller = "Users",
+            Label = "Потребители",
+            Icon = "👥"
+        },
+        new
+        {
+            Controller = "Reviews",
+            Label = "Отзиви",
+            Icon = "★"
+        },
+        new
+        {
+            Controller = "Categories",
+            Label = "Категории",
+            Icon = "▤"
+        },
+        new
+        {
+            Controller = "Venues",
+            Label = "Места за събития",
+            Icon = "📍"
+        }
+    };
 }
 
-<div class="container-fluid py-4">
+<div class="eh-admin-shell">
 
-    <div class="row g-4">
+    <!-- СТРАНИЧНО МЕНЮ -->
 
-        <aside class="col-lg-3 col-xl-2">
+    <aside class="eh-admin-sidebar">
 
-            <div class="bg-dark text-white rounded-3 p-3">
+        <div class="eh-admin-sidebar-brand">
 
-                <h5 class="mb-1">
-                    EventHub
-                </h5>
+            <div class="eh-admin-brand-icon">
 
-                <p class="text-white-50 small">
-                    Административен панел
-                </p>
+                <svg viewBox="0 0 24 24"
+                     width="24"
+                     height="24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-                <hr />
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
 
-                <nav class="nav flex-column gap-2">
+                    <path d="m9 12 2 2 4-4" />
 
-                    <a asp-area="Admin"
-                       asp-controller="Dashboard"
-                       asp-action="Index"
-                       class="nav-link text-white">
-
-                        Начално табло
-
-                    </a>
-
-                    <a asp-area="Admin"
-                       asp-controller="Events"
-                       asp-action="Index"
-                       class="nav-link text-white">
-
-                        Събития
-
-                    </a>
-
-                    <a asp-area="Admin"
-                       asp-controller="Users"
-                       asp-action="Index"
-                       class="nav-link text-white">
-
-                        Потребители
-
-                    </a>
-
-                    <a asp-area="Admin"
-                       asp-controller="Reviews"
-                       asp-action="Index"
-                       class="nav-link text-white">
-
-                        Отзиви
-
-                    </a>
-
-                    <a asp-area="Admin"
-                       asp-controller="Categories"
-                       asp-action="Index"
-                       class="nav-link text-white">
-
-                        Категории
-
-                    </a>
-
-                    <a asp-area="Admin"
-                       asp-controller="Venues"
-                       asp-action="Index"
-                       class="nav-link text-white">
-
-                        Места за събития
-
-                    </a>
-
-                    <hr />
-
-                    <a asp-area=""
-                       asp-controller="Home"
-                       asp-action="Index"
-                       class="btn btn-outline-light">
-
-                        Назад към сайта
-
-                    </a>
-
-                </nav>
+                </svg>
 
             </div>
 
-        </aside>
+            <div>
 
-        <div class="col-lg-9 col-xl-10">
+                <div class="eh-admin-brand-name">
+                    EventHub
+                </div>
 
-            @RenderBody()
+                <div class="eh-admin-brand-description">
+                    Администрация
+                </div>
+
+            </div>
 
         </div>
+
+        <!-- МОБИЛНО МЕНЮ -->
+
+        <button type="button"
+                class="eh-admin-mobile-toggle"
+                data-bs-toggle="collapse"
+                data-bs-target="#ehAdminNavigation"
+                aria-expanded="false"
+                aria-controls="ehAdminNavigation">
+
+            <span>Административно меню</span>
+
+            <span aria-hidden="true">☰</span>
+
+        </button>
+
+        <div id="ehAdminNavigation"
+             class="collapse eh-admin-navigation">
+
+            <div class="eh-admin-nav-label">
+                Управление
+            </div>
+
+            <nav aria-label="Административна навигация">
+
+                @foreach (var item in navigation)
+                {
+                    bool isActive =
+                    currentController == item.Controller;
+
+                    <a asp-area="Admin"
+                       asp-controller="@item.Controller"
+                       asp-action="Index"
+                       class="eh-admin-nav-link @(isActive ? "active" : "")"
+                       aria-current="@(isActive ? "location" : null)">
+
+                        <span class="eh-admin-nav-icon"
+                              aria-hidden="true">
+
+                            @item.Icon
+
+                        </span>
+
+                        <span>
+
+                            @item.Label
+
+                        </span>
+
+                        @if (isActive)
+                        {
+                            <span class="eh-admin-active-dot"
+                                  aria-hidden="true">
+                            </span>
+                        }
+
+                    </a>
+                }
+
+            </nav>
+
+            <div class="eh-admin-sidebar-divider"></div>
+
+            <div class="eh-admin-nav-label">
+                Платформа
+            </div>
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index"
+               class="eh-admin-nav-link">
+
+                <span class="eh-admin-nav-icon"
+                      aria-hidden="true">
+
+                    ↗
+
+                </span>
+
+                Публичен сайт
+
+            </a>
+
+            <a asp-area="Identity"
+               asp-page="/Account/Manage/Index"
+               class="eh-admin-nav-link">
+
+                <span class="eh-admin-nav-icon"
+                      aria-hidden="true">
+
+                    ⚙
+
+                </span>
+
+                Моят профил
+
+            </a>
+
+            <div class="eh-admin-sidebar-divider"></div>
+
+            <div class="eh-admin-security-note">
+
+                <span aria-hidden="true">🛡</span>
+
+                <div>
+
+                    <strong>
+                        Администратор
+                    </strong>
+
+                    <small>
+                        Защитена административна зона
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- ОСНОВНО СЪДЪРЖАНИЕ -->
+
+    <div class="eh-admin-content">
+
+        <div class="eh-admin-topbar">
+
+            <nav aria-label="Навигационна пътека">
+
+                <ol class="breadcrumb eh-breadcrumb">
+
+                    <li class="breadcrumb-item">
+
+                        <a asp-area="Admin"
+                           asp-controller="Dashboard"
+                           asp-action="Index">
+
+                            Администрация
+
+                        </a>
+
+                    </li>
+
+                    <li class="breadcrumb-item active"
+                        aria-current="page">
+
+                        @ViewData["Title"]
+
+                    </li>
+
+                </ol>
+
+            </nav>
+
+            <div class="eh-admin-session">
+
+                <span class="eh-admin-session-dot"
+                      aria-hidden="true">
+                </span>
+
+                Административна сесия
+
+            </div>
+
+        </div>
+
+        @RenderBody()
 
     </div>
 

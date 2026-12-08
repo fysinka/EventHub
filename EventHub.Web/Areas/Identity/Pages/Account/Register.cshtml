@@ -5,182 +5,347 @@
     ViewData["Title"] = "Регистрация";
 }
 
-<div class="container py-5">
+<div class="eh-auth-page">
 
-    <div class="row justify-content-center">
+    <div class="eh-auth-shell eh-auth-register">
 
-        <div class="col-md-9 col-lg-6">
+        <!-- ЛЯВА СЕКЦИЯ -->
 
-            <div class="card shadow-sm border-0">
+        <aside class="eh-auth-visual">
 
-                <div class="card-body p-4 p-md-5">
+            <div class="eh-auth-visual-content">
 
-                    <div class="text-center mb-4">
+                <div class="eh-auth-brand">
 
-                        <h1 class="fw-bold">
-                            Създайте профил
-                        </h1>
-
-                        <p class="text-muted">
-
-                            Открийте нови събития
-                            и станете част от EventHub.
-
-                        </p>
-
+                    <div class="eh-auth-brand-icon"
+                         aria-hidden="true">
+                        ✓
                     </div>
 
-                    <form id="registerForm"
-                          asp-route-returnUrl="@Model.ReturnUrl"
-                          method="post">
+                    EventHub
 
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3"
-                             role="alert">
-                        </div>
+                </div>
 
-                        <div class="row g-3">
+                <div class="eh-auth-intro">
 
-                            <div class="col-md-6">
+                    <div class="eh-auth-eyebrow">
+                        Стани част от общността
+                    </div>
 
-                                <label asp-for="Input.FirstName"
-                                       class="form-label fw-semibold">
+                    <h2>
+                        Открий свят,
+                        изпълнен с преживявания.
+                    </h2>
 
-                                    Име
+                    <p>
+                        Създай своя профил и намери
+                        събитията, които те вдъхновяват.
+                    </p>
 
-                                </label>
+                </div>
 
-                                <input asp-for="Input.FirstName"
-                                       class="form-control"
-                                       autocomplete="given-name"
-                                       placeholder="Вашето име" />
+                <div class="eh-auth-benefits">
 
-                                <span asp-validation-for="Input.FirstName"
-                                      class="text-danger">
-                                </span>
+                    <div>
+                        <span aria-hidden="true">✓</span>
+                        Безплатна регистрация
+                    </div>
 
-                            </div>
+                    <div>
+                        <span aria-hidden="true">✓</span>
+                        Лесно резервиране на места
+                    </div>
 
-                            <div class="col-md-6">
+                    <div>
+                        <span aria-hidden="true">✓</span>
+                        Лична колекция от любими събития
+                    </div>
 
-                                <label asp-for="Input.LastName"
-                                       class="form-label fw-semibold">
+                    <div>
+                        <span aria-hidden="true">✓</span>
+                        Управление на твоите резервации
+                    </div>
 
-                                    Фамилия
+                </div>
 
-                                </label>
-
-                                <input asp-for="Input.LastName"
-                                       class="form-control"
-                                       autocomplete="family-name"
-                                       placeholder="Вашата фамилия" />
-
-                                <span asp-validation-for="Input.LastName"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-                            <div class="col-12">
-
-                                <label asp-for="Input.Email"
-                                       class="form-label fw-semibold">
-
-                                    Имейл адрес
-
-                                </label>
-
-                                <input asp-for="Input.Email"
-                                       class="form-control"
-                                       autocomplete="email"
-                                       placeholder="name@example.com" />
-
-                                <span asp-validation-for="Input.Email"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-                            <div class="col-12">
-
-                                <label asp-for="Input.Password"
-                                       class="form-label fw-semibold">
-
-                                    Парола
-
-                                </label>
-
-                                <input asp-for="Input.Password"
-                                       class="form-control"
-                                       autocomplete="new-password"
-                                       placeholder="Създайте парола" />
-
-                                <span asp-validation-for="Input.Password"
-                                      class="text-danger">
-                                </span>
-
-                                <div class="form-text">
-
-                                    Паролата трябва да съдържа
-                                    поне 8 символа, главна и малка
-                                    буква, цифра и специален символ.
-
-                                </div>
-
-                            </div>
-
-                            <div class="col-12">
-
-                                <label asp-for="Input.ConfirmPassword"
-                                       class="form-label fw-semibold">
-
-                                    Потвърди паролата
-
-                                </label>
-
-                                <input asp-for="Input.ConfirmPassword"
-                                       class="form-control"
-                                       autocomplete="new-password"
-                                       placeholder="Повторете паролата" />
-
-                                <span asp-validation-for="Input.ConfirmPassword"
-                                      class="text-danger">
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                        <button id="registerSubmit"
-                                type="submit"
-                                class="btn btn-primary btn-lg w-100 mt-4">
-
-                            Регистрация
-
-                        </button>
-
-                        <hr class="my-4" />
-
-                        <p class="text-center mb-0">
-
-                            Вече имате профил?
-
-                            <a asp-page="./Login"
-                               asp-route-returnUrl="@Model.ReturnUrl">
-
-                                Влезте тук
-
-                            </a>
-
-                        </p>
-
-                    </form>
-
+                <div class="eh-auth-visual-footer">
+                    Всяко преживяване започва с първа стъпка.
                 </div>
 
             </div>
 
-        </div>
+        </aside>
+
+        <!-- ФОРМУЛЯР -->
+
+        <section class="eh-auth-form-panel">
+
+            <div class="eh-auth-form-content">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="eh-auth-back-link">
+
+                    ← Назад към началото
+
+                </a>
+
+                <div class="eh-auth-heading">
+
+                    <div class="eh-eyebrow mb-2">
+                        Присъедини се към нас
+                    </div>
+
+                    <h1>Създай своя профил</h1>
+
+                    <p>
+                        Попълни информацията,
+                        за да започнеш своето приключение.
+                    </p>
+
+                </div>
+
+                <form id="registerForm"
+                      asp-route-returnUrl="@Model.ReturnUrl"
+                      method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"
+                         role="alert">
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label asp-for="Input.FirstName"
+                                   class="form-label">
+
+                                Име
+                                <span class="text-danger">*</span>
+
+                            </label>
+
+                            <input asp-for="Input.FirstName"
+                                   class="form-control"
+                                   autocomplete="given-name"
+                                   placeholder="Твоето име"
+                                   minlength="2"
+                                   maxlength="50" />
+
+                            <span asp-validation-for="Input.FirstName"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label asp-for="Input.LastName"
+                                   class="form-label">
+
+                                Фамилия
+                                <span class="text-danger">*</span>
+
+                            </label>
+
+                            <input asp-for="Input.LastName"
+                                   class="form-control"
+                                   autocomplete="family-name"
+                                   placeholder="Твоята фамилия"
+                                   minlength="2"
+                                   maxlength="50" />
+
+                            <span asp-validation-for="Input.LastName"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label asp-for="Input.Email"
+                                   class="form-label">
+
+                                Имейл адрес
+                                <span class="text-danger">*</span>
+
+                            </label>
+
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="email"
+                                   placeholder="name@example.com" />
+
+                            <span asp-validation-for="Input.Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label asp-for="Input.Password"
+                                   class="form-label">
+
+                                Парола
+                                <span class="text-danger">*</span>
+
+                            </label>
+
+                            <div class="eh-password-field">
+
+                                <input asp-for="Input.Password"
+                                       type="password"
+                                       class="form-control"
+                                       autocomplete="new-password"
+                                       placeholder="Създай парола"
+                                       aria-describedby="eh-password-rules" />
+
+                                <button type="button"
+                                        class="eh-password-toggle"
+                                        data-password-toggle="Input_Password"
+                                        aria-controls="Input_Password"
+                                        aria-pressed="false">
+
+                                    Покажи
+
+                                </button>
+
+                            </div>
+
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger">
+                            </span>
+
+                            <!-- ИЗИСКВАНИЯ КЪМ ПАРОЛАТА -->
+
+                            <div id="eh-password-rules"
+                                 class="eh-password-rules">
+
+                                <div class="eh-password-rules-heading">
+
+                                    <strong>
+                                        Изисквания към паролата
+                                    </strong>
+
+                                    <span id="eh-password-count">
+                                        0 / 5
+                                    </span>
+
+                                </div>
+
+                                <progress id="eh-password-progress"
+                                          value="0"
+                                          max="5"
+                                          class="eh-password-progress"
+                                          aria-label="Изпълнени изисквания към паролата">
+                                </progress>
+
+                                <ul>
+
+                                    <li data-password-rule="length">
+                                        <span aria-hidden="true">○</span>
+                                        Най-малко 8 символа
+                                    </li>
+
+                                    <li data-password-rule="uppercase">
+                                        <span aria-hidden="true">○</span>
+                                        Поне една главна буква (A–Z)
+                                    </li>
+
+                                    <li data-password-rule="lowercase">
+                                        <span aria-hidden="true">○</span>
+                                        Поне една малка буква (a–z)
+                                    </li>
+
+                                    <li data-password-rule="number">
+                                        <span aria-hidden="true">○</span>
+                                        Поне една цифра
+                                    </li>
+
+                                    <li data-password-rule="special">
+                                        <span aria-hidden="true">○</span>
+                                        Поне един специален символ
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-12">
+
+                            <label asp-for="Input.ConfirmPassword"
+                                   class="form-label">
+
+                                Потвърди паролата
+                                <span class="text-danger">*</span>
+
+                            </label>
+
+                            <div class="eh-password-field">
+
+                                <input asp-for="Input.ConfirmPassword"
+                                       type="password"
+                                       class="form-control"
+                                       autocomplete="new-password"
+                                       placeholder="Повтори паролата" />
+
+                                <button type="button"
+                                        class="eh-password-toggle"
+                                        data-password-toggle="Input_ConfirmPassword"
+                                        aria-controls="Input_ConfirmPassword"
+                                        aria-pressed="false">
+
+                                    Покажи
+
+                                </button>
+
+                            </div>
+
+                            <span asp-validation-for="Input.ConfirmPassword"
+                                  class="text-danger">
+                            </span>
+
+                            <div id="eh-password-match"
+                                 class="small mt-2"
+                                 role="status">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button id="registerSubmit"
+                            type="submit"
+                            class="btn btn-primary btn-lg w-100 mt-4">
+
+                        Създай профил →
+
+                    </button>
+
+                    <div class="eh-auth-divider">
+
+                        <span>Вече имаш профил?</span>
+
+                    </div>
+
+                    <a asp-page="./Login"
+                       asp-route-returnUrl="@Model.ReturnUrl"
+                       class="btn btn-outline-primary w-100">
+
+                        Влез в профила си
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </section>
 
     </div>
 

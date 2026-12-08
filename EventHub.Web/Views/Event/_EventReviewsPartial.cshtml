@@ -11,25 +11,34 @@
     bool canReview = ViewBag.CanReview is true;
 
     var bulgarianTimeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+        TimeZoneInfo.FindSystemTimeZoneById(
+            "FLE Standard Time");
+
+    var reviewList = reviews.ToList();
 }
 
-<section class="mt-5">
+<section id="event-reviews"
+         class="eh-details-panel eh-reviews-section">
 
-    <div class="d-flex justify-content-between
-                align-items-center flex-wrap gap-3 mb-4">
+    <div class="eh-section-header">
 
         <div>
 
-            <h2 class="fw-bold">
+            <div class="eh-eyebrow mb-2">
+
+                Общността на EventHub
+
+            </div>
+
+            <h3 class="mb-2">
 
                 Оценки и отзиви
 
-            </h2>
+            </h3>
 
             <p class="text-muted mb-0">
 
-                Виж мненията на участниците в събитието.
+                Виж мненията на участниците.
 
             </p>
 
@@ -52,128 +61,188 @@
 
     @if (Model.ReviewCount > 0)
     {
-        <div class="card shadow-sm mb-4">
+        <div class="eh-rating-summary mb-4">
 
-            <div class="card-body p-4">
+            <div class="eh-rating-summary-main">
 
-                <h2 class="text-warning fw-bold">
+                <div class="eh-rating-large">
 
-                    ★ @Model.AverageRating.ToString("F1") / 5
+                    @Model.AverageRating.ToString("F1")
 
-                </h2>
+                </div>
 
-                <p class="text-muted mb-0">
+                <div class="eh-review-stars"
+                     aria-hidden="true">
 
-                    Средна оценка от
-                    @Model.ReviewCount отзива.
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <span>@(i <= Math.Round(Model.AverageRating) ? "★" : "☆")</span>
+                    }
 
-                </p>
+                </div>
+
+                <div class="text-muted small mt-2">
+
+                    @Model.ReviewCount отзива
+
+                </div>
 
             </div>
+
+            @if (reviewList.Count > 0)
+            {
+                <div class="eh-rating-distribution">
+
+                    @for (int rating = 5; rating >= 1; rating--)
+                    {
+                        int count =
+                        reviewList.Count(
+                        r => r.Rating == rating);
+
+                        <div class="eh-rating-row">
+
+                            <span>
+
+                                @rating ★
+
+                            </span>
+
+                            <progress value="@count"
+                                      max="@reviewList.Count"
+                                      class="eh-rating-progress"
+                                      aria-label="@($"{rating} звезди: {count} отзива")">
+                            </progress>
+
+                            <span class="text-muted">
+
+                                @count
+
+                            </span>
+
+                        </div>
+                    }
+
+                </div>
+            }
 
         </div>
     }
 
-    @if (!reviews.Any())
+    @if (!reviewList.Any())
     {
-        <div class="card shadow-sm">
+        <div class="eh-review-empty">
 
-            <div class="card-body text-center py-5">
+            <div class="eh-review-stars mb-3"
+                 aria-hidden="true">
 
-                <div class="text-warning display-5 mb-3">
-
-                    ☆☆☆☆☆
-
-                </div>
-
-                <h5>
-
-                    Все още няма публикувани отзиви.
-
-                </h5>
-
-                @if (!Model.HasEnded &&
-               !Model.IsCancelled)
-                {
-                    <p class="text-muted mb-0">
-
-                        Участниците могат да оставят
-                        отзив след приключването
-                        на събитието.
-
-                    </p>
-                }
+                ☆☆☆☆☆
 
             </div>
+
+            <h5>
+
+                Все още няма публикувани отзиви
+
+            </h5>
+
+            @if (!Model.HasEnded && !Model.IsCancelled)
+            {
+                <p class="text-muted mb-0">
+
+                    Участниците могат да оставят
+                    отзив след приключването
+                    на събитието.
+
+                </p>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+
+                    За това събитие все още
+                    няма публикувани мнения.
+
+                </p>
+            }
 
         </div>
     }
     else
     {
-        @foreach (var review in reviews)
-        {
-            var localCreatedOn =
-            TimeZoneInfo.ConvertTimeFromUtc(
-            DateTime.SpecifyKind(
-            review.CreatedOn,
-            DateTimeKind.Utc),
-            bulgarianTimeZone);
+        <div class="eh-review-list">
 
-            <div class="card shadow-sm mb-3">
+            @foreach (var review in reviewList)
+            {
+                var localCreatedOn =
+                TimeZoneInfo.ConvertTimeFromUtc(
+                DateTime.SpecifyKind(
+                review.CreatedOn,
+                DateTimeKind.Utc),
+                bulgarianTimeZone);
 
-                <div class="card-body p-4">
+                string userInitial =
+                string.IsNullOrWhiteSpace(review.UserName)
+                ? "?"
+                : review.UserName.Substring(0, 1)
+                .ToUpperInvariant();
 
-                    <div class="d-flex justify-content-between
-                                align-items-start flex-wrap gap-2">
+                <article class="eh-review-card">
 
-                        <div>
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-start
+                                flex-wrap gap-3 mb-3">
 
-                            <h5 class="fw-bold">
+                        <div class="d-flex align-items-center gap-3">
 
-                                @review.UserName
+                            <div class="eh-review-avatar"
+                                 aria-hidden="true">
 
-                            </h5>
+                                @userInitial
 
-                            <p class="text-muted small">
+                            </div>
 
-                                @localCreatedOn.ToString(
-                                         "dd.MM.yyyy HH:mm") ч.
+                            <div>
 
-                                @if (review.IsEdited)
-                                {
-                                    <span> · Редактирано</span>
-                                }
+                                <div class="fw-bold text-dark">
 
-                            </p>
+                                    @review.UserName
+
+                                </div>
+
+                                <div class="text-muted small">
+
+                                    @localCreatedOn.ToString(
+                                             "dd.MM.yyyy HH:mm") ч.
+
+                                    @if (review.IsEdited)
+                                    {
+                                        <span> · Редактирано</span>
+                                    }
+
+                                </div>
+
+                            </div>
 
                         </div>
 
-                        <div class="text-warning fs-4">
+                        <div class="eh-review-stars eh-review-stars-sm"
+                             aria-label="@($"{review.Rating} от 5 звезди")">
 
                             @for (int i = 1; i <= 5; i++)
                             {
-                                if (i <= review.Rating)
-                                {
-                                    <span>★</span>
-                                }
-                                else
-                                {
-                                    <span>☆</span>
-                                }
+                                <span aria-hidden="true">@(i <= review.Rating ? "★" : "☆")</span>
                             }
 
                         </div>
 
                     </div>
 
-                    <p style="white-space: pre-wrap;
-                              overflow-wrap: anywhere;">@review.Comment</p>
+                    <p class="eh-review-comment mb-0">@review.Comment</p>
 
                     @if (review.IsOwner)
                     {
-                        <hr />
-
-                        <div class="d-flex gap-2 flex-wrap">
+                        <div class="eh-review-actions">
 
                             <a asp-area=""
                                asp-controller="Review"
@@ -206,10 +275,10 @@
                         </div>
                     }
 
-                </div>
+                </article>
+            }
 
-            </div>
-        }
+        </div>
     }
 
 </section>

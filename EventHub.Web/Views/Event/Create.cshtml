@@ -5,60 +5,230 @@
     ViewData["Title"] = "Създаване на събитие";
 }
 
-<div class="container py-4">
+<div class="eh-event-editor">
 
-    <div class="row justify-content-center">
+    <nav aria-label="Навигационна пътека"
+         class="mb-4">
+
+        <ol class="breadcrumb eh-breadcrumb">
+
+            <li class="breadcrumb-item">
+
+                <a asp-area=""
+                   asp-controller="Event"
+                   asp-action="Mine">
+
+                    Моите събития
+
+                </a>
+
+            </li>
+
+            <li class="breadcrumb-item active"
+                aria-current="page">
+
+                Създаване
+
+            </li>
+
+        </ol>
+
+    </nav>
+
+    <section class="eh-hero eh-activity-hero eh-fade-in">
+
+        <div class="eh-hero-content">
+
+            <div class="eh-hero-label mb-3">
+                Панел на организатора
+            </div>
+
+            <h1 class="mb-3">
+                Създай ново събитие
+            </h1>
+
+            <p class="mb-0">
+                Всяко запомнящо се преживяване
+                започва с добра идея.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="row g-4 mt-2">
 
         <div class="col-lg-8">
 
-            <h1 class="fw-bold">
-                Създаване на събитие
-            </h1>
+            <form asp-area=""
+                  asp-controller="Event"
+                  asp-action="Create"
+                  method="post"
+                  class="eh-event-form">
 
-            <p class="text-muted">
-                Попълнете информацията за новото си събитие.
-            </p>
+                <partial name="_EventFormPartial"
+                         model="Model" />
 
-            <div class="alert alert-info">
-                След създаване събитието ще бъде изпратено
-                за административно одобрение.
-            </div>
+                <div class="eh-form-submit-panel">
 
-            <div class="card shadow-sm">
+                    <div class="mb-3">
 
-                <div class="card-body p-4">
+                        <h5 class="mb-2">
+                            Готов ли си?
+                        </h5>
 
-                    <form asp-area=""
-                          asp-controller="Event"
-                          asp-action="Create"
-                          method="post">
+                        <p class="text-muted small mb-0">
+                            Провери информацията,
+                            преди да изпратиш събитието.
+                        </p>
 
-                        <partial name="_EventFormPartial"
-                                 model="Model" />
+                    </div>
 
-                        <div class="d-flex gap-2 flex-wrap mt-4">
+                    <div class="d-flex flex-wrap gap-2">
 
-                            <button type="submit"
-                                    class="btn btn-primary">
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
 
-                                Създай събитие
+                            Създай събитие →
 
-                            </button>
+                        </button>
 
-                            <a asp-action="Mine"
-                               class="btn btn-outline-secondary">
+                        <a asp-area=""
+                           asp-controller="Event"
+                           asp-action="Mine"
+                           class="btn btn-outline-secondary">
 
-                                Отказ
+                            Отказ
 
-                            </a>
+                        </a>
 
-                        </div>
-
-                    </form>
+                    </div>
 
                 </div>
 
-            </div>
+            </form>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <aside class="eh-editor-sidebar">
+
+                <section class="eh-details-panel mb-4">
+
+                    <div class="eh-icon-box mb-3"
+                         aria-hidden="true">
+                        ✓
+                    </div>
+
+                    <h4 class="mb-3">
+                        Какво следва?
+                    </h4>
+
+                    <div class="eh-process-step">
+
+                        <span class="eh-process-number">1</span>
+
+                        <div>
+
+                            <strong>Създаване</strong>
+
+                            <p>
+                                Попълни информацията
+                                за събитието.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="eh-process-step">
+
+                        <span class="eh-process-number">2</span>
+
+                        <div>
+
+                            <strong>Одобрение</strong>
+
+                            <p>
+                                Администратор ще прегледа
+                                събитието.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="eh-process-step">
+
+                        <span class="eh-process-number">3</span>
+
+                        <div>
+
+                            <strong>Публикуване</strong>
+
+                            <p>
+                                След одобрение събитието
+                                ще се появи в каталога.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="eh-process-step">
+
+                        <span class="eh-process-number">4</span>
+
+                        <div>
+
+                            <strong>Резервации</strong>
+
+                            <p class="mb-0">
+                                Потребителите ще могат
+                                да резервират места,
+                                докато има свободен капацитет.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="eh-details-panel">
+
+                    <h5 class="mb-3">
+                        Съвети за добро събитие
+                    </h5>
+
+                    <ul class="eh-editor-tips">
+
+                        <li>
+                            Използвай ясно и конкретно заглавие.
+                        </li>
+
+                        <li>
+                            Опиши какво очаква участниците.
+                        </li>
+
+                        <li>
+                            Избери подходящо изображение.
+                        </li>
+
+                        <li>
+                            Провери датата и мястото.
+                        </li>
+
+                        <li>
+                            Задай реалистичен капацитет.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+            </aside>
 
         </div>
 

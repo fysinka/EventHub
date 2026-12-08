@@ -214,7 +214,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
             if (string.IsNullOrWhiteSpace(email))
             {
                 StatusMessage =
-                    "Error: Профилът няма регистриран имейл адрес.";
+                    "Грешка. Профилът няма регистриран имейл адрес.";
 
                 return RedirectToPage();
             }

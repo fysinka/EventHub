@@ -9,81 +9,116 @@
             .GetExternalAuthenticationSchemesAsync()).Any();
 }
 
-<ul class="nav nav-pills flex-column gap-2">
+<nav aria-label="Настройки на профила">
 
-    <li class="nav-item">
+    <ul class="nav nav-pills flex-column eh-profile-nav">
 
-        <a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)"
-           id="profile"
-           asp-page="./Index">
+        <li class="nav-item">
 
-            Личен профил
+            <a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)"
+               id="profile"
+               asp-page="./Index">
 
-        </a>
+                <span class="eh-profile-nav-icon"
+                      aria-hidden="true">
+                    👤
+                </span>
 
-    </li>
-
-    <li class="nav-item">
-
-        <a class="nav-link @ManageNavPages.EmailNavClass(ViewContext)"
-           id="email"
-           asp-page="./Email">
-
-            Имейл адрес
-
-        </a>
-
-    </li>
-
-    <li class="nav-item">
-
-        <a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)"
-           id="change-password"
-           asp-page="./ChangePassword">
-
-            Промяна на паролата
-
-        </a>
-
-    </li>
-
-    @if (hasExternalLogins)
-    {
-        <li id="external-logins" class="nav-item">
-
-            <a id="external-login"
-               class="nav-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)"
-               asp-page="./ExternalLogins">
-
-                Външни профили
+                Личен профил
 
             </a>
 
         </li>
-    }
 
-    <li class="nav-item">
+        <li class="nav-item">
 
-        <a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)"
-           id="two-factor"
-           asp-page="./TwoFactorAuthentication">
+            <a class="nav-link @ManageNavPages.EmailNavClass(ViewContext)"
+               id="email"
+               asp-page="./Email">
 
-            Двуфакторна защита
+                <span class="eh-profile-nav-icon"
+                      aria-hidden="true">
+                    ✉
+                </span>
 
-        </a>
+                Имейл адрес
 
-    </li>
+            </a>
 
-    <li class="nav-item">
+        </li>
 
-        <a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)"
-           id="personal-data"
-           asp-page="./PersonalData">
+        <li class="nav-item">
 
-            Лични данни
+            <a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)"
+               id="change-password"
+               asp-page="./ChangePassword">
 
-        </a>
+                <span class="eh-profile-nav-icon"
+                      aria-hidden="true">
+                    🔑
+                </span>
 
-    </li>
+                Промяна на паролата
 
-</ul>
+            </a>
+
+        </li>
+
+        @if (hasExternalLogins)
+        {
+            <li id="external-logins"
+                class="nav-item">
+
+                <a id="external-login"
+                   class="nav-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)"
+                   asp-page="./ExternalLogins">
+
+                    <span class="eh-profile-nav-icon"
+                          aria-hidden="true">
+                        ↗
+                    </span>
+
+                    Външни профили
+
+                </a>
+
+            </li>
+        }
+
+        <li class="nav-item">
+
+            <a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)"
+               id="two-factor"
+               asp-page="./TwoFactorAuthentication">
+
+                <span class="eh-profile-nav-icon"
+                      aria-hidden="true">
+                    🛡
+                </span>
+
+                Двуфакторна защита
+
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)"
+               id="personal-data"
+               asp-page="./PersonalData">
+
+                <span class="eh-profile-nav-icon"
+                      aria-hidden="true">
+                    ▤
+                </span>
+
+                Лични данни
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</nav>

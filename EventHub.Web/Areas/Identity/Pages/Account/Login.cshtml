@@ -5,80 +5,170 @@
     ViewData["Title"] = "Вход";
 }
 
-<div class="container py-5">
+<div class="eh-auth-page">
 
-    <div class="row justify-content-center">
+    <div class="eh-auth-shell">
 
-        <div class="col-md-8 col-lg-5">
+        <!-- ЛЯВА ДЕКОРАТИВНА СЕКЦИЯ -->
 
-            <div class="card shadow-sm border-0">
+        <aside class="eh-auth-visual">
 
-                <div class="card-body p-4 p-md-5">
+            <div class="eh-auth-visual-content">
 
-                    <div class="text-center mb-4">
+                <div class="eh-auth-brand">
 
-                        <h1 class="fw-bold">
-                            Добре дошли!
-                        </h1>
+                    <div class="eh-auth-brand-icon"
+                         aria-hidden="true">
+                        ✓
+                    </div>
 
-                        <p class="text-muted">
-                            Влезте в своя профил в EventHub.
-                        </p>
+                    EventHub
+
+                </div>
+
+                <div class="eh-auth-intro">
+
+                    <div class="eh-auth-eyebrow">
+                        Откривай. Общувай. Преживявай.
+                    </div>
+
+                    <h2>
+                        Твоето следващо преживяване
+                        започва тук.
+                    </h2>
+
+                    <p>
+                        Откривай интересни събития,
+                        срещай нови хора и създавай спомени.
+                    </p>
+
+                </div>
+
+                <div class="eh-auth-benefits">
+
+                    <div>
+                        <span aria-hidden="true">✓</span>
+                        Резервирай своето място
+                    </div>
+
+                    <div>
+                        <span aria-hidden="true">✓</span>
+                        Запазвай любими събития
+                    </div>
+
+                    <div>
+                        <span aria-hidden="true">✓</span>
+                        Споделяй своите преживявания
+                    </div>
+
+                </div>
+
+                <div class="eh-auth-visual-footer">
+                    Твоят свят от събития.
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- ФОРМУЛЯР ЗА ВХОД -->
+
+        <section class="eh-auth-form-panel">
+
+            <div class="eh-auth-form-content">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="eh-auth-back-link">
+
+                    ← Назад към началото
+
+                </a>
+
+                <div class="eh-auth-heading">
+
+                    <div class="eh-eyebrow mb-2">
+                        Твоят профил
+                    </div>
+
+                    <h1>Радваме се да те видим!</h1>
+
+                    <p>
+                        Влез в своя профил в EventHub.
+                    </p>
+
+                </div>
+
+                <form id="account"
+                      method="post"
+                      asp-route-returnUrl="@Model.ReturnUrl">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"
+                         role="alert">
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="Input.Email"
+                               class="form-label">
+
+                            Имейл адрес
+
+                        </label>
+
+                        <input asp-for="Input.Email"
+                               class="form-control form-control-lg"
+                               autocomplete="username"
+                               placeholder="name@example.com"
+                               aria-required="true" />
+
+                        <span asp-validation-for="Input.Email"
+                              class="text-danger">
+                        </span>
 
                     </div>
 
-                    <form id="account"
-                          method="post"
-                          asp-route-returnUrl="@Model.ReturnUrl">
+                    <div class="mb-3">
 
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3"
-                             role="alert">
-                        </div>
+                        <label asp-for="Input.Password"
+                               class="form-label">
 
-                        <div class="mb-3">
+                            Парола
 
-                            <label asp-for="Input.Email"
-                                   class="form-label fw-semibold">
+                        </label>
 
-                                Имейл адрес
-
-                            </label>
-
-                            <input asp-for="Input.Email"
-                                   class="form-control form-control-lg"
-                                   autocomplete="username"
-                                   placeholder="name@example.com"
-                                   aria-required="true" />
-
-                            <span asp-validation-for="Input.Email"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-                        <div class="mb-3">
-
-                            <label asp-for="Input.Password"
-                                   class="form-label fw-semibold">
-
-                                Парола
-
-                            </label>
+                        <div class="eh-password-field">
 
                             <input asp-for="Input.Password"
+                                   type="password"
                                    class="form-control form-control-lg"
                                    autocomplete="current-password"
-                                   placeholder="Въведете парола"
+                                   placeholder="Въведи паролата си"
                                    aria-required="true" />
 
-                            <span asp-validation-for="Input.Password"
-                                  class="text-danger">
-                            </span>
+                            <button type="button"
+                                    class="eh-password-toggle"
+                                    data-password-toggle="Input_Password"
+                                    aria-controls="Input_Password"
+                                    aria-pressed="false">
+
+                                Покажи
+
+                            </button>
 
                         </div>
 
-                        <div class="form-check mb-4">
+                        <span asp-validation-for="Input.Password"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="eh-auth-options mb-4">
+
+                        <div class="form-check">
 
                             <input asp-for="Input.RememberMe"
                                    class="form-check-input" />
@@ -92,46 +182,46 @@
 
                         </div>
 
-                        <button id="login-submit"
-                                type="submit"
-                                class="btn btn-primary btn-lg w-100">
+                        <a asp-page="./ForgotPassword"
+                           class="small text-decoration-none">
 
-                            Вход
+                            Забравена парола?
 
-                        </button>
+                        </a>
 
-                        <hr class="my-4" />
+                    </div>
 
-                        <div class="text-center">
+                    <button id="login-submit"
+                            type="submit"
+                            class="btn btn-primary btn-lg w-100">
 
-                            <p>
+                        Вход в профила →
 
-                                Нямате профил?
+                    </button>
 
-                                <a asp-page="./Register"
-                                   asp-route-returnUrl="@Model.ReturnUrl">
+                    <div class="eh-auth-divider">
 
-                                    Регистрирайте се
+                        <span>Нов в EventHub?</span>
 
-                                </a>
+                    </div>
 
-                            </p>
+                    <a asp-page="./Register"
+                       asp-route-returnUrl="@Model.ReturnUrl"
+                       class="btn btn-outline-primary btn-lg w-100">
 
-                            <a asp-page="./ForgotPassword">
+                        Създай профил
 
-                                Забравена парола?
+                    </a>
 
-                            </a>
+                </form>
 
-                        </div>
-
-                    </form>
-
-                </div>
+                <p class="eh-auth-footer-note">
+                    EventHub · Твоят свят от събития
+                </p>
 
             </div>
 
-        </div>
+        </section>
 
     </div>
 

@@ -4,55 +4,220 @@
     ViewData["Title"] = "Редактиране на място";
 }
 
-<h1 class="fw-bold">
-    Редактиране на място
-</h1>
+<div class="eh-admin-management">
 
-<p class="text-muted">
+    <a asp-area="Admin"
+       asp-controller="Venues"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
 
-    Актуализирайте информацията за мястото.
+        ← Назад към местата
 
-</p>
+    </a>
 
-<div class="alert alert-info">
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-    Ако към мястото има свързани събития,
-    промяната на града и адреса не е позволена.
+        <div class="eh-hero-content">
 
-</div>
+            <div class="eh-hero-label mb-3">
 
-<div class="card shadow-sm mt-4">
-
-    <div class="card-body">
-
-        <form asp-area="Admin"
-              asp-controller="Venues"
-              asp-action="Edit"
-              asp-route-id="@ViewBag.VenueId"
-              method="post">
-
-            <partial name="_VenueFormPartial"
-                     model="Model" />
-
-            <div class="d-flex gap-2 flex-wrap mt-4">
-
-                <button type="submit"
-                        class="btn btn-primary">
-
-                    Запази промените
-
-                </button>
-
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary">
-
-                    Отказ
-
-                </a>
+                Управление на места
 
             </div>
 
-        </form>
+            <h1 class="mb-3">
+
+                Редактиране на място
+
+            </h1>
+
+            <p class="mb-0">
+
+                Актуализирай информацията за
+                мястото на провеждане.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-xl-8">
+
+            <div class="alert alert-info mb-4">
+
+                <strong>
+
+                    Важно ограничение
+
+                </strong>
+
+                <p class="mt-2 mb-0">
+
+                    Ако към мястото има свързани събития,
+                    промяната на града и адреса
+                    не е позволена.
+
+                </p>
+
+            </div>
+
+            <form asp-area="Admin"
+                  asp-controller="Venues"
+                  asp-action="Edit"
+                  asp-route-id="@ViewBag.VenueId"
+                  method="post">
+
+                <section class="eh-form-section">
+
+                    <partial name="_VenueFormPartial"
+                             model="Model" />
+
+                </section>
+
+                <div class="eh-form-submit-panel">
+
+                    <h5 class="mb-2">
+
+                        Запазване на промените
+
+                    </h5>
+
+                    <p class="text-muted small mb-4">
+
+                        Провери информацията,
+                        преди да запазиш промените.
+
+                    </p>
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
+
+                            Запази промените →
+
+                        </button>
+
+                        <a asp-area="Admin"
+                           asp-controller="Venues"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            Отказ
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="col-xl-4">
+
+            <aside class="eh-admin-panel mb-4">
+
+                <div class="eh-admin-venue-cover rounded-3 mb-4"
+                     aria-hidden="true">
+
+                    <span class="fs-1">🏛</span>
+
+                    <span>EVENTHUB VENUES</span>
+
+                </div>
+
+                <div class="eh-eyebrow mb-2">
+
+                    Редактирано място
+
+                </div>
+
+                <h5 class="eh-admin-break-text mb-3">
+
+                    @Model.Name
+
+                </h5>
+
+                <div class="eh-venue-address">
+
+                    <span aria-hidden="true">📍</span>
+
+                    <div>
+
+                        <strong>
+
+                            @Model.City
+
+                        </strong>
+
+                        <p class="text-muted small mb-0">
+
+                            @Model.Address
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+            <aside class="eh-admin-panel">
+
+                <div class="eh-category-icon eh-tone-orange mb-3"
+                     aria-hidden="true">
+
+                    🔒
+
+                </div>
+
+                <h5 class="mb-3">
+
+                    Защита на информацията
+
+                </h5>
+
+                <ul class="eh-editor-tips">
+
+                    <li>
+
+                        Името може да бъде
+                        актуализирано.
+
+                    </li>
+
+                    <li>
+
+                        Градът и адресът могат да бъдат
+                        променяни само ако няма
+                        свързани събития.
+
+                    </li>
+
+                    <li>
+
+                        Използваните места
+                        не могат да бъдат изтривани.
+
+                    </li>
+
+                    <li>
+
+                        Всички промени се проверяват
+                        от сървъра.
+
+                    </li>
+
+                </ul>
+
+            </aside>
+
+        </div>
 
     </div>
 

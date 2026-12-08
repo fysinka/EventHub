@@ -68,7 +68,22 @@ public class Program
         .AddEntityFrameworkStores<ApplicationDbContext>()
         .AddErrorDescriber<BulgarianIdentityErrorDescriber>();
 
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews(options =>
+        {
+            var messages = options.ModelBindingMessageProvider;
+            messages.SetAttemptedValueIsInvalidAccessor((_, field) =>
+                $"Въведете валидна стойност за „{field}“.");
+            messages.SetNonPropertyAttemptedValueIsInvalidAccessor(_ =>
+                "Въведете валидна стойност.");
+            messages.SetValueIsInvalidAccessor(_ =>
+                "Въведете валидна стойност.");
+            messages.SetValueMustNotBeNullAccessor(_ =>
+                "Полето е задължително.");
+            messages.SetValueMustBeANumberAccessor(field =>
+                $"Въведете число за „{field}“.");
+            messages.SetNonPropertyValueMustBeANumberAccessor(() =>
+                "Въведете число.");
+        });
         builder.Services.AddRazorPages();
 
         builder.Services.AddScoped<ICategoryService, CategoryService>();

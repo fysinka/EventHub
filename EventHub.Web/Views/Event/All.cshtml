@@ -1,164 +1,318 @@
-﻿
-@using EventHub.Web.ViewModels.Event
+﻿@using EventHub.Web.ViewModels.Event
+
 @model EventQueryViewModel
 
 @{
     ViewData["Title"] = "Събития";
 
     var bulgarianTimeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+        TimeZoneInfo.FindSystemTimeZoneById(
+            "FLE Standard Time");
+
+    bool hasFilters =
+        !string.IsNullOrWhiteSpace(Model.SearchTerm)
+        || Model.CategoryId.HasValue
+        || !string.IsNullOrWhiteSpace(Model.City)
+        || (int)Model.Sorting != 0;
+
+    string GetCategoryIcon(string name)
+    {
+        return name.ToLowerInvariant() switch
+        {
+            "музика" => "🎵",
+            "спорт" => "🏆",
+            "образование" => "🎓",
+            "технологии" => "💻",
+            "изкуство и култура" => "🎨",
+            "бизнес" => "💼",
+            "фестивали" => "🎉",
+            "храни и напитки" => "🍴",
+            "видеоигри" => "🎮",
+            _ => "✨"
+        };
+    }
+
+    string GetCategoryColor(string name)
+    {
+        return name.ToLowerInvariant() switch
+        {
+            "музика" => "purple",
+            "спорт" => "green",
+            "образование" => "blue",
+            "технологии" => "indigo",
+            "изкуство и култура" => "pink",
+            "бизнес" => "blue",
+            "фестивали" => "orange",
+            "храни и напитки" => "orange",
+            "видеоигри" => "purple",
+            _ => "indigo"
+        };
+    }
 }
 
-<div class="container py-4">
+<div class="eh-catalog">
 
-    <div class="bg-dark text-white rounded-3 p-4 p-md-5 mb-4">
+    <!-- HERO SECTION -->
 
-        <h1 class="fw-bold display-5">
+    <section class="eh-hero eh-catalog-hero eh-fade-in">
 
-            Открий своето следващо събитие
+        <div class="eh-hero-content">
 
-        </h1>
+            <div class="eh-hero-label mb-3">
 
-        <p class="lead mb-0">
+                <span class="eh-live-dot"></span>
 
-            Намери интересни събития и резервирай
-            своето място с EventHub.
+                Открий нещо ново
 
-        </p>
+            </div>
 
-    </div>
+            <h1 class="eh-catalog-title mb-3">
 
-    <!-- Търсене и филтриране -->
+                Намери своето събитие.
 
-    <div class="card shadow-sm mb-4">
+            </h1>
 
-        <div class="card-body">
+            <p class="lead mb-0">
 
-            <form asp-area=""
-                  asp-controller="Event"
-                  asp-action="All"
-                  method="get"
-                  class="row g-3">
+                Твоите интереси. Твоят град.
+                Твоето следващо преживяване.
 
-                <input type="hidden"
-                       name="CurrentPage"
-                       value="1" />
+            </p>
 
-                <div class="col-lg-4 col-md-6">
+        </div>
 
-                    <label asp-for="SearchTerm"
-                           class="form-label">
+    </section>
 
-                        Търсене
+    <!-- ТЪРСЕНЕ И ФИЛТРИРАНЕ -->
 
-                    </label>
+    <section class="eh-filter-panel">
+
+        <div class="d-flex align-items-center
+                    justify-content-between
+                    flex-wrap gap-3 mb-4">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="eh-icon-box">
+
+                    <svg viewBox="0 0 24 24"
+                         width="24"
+                         height="24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+
+                        <circle cx="8" cy="6" r="2"
+                                fill="white" />
+
+                        <circle cx="16" cy="12" r="2"
+                                fill="white" />
+
+                        <circle cx="10" cy="18" r="2"
+                                fill="white" />
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        Търсене и филтриране
+
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+
+                        Намери точно това, което търсиш.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            @if (hasFilters)
+            {
+                <span class="badge bg-primary">
+
+                    Активни филтри
+
+                </span>
+            }
+
+        </div>
+
+        <form asp-area=""
+              asp-controller="Event"
+              asp-action="All"
+              method="get"
+              class="row g-3">
+
+            <input type="hidden"
+                   name="CurrentPage"
+                   value="1" />
+
+            <div class="col-12">
+
+                <label asp-for="SearchTerm"
+                       class="form-label">
+
+                    Потърси събитие
+
+                </label>
+
+                <div class="eh-catalog-search">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="7" />
+
+                        <path d="m16 16 5 5" />
+
+                    </svg>
 
                     <input asp-for="SearchTerm"
+                           type="search"
+                           maxlength="100"
                            class="form-control"
                            placeholder="Заглавие, описание или място..." />
 
                 </div>
 
-                <div class="col-lg-3 col-md-6">
+            </div>
 
-                    <label asp-for="CategoryId"
-                           class="form-label">
+            <div class="col-md-4">
 
-                        Категория
+                <label asp-for="CategoryId"
+                       class="form-label">
 
-                    </label>
+                    Категория
 
-                    <select asp-for="CategoryId"
-                            class="form-select">
+                </label>
 
-                        <option value="">
-                            Всички категории
+                <select asp-for="CategoryId"
+                        class="form-select">
+
+                    <option value="">
+
+                        Всички категории
+
+                    </option>
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id">
+
+                            @category.Name
+
                         </option>
+                    }
 
-                        @foreach (var category in Model.Categories)
-                        {
-                            <option value="@category.Id">
-                                @category.Name
-                            </option>
-                        }
+                </select>
 
-                    </select>
+            </div>
 
-                </div>
+            <div class="col-md-4">
 
-                <div class="col-lg-2 col-md-6">
+                <label asp-for="City"
+                       class="form-label">
 
-                    <label asp-for="City"
-                           class="form-label">
+                    Град
 
-                        Град
+                </label>
 
-                    </label>
+                <select asp-for="City"
+                        class="form-select">
 
-                    <select asp-for="City"
-                            class="form-select">
+                    <option value="">
 
-                        <option value="">
-                            Всички градове
+                        Всички градове
+
+                    </option>
+
+                    @foreach (var city in Model.Cities)
+                    {
+                        <option value="@city">
+
+                            @city
+
                         </option>
+                    }
 
-                        @foreach (var city in Model.Cities)
-                        {
-                            <option value="@city">
-                                @city
-                            </option>
-                        }
+                </select>
 
-                    </select>
+            </div>
 
-                </div>
+            <div class="col-md-4">
 
-                <div class="col-lg-3 col-md-6">
+                <label asp-for="Sorting"
+                       class="form-label">
 
-                    <label asp-for="Sorting"
-                           class="form-label">
+                    Подреждане
 
-                        Подреждане
+                </label>
 
-                    </label>
+                <select asp-for="Sorting"
+                        class="form-select">
 
-                    <select asp-for="Sorting"
-                            class="form-select">
+                    <option value="0">
 
-                        <option value="0">
-                            Най-скорошни
-                        </option>
+                        Най-скорошни
 
-                        <option value="1">
-                            Последно добавени
-                        </option>
+                    </option>
 
-                        <option value="2">
-                            Най-високо оценени
-                        </option>
+                    <option value="1">
 
-                        <option value="3">
-                            Най-популярни
-                        </option>
+                        Последно добавени
 
-                        <option value="4">
-                            Заглавие (А – Я)
-                        </option>
+                    </option>
 
-                        <option value="5">
-                            Заглавие (Я – А)
-                        </option>
+                    <option value="2">
 
-                    </select>
+                        Най-високо оценени
 
-                </div>
+                    </option>
 
-                <div class="col-12 d-flex gap-2 flex-wrap">
+                    <option value="3">
+
+                        Най-популярни
+
+                    </option>
+
+                    <option value="4">
+
+                        Заглавие (А – Я)
+
+                    </option>
+
+                    <option value="5">
+
+                        Заглавие (Я – А)
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="eh-filter-actions">
 
                     <button type="submit"
                             class="btn btn-primary">
 
-                        Търсене
+                        Покажи резултатите
 
                     </button>
 
@@ -173,49 +327,154 @@
 
                 </div>
 
-            </form>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- РЕЗУЛТАТИ -->
+
+    <section class="eh-section">
+
+        <div class="eh-section-header">
+
+            <div>
+
+                <div class="eh-eyebrow mb-2">
+
+                    Открий възможностите
+
+                </div>
+
+                <h2 class="mb-2">
+
+                    @(hasFilters
+                        ? "Резултати от търсенето"
+                        : "Предстоящи събития")
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Намерени събития:
+                    <strong>@Model.TotalEvents</strong>
+
+                </p>
+
+            </div>
+
+            @if (Model.TotalPages > 0)
+            {
+                <div class="eh-page-indicator">
+
+                    Страница @Model.CurrentPage
+                    от @Model.TotalPages
+
+                </div>
+            }
 
         </div>
 
-    </div>
-
-    <!-- Брой резултати -->
-
-    <div class="d-flex justify-content-between
-                align-items-center mb-3 flex-wrap gap-2">
-
-        <h5 class="mb-0">
-
-            Намерени събития: @Model.TotalEvents
-
-        </h5>
-
-        @if (Model.TotalPages > 0)
+        @if (hasFilters)
         {
-            <span class="text-muted">
+            <div class="eh-active-filters mb-4">
 
-                Страница @Model.CurrentPage
-                от @Model.TotalPages
+                <span class="text-muted small">
 
-            </span>
+                    Избрани филтри:
+
+                </span>
+
+                @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+                {
+                    <span class="eh-filter-chip">
+
+                        Търсене: @Model.SearchTerm
+
+                    </span>
+                }
+
+                @if (Model.CategoryId.HasValue)
+                {
+                    var selectedCategory =
+                    Model.Categories.FirstOrDefault(
+                    c => c.Id == Model.CategoryId.Value);
+
+                    if (selectedCategory != null)
+                    {
+                        <span class="eh-filter-chip">
+
+                            @selectedCategory.Name
+
+                        </span>
+                    }
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.City))
+                {
+                    <span class="eh-filter-chip">
+
+                        @Model.City
+
+                    </span>
+                }
+
+                @if ((int)Model.Sorting != 0)
+                {
+                    <span class="eh-filter-chip">
+
+                        Персонализирано подреждане
+
+                    </span>
+                }
+
+                <a asp-area=""
+                   asp-controller="Event"
+                   asp-action="All"
+                   class="small text-decoration-none">
+
+                    Изчисти всички ×
+
+                </a>
+
+            </div>
         }
 
-    </div>
+        <!-- ПРАЗЕН РЕЗУЛТАТ -->
+        @if (!Model.Events.Any())
+        {
+            <div class="eh-empty-state">
 
-    <!-- Списък със събития -->
+                <div class="eh-catalog-empty-icon"
+                     aria-hidden="true">
 
-    @if (!Model.Events.Any())
-    {
-        <div class="card border-0 shadow-sm">
+                    <svg viewBox="0 0 24 24"
+                         width="38"
+                         height="38"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round">
 
-            <div class="card-body text-center py-5">
+                        <circle cx="10" cy="10" r="6" />
 
-                <h3>Няма намерени събития</h3>
+                        <path d="m15 15 6 6" />
 
-                <p class="text-muted">
+                    </svg>
 
-                    Опитай с различни ключови думи
-                    или промени избраните филтри.
+                </div>
+
+                <h3 class="mt-4 mb-3">
+
+                    Няма намерени събития
+
+                </h3>
+
+                <p class="text-muted mb-4">
+
+                    Опитай с различни ключови думи,
+                    друга категория или град.
 
                 </p>
 
@@ -224,279 +483,345 @@
                    asp-action="All"
                    class="btn btn-primary">
 
-                    Виж всички събития
+                    Разгледай всички събития
 
                 </a>
 
             </div>
+        }
+        else
+        {
+            <div class="row g-4">
 
-        </div>
-    }
-    else
-    {
-        <div class="row g-4">
-
-            @foreach (var item in Model.Events)
-            {
-                var localStartDate =
+                @foreach (var item in Model.Events)
+                {
+                    var localStartDate =
                     TimeZoneInfo.ConvertTimeFromUtc(
-                        DateTime.SpecifyKind(
-                            item.StartDate,
-                            DateTimeKind.Utc),
-                        bulgarianTimeZone);
+                    DateTime.SpecifyKind(
+                    item.StartDate,
+                    DateTimeKind.Utc),
+                    bulgarianTimeZone);
 
-                <div class="col-sm-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4">
 
-                    <div class="card shadow-sm h-100 overflow-hidden">
+                        <article class="card eh-event-card
+                                        eh-catalog-card
+                                        h-100 overflow-hidden">
 
-                        <div class="position-relative">
+                            <!-- ИЗОБРАЖЕНИЕ -->
 
-                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
-                            {
-                                <img src="@item.ImageUrl"
-                                     class="card-img-top"
-                                     alt="@item.Title"
-                                     loading="lazy"
-                                     style="height: 210px; object-fit: cover;" />
-                            }
-                            else
-                            {
-                                <div class="bg-dark text-white
-                                            d-flex align-items-center
-                                            justify-content-center"
-                                     style="height: 210px;">
+                            <div class="eh-event-media">
 
-                                    <span class="fs-1">
-                                        EventHub
+                                <div class="eh-event-placeholder
+                                            eh-tone-@GetCategoryColor(item.CategoryName)"
+                                     aria-hidden="true">
+
+                                    <span>
+
+                                        @GetCategoryIcon(item.CategoryName)
+
+                                    </span>
+
+                                    <strong>EventHub</strong>
+
+                                </div>
+
+                                @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                                {
+                                    <img src="@item.ImageUrl"
+                                         referrerpolicy="no-referrer"
+                                         alt="@item.Title"
+                                         class="eh-event-image eh-fallback-image"
+                                         loading="lazy"
+                                         decoding="async" />
+                                }
+
+                                <div class="eh-event-date">
+
+                                    <strong>
+
+                                        @localStartDate.Day
+
+                                    </strong>
+
+                                    <span>
+
+                                        @localStartDate.ToString("MMM")
+
                                     </span>
 
                                 </div>
-                            }
 
-                            @if (item.IsFavorite)
-                            {
-                                <span class="position-absolute
-                                             top-0 end-0 m-3
-                                             badge bg-danger">
+                                @if (item.IsFavorite)
+                                {
+                                    <span class="eh-favorite-indicator"
+                                          title="Добавено в любими"
+                                          aria-label="Добавено в любими">
 
-                                    ♥ Любимо
+                                        ♥
 
-                                </span>
-                            }
-
-                        </div>
-
-                        <div class="card-body d-flex flex-column">
-
-                            <div class="mb-2">
-
-                                <span class="badge bg-primary">
-                                    @item.CategoryName
-                                </span>
+                                    </span>
+                                }
 
                             </div>
 
-                            <h4 class="card-title">
+                            <!-- ИНФОРМАЦИЯ -->
 
-                                @item.Title
+                            <div class="card-body d-flex flex-column">
 
-                            </h4>
+                                <div class="d-flex align-items-center
+                                            justify-content-between
+                                            gap-2 flex-wrap mb-3">
 
-                            <p class="text-muted small">
+                                    <span class="badge bg-primary">
 
-                                @localStartDate.ToString("dd.MM.yyyy HH:mm") ч.
+                                        @item.CategoryName
 
-                            </p>
-
-                            <p class="card-text"
-                               style="overflow-wrap: anywhere;">
-
-                                @(item.Description.Length > 120
-                                    ? item.Description.Substring(0, 120) + "..."
-                                    : item.Description)
-
-                            </p>
-
-                            <p class="mb-1">
-
-                                <strong>Място:</strong>
-                                @item.VenueName
-
-                            </p>
-
-                            <p class="mb-3">
-
-                                <strong>Град:</strong>
-                                @item.City
-
-                            </p>
-
-                            @if (item.ReviewCount > 0)
-                            {
-                                <p>
-
-                                    <span class="text-warning">
-                                        ★
                                     </span>
 
-                                    <strong>
-                                        @item.AverageRating.ToString("F1") / 5
-                                    </strong>
+                                    @if (item.ReviewCount > 0)
+                                    {
+                                        <span class="eh-rating">
 
-                                    <span class="text-muted">
-                                        (@item.ReviewCount отзива)
+                                            ★
+                                            @item.AverageRating.ToString("0.0")
+
+                                            <small class="text-muted">
+
+                                                (@item.ReviewCount)
+
+                                            </small>
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">
+
+                                            Без оценки
+
+                                        </span>
+                                    }
+
+                                </div>
+
+                                <h4 class="eh-event-title mb-3">
+
+                                    <a asp-area=""
+                                       asp-controller="Event"
+                                       asp-action="Details"
+                                       asp-route-id="@item.Id">
+
+                                        @item.Title
+
+                                    </a>
+
+                                </h4>
+
+                                <p class="eh-event-description">
+
+                                    @(item.Description.Length > 120
+                                        ? item.Description.Substring(0, 120) + "..."
+                                        : item.Description)
+
+                                </p>
+
+                                <div class="eh-event-info mb-2">
+
+                                    <span aria-hidden="true">
+
+                                        📅
+
                                     </span>
 
-                                </p>
-                            }
-                            else
-                            {
-                                <p class="text-muted small">
+                                    <span>
 
-                                    Все още няма оценки.
+                                        @localStartDate.ToString(
+                                                 "dd.MM.yyyy HH:mm") ч.
 
-                                </p>
-                            }
+                                    </span>
 
-                            <div class="mt-auto">
+                                </div>
 
-                                <hr />
+                                <div class="eh-event-info mb-3">
 
-                                @if (item.IsSoldOut)
-                                {
-                                    <p class="text-danger fw-semibold">
+                                    <span aria-hidden="true">
 
-                                        Няма свободни места
+                                        📍
 
-                                    </p>
-                                }
-                                else
-                                {
-                                    <p class="text-success fw-semibold">
+                                    </span>
 
-                                        Свободни места:
-                                        @item.AvailableSeats / @item.Capacity
+                                    <span>
 
-                                    </p>
-                                }
+                                        @item.VenueName, @item.City
 
-                                <progress value="@item.ReservedSeats"
-                                          max="@item.Capacity"
-                                          class="w-100 mb-3"
-                                          style="height: 12px;"
-                                          aria-label="Заети места">
-                                </progress>
+                                    </span>
 
-                                <a asp-area=""
-                                   asp-controller="Event"
-                                   asp-action="Details"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-primary w-100">
+                                </div>
 
-                                    Виж детайли
+                                <!-- СВОБОДНИ МЕСТА -->
 
-                                </a>
+                                <div class="eh-event-card-bottom mt-auto">
+
+                                    <div class="d-flex
+                                                justify-content-between
+                                                align-items-center
+                                                flex-wrap gap-2 mb-2">
+
+                                        @if (item.IsSoldOut)
+                                        {
+                                            <span class="badge bg-danger">
+
+                                                Няма свободни места
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">
+
+                                                @item.AvailableSeats свободни места
+
+                                            </span>
+                                        }
+
+                                        <span class="text-muted small">
+
+                                            @item.ReservedSeats / @item.Capacity
+
+                                        </span>
+
+                                    </div>
+
+                                    <progress value="@item.ReservedSeats"
+                                              max="@item.Capacity"
+                                              class="eh-capacity-progress"
+                                              aria-label="Заети места">
+                                    </progress>
+
+                                    <a asp-area=""
+                                       asp-controller="Event"
+                                       asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-primary w-100 mt-3">
+
+                                        Виж детайли →
+
+                                    </a>
+
+                                </div>
 
                             </div>
 
-                        </div>
+                        </article>
 
                     </div>
-
-                </div>
-            }
-
-        </div>
-    }
-
-    <!-- Странициране -->
-
-    @if (Model.TotalPages > 1)
-    {
-        <nav class="mt-5"
-             aria-label="Страници на събитията">
-
-            <ul class="pagination justify-content-center
-                       flex-wrap">
-
-                @if (Model.CurrentPage > 1)
-                {
-                    <li class="page-item">
-
-                        <a class="page-link"
-                           asp-action="All"
-                           asp-route-CurrentPage="@(Model.CurrentPage - 1)"
-                           asp-route-SearchTerm="@Model.SearchTerm"
-                           asp-route-CategoryId="@Model.CategoryId"
-                           asp-route-City="@Model.City"
-                           asp-route-Sorting="@Model.Sorting">
-
-                            Предишна
-
-                        </a>
-
-                    </li>
                 }
 
+            </div>
+        }
 
-                @for (int pageNumber = Math.Max(1, Model.CurrentPage - 2);
-               pageNumber <= Math.Min(Model.TotalPages, Model.CurrentPage + 2);
-               pageNumber++)
-                {
-                    if (pageNumber == Model.CurrentPage)
-                    {
-                        <li class="page-item active"
-                            aria-current="page">
+        <!-- СТРАНИЦИРАНЕ -->
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="eh-pagination-wrapper"
+                 aria-label="Страници на събитията">
 
-                            <span class="page-link">
-                                @pageNumber
-                            </span>
+                <ul class="pagination justify-content-center
+                           flex-wrap mb-3">
 
-                        </li>
-                    }
-                    else
+                    @if (Model.CurrentPage > 1)
                     {
                         <li class="page-item">
 
                             <a class="page-link"
                                asp-action="All"
-                               asp-route-CurrentPage="@pageNumber"
+                               asp-route-CurrentPage="@(Model.CurrentPage - 1)"
                                asp-route-SearchTerm="@Model.SearchTerm"
                                asp-route-CategoryId="@Model.CategoryId"
                                asp-route-City="@Model.City"
                                asp-route-Sorting="@Model.Sorting">
 
-                                @pageNumber
+                                ← Предишна
 
                             </a>
 
                         </li>
                     }
-                }
 
+                    @for (int pageNumber =
+                   Math.Max(1, Model.CurrentPage - 2);
 
-                @if (Model.CurrentPage < Model.TotalPages)
-                {
-                    <li class="page-item">
+                   pageNumber <= Math.Min(
+                   Model.TotalPages,
+                   Model.CurrentPage + 2);
 
-                        <a class="page-link"
-                           asp-action="All"
-                           asp-route-CurrentPage="@(Model.CurrentPage + 1)"
-                           asp-route-SearchTerm="@Model.SearchTerm"
-                           asp-route-CategoryId="@Model.CategoryId"
-                           asp-route-City="@Model.City"
-                           asp-route-Sorting="@Model.Sorting">
+                   pageNumber++)
+                    {
+                        if (pageNumber == Model.CurrentPage)
+                        {
+                            <li class="page-item active"
+                                aria-current="page">
 
-                            Следваща
+                                <span class="page-link">
 
-                        </a>
+                                    @pageNumber
 
-                    </li>
-                }
+                                </span>
 
-            </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="page-item">
 
-        </nav>
-    }
+                                <a class="page-link"
+                                   asp-action="All"
+                                   asp-route-CurrentPage="@pageNumber"
+                                   asp-route-SearchTerm="@Model.SearchTerm"
+                                   asp-route-CategoryId="@Model.CategoryId"
+                                   asp-route-City="@Model.City"
+                                   asp-route-Sorting="@Model.Sorting">
+
+                                    @pageNumber
+
+                                </a>
+
+                            </li>
+                        }
+                    }
+
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <li class="page-item">
+
+                            <a class="page-link"
+                               asp-action="All"
+                               asp-route-CurrentPage="@(Model.CurrentPage + 1)"
+                               asp-route-SearchTerm="@Model.SearchTerm"
+                               asp-route-CategoryId="@Model.CategoryId"
+                               asp-route-City="@Model.City"
+                               asp-route-Sorting="@Model.Sorting">
+
+                                Следваща →
+
+                            </a>
+
+                        </li>
+                    }
+
+                </ul>
+
+                <p class="text-center text-muted small mb-0">
+
+                    Страница @Model.CurrentPage
+                    от @Model.TotalPages
+
+                </p>
+
+            </nav>
+        }
+
+    </section>
 
 </div>

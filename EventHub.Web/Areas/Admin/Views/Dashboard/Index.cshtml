@@ -1,304 +1,899 @@
 ﻿@using EventHub.Web.ViewModels.Admin
 @using System.Globalization
+
 @model AdminDashboardViewModel
 
 @{
     ViewData["Title"] = "Административно табло";
 
-    var statistics = new[]
+    var primaryStatistics = new[]
     {
-        new { Label = "Потребители",
-              Value = Model.TotalUsers,
-              Color = "primary" },
-
-        new { Label = "Организатори",
-              Value = Model.TotalOrganizers,
-              Color = "primary" },
-
-        new { Label = "Всички събития",
-              Value = Model.TotalEvents,
-              Color = "primary" },
-
-        new { Label = "Одобрени събития",
-              Value = Model.ApprovedEvents,
-              Color = "success" },
-
-        new { Label = "Очакващи одобрение",
-              Value = Model.PendingEvents,
-              Color = "warning" },
-
-        new { Label = "Отменени събития",
-              Value = Model.CancelledEvents,
-              Color = "danger" },
-
-        new { Label = "Предстоящи събития",
-              Value = Model.UpcomingEvents,
-              Color = "info" },
-
-        new { Label = "Приключили събития",
-              Value = Model.CompletedEvents,
-              Color = "secondary" },
-
-        new { Label = "Всички резервации",
-              Value = Model.TotalReservations,
-              Color = "primary" },
-
-        new { Label = "Активни резервации",
-              Value = Model.ActiveReservations,
-              Color = "success" },
-
-        new { Label = "Отменени резервации",
-              Value = Model.CancelledReservations,
-              Color = "danger" },
-
-        new { Label = "Отзиви",
-              Value = Model.TotalReviews,
-              Color = "warning" },
-
-        new { Label = "Любими събития",
-              Value = Model.TotalFavorites,
-              Color = "danger" },
-
-        new { Label = "Категории",
-              Value = Model.TotalCategories,
-              Color = "primary" },
-
-        new { Label = "Места за събития",
-              Value = Model.TotalVenues,
-              Color = "info" }
+        new
+        {
+            Label = "Потребители",
+            Value = Model.TotalUsers,
+            Icon = "👥",
+            Tone = "indigo",
+            Controller = "Users"
+        },
+        new
+        {
+            Label = "Всички събития",
+            Value = Model.TotalEvents,
+            Icon = "📅",
+            Tone = "purple",
+            Controller = "Events"
+        },
+        new
+        {
+            Label = "Всички резервации",
+            Value = Model.TotalReservations,
+            Icon = "🎟",
+            Tone = "green",
+            Controller = ""
+        },
+        new
+        {
+            Label = "Очакват одобрение",
+            Value = Model.PendingEvents,
+            Icon = "🕒",
+            Tone = "orange",
+            Controller = "Events"
+        }
     };
+
+    var additionalStatistics = new[]
+    {
+        new
+        {
+            Label = "Организатори",
+            Value = Model.TotalOrganizers,
+            Icon = "👤",
+            Tone = "indigo"
+        },
+        new
+        {
+            Label = "Одобрени събития",
+            Value = Model.ApprovedEvents,
+            Icon = "✓",
+            Tone = "green"
+        },
+        new
+        {
+            Label = "Отменени събития",
+            Value = Model.CancelledEvents,
+            Icon = "×",
+            Tone = "pink"
+        },
+        new
+        {
+            Label = "Предстоящи събития",
+            Value = Model.UpcomingEvents,
+            Icon = "📅",
+            Tone = "blue"
+        },
+        new
+        {
+            Label = "Приключили събития",
+            Value = Model.CompletedEvents,
+            Icon = "🏁",
+            Tone = "indigo"
+        },
+        new
+        {
+            Label = "Активни резервации",
+            Value = Model.ActiveReservations,
+            Icon = "✓",
+            Tone = "green"
+        },
+        new
+        {
+            Label = "Отменени резервации",
+            Value = Model.CancelledReservations,
+            Icon = "×",
+            Tone = "pink"
+        },
+        new
+        {
+            Label = "Публикувани отзиви",
+            Value = Model.TotalReviews,
+            Icon = "★",
+            Tone = "orange"
+        },
+        new
+        {
+            Label = "Запазвания в любими",
+            Value = Model.TotalFavorites,
+            Icon = "♥",
+            Tone = "pink"
+        },
+        new
+        {
+            Label = "Категории",
+            Value = Model.TotalCategories,
+            Icon = "▦",
+            Tone = "purple"
+        },
+        new
+        {
+            Label = "Места за събития",
+            Value = Model.TotalVenues,
+            Icon = "📍",
+            Tone = "blue"
+        }
+    };
+
+    double approvalPercentage =
+        Math.Clamp(Model.ApprovalPercentage, 0, 100);
+
+    double cancellationPercentage =
+        Math.Clamp(
+            Model.ReservationCancellationPercentage,
+            0,
+            100);
+
+    var approvalValue =
+        approvalPercentage.ToString(
+            CultureInfo.InvariantCulture);
+
+    var cancellationValue =
+        cancellationPercentage.ToString(
+            CultureInfo.InvariantCulture);
+
+    double activeReservationPercentage =
+        Model.TotalReservations > 0
+            ? (double)Model.ActiveReservations
+                / Model.TotalReservations * 100
+            : 0;
+
+    var activeReservationValue =
+        Math.Clamp(
+            activeReservationPercentage,
+            0,
+            100)
+        .ToString(CultureInfo.InvariantCulture);
+
+    var timeZone =
+        TimeZoneInfo.FindSystemTimeZoneById(
+            "FLE Standard Time");
+
+    var localNow =
+        TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.UtcNow,
+            timeZone);
 }
 
-<div class="mb-4">
+<div class="eh-admin-dashboard">
 
-    <h1 class="fw-bold">
-        Административно табло
-    </h1>
+    <!-- ЗАГЛАВНА СЕКЦИЯ -->
 
-    <p class="text-muted">
-        Общ преглед на състоянието на EventHub.
-    </p>
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-</div>
+        <div class="eh-hero-content">
 
-@if (Model.PendingEvents > 0)
-{
-    <div class="alert alert-warning
-                d-flex justify-content-between
-                align-items-center flex-wrap gap-3">
+            <div class="eh-hero-label mb-3">
 
-        <div>
+                <span class="eh-live-dot"></span>
 
-            <strong>Необходимо е внимание!</strong>
+                Контролен център
 
-            <p class="mb-0">
+            </div>
 
-                @Model.PendingEvents събития
-                очакват административно одобрение.
+            <h1 class="mb-3">
+
+                Административно табло
+
+            </h1>
+
+            <p class="mb-4">
+
+                Управлявай EventHub, проследявай активността
+                и поддържай качеството на платформата.
 
             </p>
 
-        </div>
+            <div class="eh-admin-date">
 
-        <a asp-area="Admin"
-           asp-controller="Events"
-           asp-action="Pending"
-           class="btn btn-warning">
+                <span aria-hidden="true">📅</span>
 
-            Прегледай събитията
-
-        </a>
-
-    </div>
-}
-
-<div class="row g-3 mb-4">
-
-    @foreach (var item in statistics)
-    {
-        <div class="col-sm-6 col-xl-4">
-
-            <div class="card shadow-sm h-100">
-
-                <div class="card-body p-4">
-
-                    <p class="text-muted mb-2">
-                        @item.Label
-                    </p>
-
-                    <h2 class="fw-bold text-@item.Color">
-                        @item.Value
-                    </h2>
-
-                </div>
+                @localNow.ToString(
+                         "dddd, dd MMMM yyyy",
+                         new CultureInfo("bg-BG"))
 
             </div>
+
+        </div>
+
+    </section>
+
+    <!-- ЧАКАЩИ СЪБИТИЯ -->
+    @if (Model.PendingEvents > 0)
+    {
+        <div class="eh-admin-attention">
+
+            <div class="eh-category-icon eh-tone-orange"
+                 aria-hidden="true">
+
+                !
+
+            </div>
+
+            <div class="flex-grow-1">
+
+                <strong>
+
+                    Необходимо е внимание
+
+                </strong>
+
+                <p class="small mb-0 mt-1">
+
+                    @Model.PendingEvents събития
+                    очакват административно одобрение.
+
+                </p>
+
+            </div>
+
+            <a asp-area="Admin"
+               asp-controller="Events"
+               asp-action="Pending"
+               class="btn btn-warning">
+
+                Прегледай събитията →
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success mt-4 mb-0">
+
+            ✓ Няма събития, очакващи одобрение.
 
         </div>
     }
 
-</div>
+    <!-- ОСНОВНИ СТАТИСТИКИ -->
 
-<div class="row g-4 mb-4">
+    <section class="eh-admin-section">
 
-    <div class="col-lg-6">
+        <div class="eh-section-header">
 
-        <div class="card shadow-sm h-100">
+            <div>
 
-            <div class="card-body p-4">
+                <div class="eh-eyebrow mb-2">
 
-                <h5 class="fw-bold">
+                    Общ преглед
+
+                </div>
+
+                <h3 class="mb-1">
+
+                    Ключови показатели
+
+                </h3>
+
+                <p class="text-muted small mb-0">
+
+                    Актуални данни от платформата.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="eh-admin-primary-grid">
+
+            @foreach (var item in primaryStatistics)
+            {
+                <article class="eh-admin-stat-card">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center mb-3">
+
+                        <div class="eh-category-icon
+                                    eh-tone-@item.Tone"
+                             aria-hidden="true">
+
+                            @item.Icon
+
+                        </div>
+
+                        @if (item.Label == "Очакват одобрение")
+                        {
+                            <a asp-area="Admin"
+                               asp-controller="Events"
+                               asp-action="Pending"
+                               class="eh-admin-stat-link"
+                               aria-label="Преглед на чакащите събития">
+
+                                ↗
+
+                            </a>
+                        }
+                        else if (!string.IsNullOrEmpty(
+                        item.Controller))
+                        {
+                            <a asp-area="Admin"
+                               asp-controller="@item.Controller"
+                               asp-action="Index"
+                               class="eh-admin-stat-link"
+                               aria-label="@item.Label">
+
+                                ↗
+
+                            </a>
+                        }
+
+                    </div>
+
+                    <div class="eh-admin-stat-value">
+
+                        @item.Value.ToString("N0")
+
+                    </div>
+
+                    <div class="eh-admin-stat-label">
+
+                        @item.Label
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- АНАЛИЗИ -->
+
+    <section class="eh-admin-section">
+
+        <div class="eh-section-header">
+
+            <div>
+
+                <div class="eh-eyebrow mb-2">
+
+                    Анализ на платформата
+
+                </div>
+
+                <h3 class="mb-0">
+
+                    Състояние и активност
+
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="eh-admin-analytics-grid">
+
+            <!-- ОДОБРЕНИ СЪБИТИЯ -->
+
+            <article class="eh-admin-panel">
+
+                <h5 class="mb-1">
+
                     Одобрени събития
+
                 </h5>
 
-                <h2 class="text-success">
+                <p class="text-muted small">
 
-                    @Model.ApprovalPercentage.ToString("F1")%
-
-                </h2>
-
-                <progress value="@Model.ApprovalPercentage.ToString(CultureInfo.InvariantCulture)"
-                          max="100"
-                          class="w-100"
-                          style="height: 16px;"
-                          aria-label="Процент одобрени събития">
-                </progress>
-
-                <p class="text-muted small mt-2 mb-0">
-
-                    @Model.ApprovedEvents от
-                    @Model.TotalEvents събития.
+                    Дял от всички създадени събития.
 
                 </p>
+
+                <div class="eh-admin-ring-wrapper">
+
+                    <div class="eh-admin-ring"
+                         role="img"
+                         aria-label="@($"Одобрени събития: {approvalPercentage:F1}%")"
+                         style="--eh-ring-value: @approvalValue; --eh-ring-color: #4f46e5;">
+
+                        <div class="eh-admin-ring-inner">
+
+                            <strong>
+
+                                @approvalPercentage.ToString("F1")%
+
+                            </strong>
+
+                            <small>
+
+                                Одобрени
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="eh-admin-chart-legend">
+
+                    <div>
+
+                        <span class="eh-chart-dot
+                                     eh-chart-indigo">
+                        </span>
+
+                        Одобрени
+
+                        <strong>
+
+                            @Model.ApprovedEvents
+
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span class="eh-chart-dot
+                                     eh-chart-gray">
+                        </span>
+
+                        Останали
+
+                        <strong>
+
+                            @(Math.Max(
+                                0,
+                                Model.TotalEvents
+                                - Model.ApprovedEvents))
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- РЕЗЕРВАЦИИ -->
+
+            <article class="eh-admin-panel">
+
+                <h5 class="mb-1">
+
+                    Резервации
+
+                </h5>
+
+                <p class="text-muted small mb-4">
+
+                    Общ преглед на направените резервации.
+
+                </p>
+
+                <div class="eh-admin-bar-item">
+
+                    <div class="eh-admin-bar-label">
+
+                        <span>Всички резервации</span>
+
+                        <strong>
+
+                            @Model.TotalReservations
+
+                        </strong>
+
+                    </div>
+
+                    <progress value="@Model.TotalReservations"
+                              max="@Math.Max(1, Model.TotalReservations)"
+                              class="eh-admin-progress
+                                     eh-progress-indigo"
+                              aria-label="Всички резервации">
+                    </progress>
+
+                </div>
+
+                <div class="eh-admin-bar-item">
+
+                    <div class="eh-admin-bar-label">
+
+                        <span>Активни резервации</span>
+
+                        <strong>
+
+                            @Model.ActiveReservations
+
+                        </strong>
+
+                    </div>
+
+                    <progress value="@activeReservationValue"
+                              max="100"
+                              class="eh-admin-progress
+                                     eh-progress-green"
+                              aria-label="Дял на активните резервации">
+                    </progress>
+
+                </div>
+
+                <div class="eh-admin-bar-item">
+
+                    <div class="eh-admin-bar-label">
+
+                        <span>Отменени резервации</span>
+
+                        <strong>
+
+                            @Model.CancelledReservations
+
+                        </strong>
+
+                    </div>
+
+                    <progress value="@cancellationValue"
+                              max="100"
+                              class="eh-admin-progress
+                                     eh-progress-red"
+                              aria-label="Дял на отменените резервации">
+                    </progress>
+
+                </div>
+
+                <div class="eh-admin-metric-note">
+
+                    <span>
+
+                        Процент отменени резервации
+
+                    </span>
+
+                    <strong class="text-danger">
+
+                        @cancellationPercentage.ToString("F1")%
+
+                    </strong>
+
+                </div>
+
+            </article>
+
+            <!-- ОЦЕНКА НА ПЛАТФОРМАТА -->
+
+            <article class="eh-admin-panel eh-admin-rating-panel">
+
+                <div>
+
+                    <div class="eh-eyebrow mb-2">
+
+                        Обратна връзка
+
+                    </div>
+
+                    <h5 class="mb-2">
+
+                        Средна оценка на платформата
+
+                    </h5>
+
+                    <p class="text-muted small mb-3">
+
+                        Въз основа на
+                        @Model.TotalReviews публикувани отзива.
+
+                    </p>
+
+                    <a asp-area="Admin"
+                       asp-controller="Reviews"
+                       asp-action="Index"
+                       class="btn btn-outline-primary">
+
+                        Управление на отзиви →
+
+                    </a>
+
+                </div>
+
+                <div class="eh-admin-rating-value">
+
+                    @if (Model.TotalReviews > 0)
+                    {
+                        <div class="eh-rating-large">
+
+                            @Model.AverageRating.ToString("F1")
+
+                            <small>/ 5</small>
+
+                        </div>
+
+                        <div class="eh-review-stars"
+                             aria-hidden="true">
+
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <span>@(i <= Math.Round(Model.AverageRating) ? "★" : "☆")</span>
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="eh-rating-large">
+                            —
+                        </div>
+
+                        <div class="eh-review-stars"
+                             aria-hidden="true">
+
+                            ☆☆☆☆☆
+
+                        </div>
+
+                        <small class="text-muted">
+
+                            Все още няма оценки
+
+                        </small>
+                    }
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ДОПЪЛНИТЕЛНИ ПОКАЗАТЕЛИ -->
+
+    <section class="eh-admin-section">
+
+        <div class="eh-section-header">
+
+            <div>
+
+                <div class="eh-eyebrow mb-2">
+
+                    Подробна статистика
+
+                </div>
+
+                <h3 class="mb-0">
+
+                    Активност на платформата
+
+                </h3>
 
             </div>
 
         </div>
 
-    </div>
+        <div class="eh-admin-secondary-grid">
 
-    <div class="col-lg-6">
+            @foreach (var item in additionalStatistics)
+            {
+                <article class="eh-admin-small-stat">
 
-        <div class="card shadow-sm h-100">
+                    <div class="eh-category-icon
+                                eh-tone-@item.Tone"
+                         aria-hidden="true">
 
-            <div class="card-body p-4">
+                        @item.Icon
 
-                <h5 class="fw-bold">
-                    Отменени резервации
-                </h5>
+                    </div>
 
-                <h2 class="text-danger">
+                    <div class="min-w-0">
 
-                    @Model.ReservationCancellationPercentage.ToString("F1")%
+                        <div class="eh-admin-small-value">
 
-                </h2>
+                            @item.Value.ToString("N0")
 
-                <progress value="@Model.ReservationCancellationPercentage.ToString(CultureInfo.InvariantCulture)"
-                          max="100"
-                          class="w-100"
-                          style="height: 16px;"
-                          aria-label="Процент отменени резервации">
-                </progress>
+                        </div>
 
-                <p class="text-muted small mt-2 mb-0">
+                        <div class="eh-admin-stat-label">
 
-                    @Model.CancelledReservations от
-                    @Model.TotalReservations резервации.
+                            @item.Label
 
-                </p>
+                        </div>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- БЪРЗИ ДЕЙСТВИЯ -->
+
+    <section class="eh-admin-section">
+
+        <div class="eh-section-header">
+
+            <div>
+
+                <div class="eh-eyebrow mb-2">
+
+                    Управление
+
+                </div>
+
+                <h3 class="mb-0">
+
+                    Бързи действия
+
+                </h3>
 
             </div>
 
         </div>
 
-    </div>
+        <div class="eh-admin-quick-grid">
 
-</div>
+            <a asp-area="Admin"
+               asp-controller="Events"
+               asp-action="Pending"
+               class="eh-admin-quick-card">
 
-<div class="card shadow-sm mb-4">
+                <div class="eh-category-icon eh-tone-orange"
+                     aria-hidden="true">
 
-    <div class="card-body p-4">
+                    ✓
 
-        <h5 class="fw-bold">
-            Средна оценка на платформата
-        </h5>
+                </div>
 
-        @if (Model.TotalReviews > 0)
-        {
-            <h2 class="text-warning fw-bold">
+                <div>
 
-                ★ @Model.AverageRating.ToString("F1") / 5
+                    <strong>Одобряване на събития</strong>
 
-            </h2>
+                    <small>
+                        Преглед на чакащите събития.
+                    </small>
 
-            <p class="text-muted mb-0">
+                </div>
 
-                Въз основа на @Model.TotalReviews отзива.
+                <span aria-hidden="true">→</span>
 
-            </p>
-        }
-        else
-        {
-            <p class="text-muted mb-0">
+            </a>
 
-                Все още няма публикувани оценки.
+            <a asp-area="Admin"
+               asp-controller="Events"
+               asp-action="Index"
+               class="eh-admin-quick-card">
 
-            </p>
-        }
+                <div class="eh-category-icon eh-tone-indigo"
+                     aria-hidden="true">
 
-    </div>
+                    📅
 
-</div>
+                </div>
 
-<h3 class="fw-bold mb-3">
-    Бързи действия
-</h3>
+                <div>
 
-<div class="d-flex gap-2 flex-wrap mb-4">
+                    <strong>Управление на събития</strong>
 
-    <a asp-area="Admin"
-       asp-controller="Events"
-       asp-action="Index"
-       class="btn btn-outline-primary">
+                    <small>
+                        Преглед на всички събития.
+                    </small>
 
-        Управление на събития
+                </div>
 
-    </a>
+                <span aria-hidden="true">→</span>
 
-    <a asp-area="Admin"
-       asp-controller="Users"
-       asp-action="Index"
-       class="btn btn-outline-primary">
+            </a>
 
-        Управление на потребители
+            <a asp-area="Admin"
+               asp-controller="Users"
+               asp-action="Index"
+               class="eh-admin-quick-card">
 
-    </a>
+                <div class="eh-category-icon eh-tone-blue"
+                     aria-hidden="true">
 
-    <a asp-area="Admin"
-       asp-controller="Reviews"
-       asp-action="Index"
-       class="btn btn-outline-primary">
+                    👥
 
-        Управление на отзиви
+                </div>
 
-    </a>
+                <div>
 
-    <a asp-area="Admin"
-       asp-controller="Categories"
-       asp-action="Create"
-       class="btn btn-outline-primary">
+                    <strong>Потребители и роли</strong>
 
-        Добави категория
+                    <small>
+                        Управление на потребителските права.
+                    </small>
 
-    </a>
+                </div>
 
-    <a asp-area="Admin"
-       asp-controller="Venues"
-       asp-action="Create"
-       class="btn btn-outline-primary">
+                <span aria-hidden="true">→</span>
 
-        Добави място
+            </a>
 
-    </a>
+            <a asp-area="Admin"
+               asp-controller="Reviews"
+               asp-action="Index"
+               class="eh-admin-quick-card">
+
+                <div class="eh-category-icon eh-tone-orange"
+                     aria-hidden="true">
+
+                    ★
+
+                </div>
+
+                <div>
+
+                    <strong>Управление на отзиви</strong>
+
+                    <small>
+                        Преглед на потребителските мнения.
+                    </small>
+
+                </div>
+
+                <span aria-hidden="true">→</span>
+
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Categories"
+               asp-action="Create"
+               class="eh-admin-quick-card">
+
+                <div class="eh-category-icon eh-tone-purple"
+                     aria-hidden="true">
+
+                    +
+
+                </div>
+
+                <div>
+
+                    <strong>Добави категория</strong>
+
+                    <small>
+                        Разшири каталога на платформата.
+                    </small>
+
+                </div>
+
+                <span aria-hidden="true">→</span>
+
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Venues"
+               asp-action="Create"
+               class="eh-admin-quick-card">
+
+                <div class="eh-category-icon eh-tone-green"
+                     aria-hidden="true">
+
+                    📍
+
+                </div>
+
+                <div>
+
+                    <strong>Добави място</strong>
+
+                    <small>
+                        Ново място за провеждане на събития.
+                    </small>
+
+                </div>
+
+                <span aria-hidden="true">→</span>
+
+            </a>
+
+        </div>
+
+    </section>
 
 </div>

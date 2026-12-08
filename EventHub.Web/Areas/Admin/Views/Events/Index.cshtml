@@ -3,8 +3,13 @@
 @{
     ViewData["Title"] = "Управление на събития";
 
+    var events = Model.ToList();
+
+    var now = DateTime.UtcNow;
+
     var timeZone =
-        TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time");
+        TimeZoneInfo.FindSystemTimeZoneById(
+            "FLE Standard Time");
 
     var statuses = new Dictionary<string, string>
     {
@@ -14,309 +19,572 @@
         { "Completed", "Приключили" },
         { "Cancelled", "Отменени" }
     };
-}
 
-<h1 class="fw-bold">
-    Управление на събития
-</h1>
+    string selectedStatus =
+        Convert.ToString(ViewBag.Status) ?? "";
 
-<p class="text-muted">
-    Преглеждайте, одобрявайте и управлявайте
-    събитията в платформата.
-</p>
+    string search =
+        Convert.ToString(ViewBag.Search) ?? "";
 
-<div class="d-flex gap-2 flex-wrap mb-4">
+    int pendingCount = events.Count(e =>
+        !e.IsApproved &&
+        !e.IsCancelled &&
+        e.StartDate > now);
 
-    <a asp-action="Index"
-       class="btn btn-outline-primary">
+    int approvedCount = events.Count(e =>
+        e.IsApproved &&
+        !e.IsCancelled);
 
-        Всички събития
+    int cancelledCount = events.Count(e =>
+        e.IsCancelled);
 
-    </a>
-
-    <a asp-action="Pending"
-       class="btn btn-outline-warning">
-
-        Очакващи одобрение
-
-    </a>
-
-</div>
-
-<form asp-area="Admin"
-      asp-controller="Events"
-      asp-action="Index"
-      method="get"
-      class="row g-3 mb-4">
-
-    <div class="col-md-6">
-
-        <input type="text"
-               name="search"
-               value="@ViewBag.Search"
-               class="form-control"
-               placeholder="Търсене по събитие, организатор, категория или град..." />
-
-    </div>
-
-    <div class="col-md-4">
-
-        <select name="status" class="form-select">
-
-            <option value="">
-                Всички статуси
-            </option>
-
-            @foreach (var status in statuses)
-            {
-                <option value="@status.Key"
-                        selected="@(ViewBag.Status == status.Key)">
-
-                    @status.Value
-
-                </option>
-            }
-
-        </select>
-
-    </div>
-
-    <div class="col-md-2">
-
-        <button type="submit"
-                class="btn btn-primary w-100">
-
-            Търсене
-
-        </button>
-
-    </div>
-
-</form>
-
-<p class="text-muted">
-
-    Намерени събития: @Model.Count()
-
-</p>
-
-@if (!Model.Any())
-{
-    <div class="alert alert-info">
-
-        Няма намерени събития.
-
-    </div>
-}
-else
-{
-    @foreach (var item in Model)
+    DateTime ToLocalTime(DateTime date)
     {
-        var localStartDate =
-            TimeZoneInfo.ConvertTimeFromUtc(
-                DateTime.SpecifyKind(
-                    item.StartDate,
-                    DateTimeKind.Utc),
-                timeZone);
+        return TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.SpecifyKind(date, DateTimeKind.Utc),
+            timeZone);
+    }
+}
 
-        var localEndDate =
-            TimeZoneInfo.ConvertTimeFromUtc(
-                DateTime.SpecifyKind(
-                    item.EndDate,
-                    DateTimeKind.Utc),
-                timeZone);
+<div class="eh-admin-management">
 
-        <div class="card shadow-sm mb-3">
+    <!-- ЗАГЛАВНА СЕКЦИЯ -->
 
-            <div class="card-body">
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-                <div class="d-flex justify-content-between
-                            align-items-start flex-wrap gap-2">
+        <div class="eh-hero-content">
 
-                    <div>
+            <div class="eh-hero-label mb-3">
+                Администрация
+            </div>
 
-                        <h4>@item.Title</h4>
+            <h1 class="mb-3">
+                Управление на събития
+            </h1>
 
-                        <p class="text-muted">
+            <p class="mb-4">
+                Преглеждай, одобрявай и управлявай
+                събитията в платформата.
+            </p>
 
-                            @item.CategoryName |
-                            @item.City
+            <div class="d-flex gap-2 flex-wrap">
 
-                        </p>
+                <a asp-area="Admin"
+                   asp-controller="Events"
+                   asp-action="Index"
+                   class="btn eh-btn-white">
 
-                    </div>
+                    Всички събития
 
-                    @if (item.IsCancelled)
-                    {
-                        <span class="badge bg-danger">
+                </a>
 
-                            Отменено
+                <a asp-area="Admin"
+                   asp-controller="Events"
+                   asp-action="Pending"
+                   class="btn eh-btn-glass">
 
-                        </span>
-                    }
-                    else if (!item.IsApproved &&
-                    item.StartDate > DateTime.UtcNow)
-                    {
-                        <span class="badge bg-warning text-dark">
+                    Очакващи одобрение
 
-                            Очаква одобрение
+                </a>
 
-                        </span>
-                    }
-                    else if (!item.IsApproved)
-                    {
-                        <span class="badge bg-secondary">
+            </div>
 
-                            Изтекло без одобрение
+        </div>
 
-                        </span>
-                    }
-                    else if (item.EndDate <= DateTime.UtcNow)
-                    {
-                        <span class="badge bg-secondary">
+    </section>
 
-                            Приключило
+    <!-- СТАТИСТИКИ -->
 
-                        </span>
-                    }
-                    else if (item.StartDate <= DateTime.UtcNow)
-                    {
-                        <span class="badge bg-primary">
+    <section class="eh-admin-primary-grid my-4"
+             aria-label="Статистики за намерените събития">
 
-                            В процес
+        <article class="eh-admin-stat-card">
 
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-success">
+            <div class="eh-category-icon eh-tone-indigo mb-3"
+                 aria-hidden="true">
+                📅
+            </div>
 
-                            Одобрено – предстоящо
+            <div class="eh-admin-stat-value">
+                @events.Count
+            </div>
 
-                        </span>
-                    }
+            <div class="eh-admin-stat-label">
+                Намерени събития
+            </div>
 
-                </div>
+        </article>
 
-                <hr />
+        <article class="eh-admin-stat-card">
 
-                <div class="row">
+            <div class="eh-category-icon eh-tone-orange mb-3"
+                 aria-hidden="true">
+                🕒
+            </div>
 
-                    <div class="col-md-6">
+            <div class="eh-admin-stat-value">
+                @pendingCount
+            </div>
 
-                        <p>
-                            <strong>Организатор:</strong>
-                            @item.OrganizerName
-                        </p>
+            <div class="eh-admin-stat-label">
+                Очакват одобрение
+            </div>
 
-                        <p>
-                            <strong>Имейл адрес:</strong>
-                            @item.OrganizerEmail
-                        </p>
+        </article>
 
-                        <p>
-                            <strong>Място на провеждане:</strong>
-                            @item.VenueName
-                        </p>
+        <article class="eh-admin-stat-card">
 
-                        <p>
-                            <strong>Адрес:</strong>
-                            @item.VenueAddress
-                        </p>
+            <div class="eh-category-icon eh-tone-green mb-3"
+                 aria-hidden="true">
+                ✓
+            </div>
 
-                    </div>
+            <div class="eh-admin-stat-value">
+                @approvedCount
+            </div>
 
-                    <div class="col-md-6">
+            <div class="eh-admin-stat-label">
+                Одобрени
+            </div>
 
-                        <p>
-                            <strong>Начална дата:</strong>
-                            @localStartDate.ToString(
-                                     "dd.MM.yyyy HH:mm") ч.
-                        </p>
+        </article>
 
-                        <p>
-                            <strong>Крайна дата:</strong>
-                            @localEndDate.ToString(
-                                     "dd.MM.yyyy HH:mm") ч.
-                        </p>
+        <article class="eh-admin-stat-card">
 
-                        <p>
-                            <strong>Резервации:</strong>
-                            @item.ReservedSeats / @item.Capacity
-                        </p>
+            <div class="eh-category-icon eh-tone-pink mb-3"
+                 aria-hidden="true">
+                ×
+            </div>
 
-                        <p>
-                            <strong>Свободни места:</strong>
-                            @item.AvailableSeats
-                        </p>
+            <div class="eh-admin-stat-value">
+                @cancelledCount
+            </div>
 
-                    </div>
+            <div class="eh-admin-stat-label">
+                Отменени
+            </div>
 
-                </div>
+        </article>
 
-                <h6 class="fw-bold">
+    </section>
 
-                    Описание на събитието
+    <!-- ТЪРСЕНЕ И ФИЛТРИ -->
 
-                </h6>
+    <section class="eh-admin-panel mb-4">
 
-                <p style="white-space: pre-wrap;
-                          overflow-wrap: anywhere;">@item.Description</p>
+        <div class="eh-section-header">
 
-                <hr />
+            <div>
 
-                <div class="d-flex gap-2 flex-wrap">
+                <h5 class="mb-1">
+                    Търсене и филтриране
+                </h5>
 
-                    @if (item.IsApproved)
-                    {
-                        <a asp-area=""
-                           asp-controller="Event"
-                           asp-action="Details"
-                           asp-route-id="@item.Id"
-                           class="btn btn-outline-primary">
+                <p class="text-muted small mb-0">
+                    Намери конкретно събитие.
+                </p>
 
-                            Виж събитието
+            </div>
 
-                        </a>
-                    }
+        </div>
 
-                    @if (item.CanApprove)
-                    {
-                        <form asp-action="Approve"
-                              asp-route-id="@item.Id"
-                              method="post">
+        <form asp-area="Admin"
+              asp-controller="Events"
+              asp-action="Index"
+              method="get"
+              class="row g-3">
 
-                            <button type="submit"
-                                    class="btn btn-success">
+            <div class="col-xl-7">
 
-                                Одобри събитието
+                <label for="eventSearch"
+                       class="form-label">
+                    Търсене
+                </label>
 
-                            </button>
+                <div class="eh-catalog-search">
 
-                        </form>
-                    }
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         aria-hidden="true">
 
-                    @if (item.CanCancel)
-                    {
-                        <form asp-action="Cancel"
-                              asp-route-id="@item.Id"
-                              method="post"
-                              onsubmit="return confirm('Сигурни ли сте, че искате да отмените събитието и всички негови активни резервации?');">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16 16 5 5" />
 
-                            <button type="submit"
-                                    class="btn btn-outline-danger">
+                    </svg>
 
-                                Отмени събитието
-
-                            </button>
-
-                        </form>
-                    }
+                    <input type="search"
+                           id="eventSearch"
+                           name="search"
+                           value="@search"
+                           class="form-control"
+                           placeholder="Събитие, организатор, категория или град..." />
 
                 </div>
 
             </div>
 
+            <div class="col-xl-5">
+
+                <label for="eventStatus"
+                       class="form-label">
+                    Статус
+                </label>
+
+                <select id="eventStatus"
+                        name="status"
+                        class="form-select">
+
+                    <option value="">
+                        Всички статуси
+                    </option>
+
+                    @foreach (var status in statuses)
+                    {
+                        <option value="@status.Key"
+                                selected="@(selectedStatus == status.Key)">
+
+                            @status.Value
+
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-12 d-flex gap-2 flex-wrap">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Покажи резултатите
+
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Events"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Изчисти филтрите
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- РЕЗУЛТАТИ -->
+
+    <div class="eh-section-header">
+
+        <div>
+
+            <div class="eh-eyebrow mb-2">
+                Модериране на съдържанието
+            </div>
+
+            <h3 class="mb-2">
+                Списък със събития
+            </h3>
+
+            <p class="text-muted small mb-0">
+                Намерени събития: @events.Count
+            </p>
+
+        </div>
+
+    </div>
+
+    @if (!events.Any())
+    {
+        <div class="eh-empty-state">
+
+            <div class="eh-empty-icon mb-3"
+                 aria-hidden="true">
+                📅
+            </div>
+
+            <h4>Няма намерени събития</h4>
+
+            <p class="text-muted mb-4">
+                Промени критериите за търсене.
+            </p>
+
+            <a asp-area="Admin"
+               asp-controller="Events"
+               asp-action="Index"
+               class="btn btn-primary">
+
+                Всички събития
+
+            </a>
+
         </div>
     }
-}
+    else
+    {
+        <div class="eh-admin-record-list">
+
+            @foreach (var item in events)
+            {
+                var localStart =
+                ToLocalTime(item.StartDate);
+
+                var localEnd =
+                ToLocalTime(item.EndDate);
+
+                string statusText;
+                string statusClass;
+
+                if (item.IsCancelled)
+                {
+                    statusText = "Отменено";
+                    statusClass = "bg-danger";
+                }
+                else if (!item.IsApproved &&
+                item.StartDate > now)
+                {
+                    statusText = "Очаква одобрение";
+                    statusClass = "bg-warning";
+                }
+                else if (!item.IsApproved)
+                {
+                    statusText = "Изтекло без одобрение";
+                    statusClass = "bg-secondary";
+                }
+                else if (item.EndDate <= now)
+                {
+                    statusText = "Приключило";
+                    statusClass = "bg-secondary";
+                }
+                else if (item.StartDate <= now)
+                {
+                    statusText = "В процес";
+                    statusClass = "bg-primary";
+                }
+                else
+                {
+                    statusText = "Одобрено – предстоящо";
+                    statusClass = "bg-success";
+                }
+
+                <article class="eh-admin-record-card">
+
+                    <div class="eh-admin-record-header">
+
+                        <div class="eh-admin-record-thumbnail">
+
+                            <div class="eh-admin-record-placeholder"
+                                 aria-hidden="true">
+                                📅
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl"
+                                     referrerpolicy="no-referrer"
+                                     alt="@item.Title"
+                                     class="eh-admin-record-image eh-fallback-image"
+                                     loading="lazy"
+                                     decoding="async" />
+                            }
+
+                        </div>
+
+                        <div class="eh-admin-record-heading">
+
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+
+                                <span class="badge bg-primary">
+                                    @item.CategoryName
+                                </span>
+
+                                <span class="badge @statusClass">
+                                    @statusText
+                                </span>
+
+                            </div>
+
+                            <h4 class="mb-2">
+                                @item.Title
+                            </h4>
+
+                            <p class="text-muted small mb-0">
+                                📍 @item.City
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="eh-admin-record-body">
+
+                        <div class="eh-admin-information-grid">
+
+                            <div class="eh-admin-info-block">
+
+                                <div class="eh-eyebrow mb-3">
+                                    Организатор
+                                </div>
+
+                                <strong>
+                                    @item.OrganizerName
+                                </strong>
+
+                                <p class="text-muted small mb-0">
+                                    @item.OrganizerEmail
+                                </p>
+
+                            </div>
+
+                            <div class="eh-admin-info-block">
+
+                                <div class="eh-eyebrow mb-3">
+                                    Място на провеждане
+                                </div>
+
+                                <strong>
+                                    @item.VenueName
+                                </strong>
+
+                                <p class="text-muted small mb-0">
+                                    @item.VenueAddress
+                                </p>
+
+                            </div>
+
+                            <div class="eh-admin-info-block">
+
+                                <div class="eh-eyebrow mb-3">
+                                    Дата и час
+                                </div>
+
+                                <p class="small mb-2">
+
+                                    <strong>Начало:</strong>
+
+                                    @localStart.ToString(
+                                             "dd.MM.yyyy HH:mm") ч.
+
+                                </p>
+
+                                <p class="small mb-0">
+
+                                    <strong>Край:</strong>
+
+                                    @localEnd.ToString(
+                                             "dd.MM.yyyy HH:mm") ч.
+
+                                </p>
+
+                            </div>
+
+                            <div class="eh-admin-info-block">
+
+                                <div class="eh-eyebrow mb-3">
+                                    Резервации
+                                </div>
+
+                                <strong class="fs-4">
+
+                                    @item.ReservedSeats / @item.Capacity
+
+                                </strong>
+
+                                <progress value="@item.ReservedSeats"
+                                          max="@item.Capacity"
+                                          class="eh-capacity-progress my-2"
+                                          aria-label="Заети места">
+                                </progress>
+
+                                <p class="text-muted small mb-0">
+
+                                    Свободни места:
+                                    @item.AvailableSeats
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="eh-admin-description">
+
+                            <h6 class="mb-3">
+                                Описание на събитието
+                            </h6>
+
+                            <p class="eh-review-comment mb-0">@item.Description</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- АДМИНИСТРАТИВНИ ДЕЙСТВИЯ -->
+
+                    <div class="eh-admin-record-actions">
+
+                        @if (item.IsApproved)
+                        {
+                            <a asp-area=""
+                               asp-controller="Event"
+                               asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-outline-primary">
+
+                                Виж събитието
+
+                            </a>
+                        }
+
+                        @if (item.CanApprove)
+                        {
+                            <form asp-area="Admin"
+                                  asp-controller="Events"
+                                  asp-action="Approve"
+                                  asp-route-id="@item.Id"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-success">
+
+                                    ✓ Одобри събитието
+
+                                </button>
+
+                            </form>
+                        }
+
+                        @if (item.CanCancel)
+                        {
+                            <form asp-area="Admin"
+                                  asp-controller="Events"
+                                  asp-action="Cancel"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Сигурни ли сте, че искате да отмените събитието и всички негови активни резервации?');">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger">
+
+                                    Отмени събитието
+
+                                </button>
+
+                            </form>
+                        }
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</div>

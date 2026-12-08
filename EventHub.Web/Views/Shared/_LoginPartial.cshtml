@@ -2,20 +2,41 @@
 @using EventHub.Data.Models
 
 @inject SignInManager<ApplicationUser> SignInManager
-@inject UserManager<ApplicationUser> UserManager
 
-<ul class="navbar-nav">
+<ul class="navbar-nav eh-auth-nav">
 
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
 
-            <a class="nav-link text-dark"
+            <a class="nav-link eh-profile-link"
                asp-area="Identity"
                asp-page="/Account/Manage/Index"
                title="Настройки на профила">
 
-                Моят профил
+                <span class="eh-profile-avatar">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="8" r="4" />
+
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+
+                    </svg>
+
+                </span>
+
+                <span>
+
+                    Моят профил
+
+                </span>
 
             </a>
 
@@ -23,8 +44,7 @@
 
         <li class="nav-item">
 
-            <form class="form-inline"
-                  asp-area="Identity"
+            <form asp-area="Identity"
                   asp-page="/Account/Logout"
                   asp-route-returnUrl="@Url.Action(
                       "Index",
@@ -33,7 +53,8 @@
                   method="post">
 
                 <button type="submit"
-                        class="nav-link btn btn-link text-dark">
+                        class="btn btn-link nav-link
+                               eh-logout-button">
 
                     Изход
 
@@ -47,11 +68,11 @@
     {
         <li class="nav-item">
 
-            <a class="nav-link text-dark"
+            <a class="nav-link"
                asp-area="Identity"
-               asp-page="/Account/Register">
+               asp-page="/Account/Login">
 
-                Регистрация
+                Вход
 
             </a>
 
@@ -59,11 +80,11 @@
 
         <li class="nav-item">
 
-            <a class="nav-link text-dark"
+            <a class="nav-link eh-register-button"
                asp-area="Identity"
-               asp-page="/Account/Login">
+               asp-page="/Account/Register">
 
-                Вход
+                Регистрация
 
             </a>
 

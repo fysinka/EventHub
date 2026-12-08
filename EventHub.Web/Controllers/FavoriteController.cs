@@ -149,7 +149,7 @@ namespace EventHub.Web.Controllers
                 FavoriteResult.ConcurrencyConflict =>
                     "Възникна конфликт. Моля, опитайте отново.",
 
-                _ => "An unexpected error occurred."
+                _ => "Възникна неочаквана грешка."
             };
         }
     }

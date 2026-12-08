@@ -3,236 +3,458 @@
 @{
     ViewData["Title"] = "Управление на потребители";
 
+    var users = Model.ToList();
+
     var roles = new Dictionary<string, string>
     {
         { "User", "Потребител" },
         { "Organizer", "Организатор" },
         { "Administrator", "Администратор" }
     };
+
+    string selectedRole =
+        Convert.ToString(ViewBag.Role) ?? "";
+
+    string search =
+        Convert.ToString(ViewBag.Search) ?? "";
+
+    int organizers = users.Count(
+        u => u.IsOrganizer);
+
+    int administrators = users.Count(
+        u => u.IsAdministrator);
+
+    int lockedUsers = users.Count(
+        u => u.IsLockedOut);
 }
 
-<h1 class="fw-bold">
-    Управление на потребители
-</h1>
+<div class="eh-admin-management">
 
-<p class="text-muted">
-    Управлявайте регистрираните потребители
-    и техните роли в платформата.
-</p>
+    <section class="eh-hero eh-admin-hero eh-fade-in">
 
-<form asp-area="Admin"
-      asp-controller="Users"
-      asp-action="Index"
-      method="get"
-      class="row g-3 mb-4">
+        <div class="eh-hero-content">
 
-    <div class="col-md-6">
+            <div class="eh-hero-label mb-3">
+                Администрация
+            </div>
 
-        <input type="text"
-               name="search"
-               value="@ViewBag.Search"
-               class="form-control"
-               placeholder="Търсене по име или имейл адрес..." />
+            <h1 class="mb-3">
+                Управление на потребители
+            </h1>
+
+            <p class="mb-0">
+                Управлявай потребителските профили,
+                ролите и достъпа до платформата.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- СТАТИСТИКИ -->
+
+    <section class="eh-admin-primary-grid my-4"
+             aria-label="Статистики за намерените потребители">
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-indigo mb-3"
+                 aria-hidden="true">
+                👥
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @users.Count
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Намерени потребители
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-purple mb-3"
+                 aria-hidden="true">
+                👤
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @organizers
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Организатори
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-green mb-3"
+                 aria-hidden="true">
+                🛡
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @administrators
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Администратори
+            </div>
+
+        </article>
+
+        <article class="eh-admin-stat-card">
+
+            <div class="eh-category-icon eh-tone-pink mb-3"
+                 aria-hidden="true">
+                🔒
+            </div>
+
+            <div class="eh-admin-stat-value">
+                @lockedUsers
+            </div>
+
+            <div class="eh-admin-stat-label">
+                Заключени профили
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- ФИЛТРИ -->
+
+    <section class="eh-admin-panel mb-4">
+
+        <h5 class="mb-4">
+            Търсене и филтриране
+        </h5>
+
+        <form asp-area="Admin"
+              asp-controller="Users"
+              asp-action="Index"
+              method="get"
+              class="row g-3">
+
+            <div class="col-xl-7">
+
+                <label for="userSearch"
+                       class="form-label">
+                    Име или имейл адрес
+                </label>
+
+                <div class="eh-catalog-search">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16 16 5 5" />
+
+                    </svg>
+
+                    <input type="search"
+                           id="userSearch"
+                           name="search"
+                           value="@search"
+                           class="form-control"
+                           placeholder="Потърси потребител..." />
+
+                </div>
+
+            </div>
+
+            <div class="col-xl-5">
+
+                <label for="userRole"
+                       class="form-label">
+                    Потребителска роля
+                </label>
+
+                <select id="userRole"
+                        name="role"
+                        class="form-select">
+
+                    <option value="">
+                        Всички роли
+                    </option>
+
+                    @foreach (var role in roles)
+                    {
+                        <option value="@role.Key"
+                                selected="@(selectedRole == role.Key)">
+
+                            @role.Value
+
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-12 d-flex gap-2 flex-wrap">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Покажи резултатите
+
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Users"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Изчисти филтрите
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <div class="eh-section-header">
+
+        <div>
+
+            <div class="eh-eyebrow mb-2">
+                Потребителски профили
+            </div>
+
+            <h3 class="mb-2">
+                Регистрирани потребители
+            </h3>
+
+            <p class="text-muted small mb-0">
+                Намерени потребители: @users.Count
+            </p>
+
+        </div>
 
     </div>
 
-    <div class="col-md-4">
+    @if (!users.Any())
+    {
+        <div class="eh-empty-state">
 
-        <select name="role" class="form-select">
+            <div class="eh-empty-icon mb-3"
+                 aria-hidden="true">
+                👥
+            </div>
 
-            <option value="">
-                Всички роли
-            </option>
+            <h4>Няма намерени потребители</h4>
 
-            @foreach (var role in roles)
+            <p class="text-muted mb-4">
+                Опитай с различно име,
+                имейл адрес или потребителска роля.
+            </p>
+
+            <a asp-area="Admin"
+               asp-controller="Users"
+               asp-action="Index"
+               class="btn btn-primary">
+
+                Всички потребители
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="eh-admin-user-list">
+
+            @foreach (var item in users)
             {
-                <option value="@role.Key"
-                        selected="@(ViewBag.Role == role.Key)">
+                string initial =
+                string.IsNullOrWhiteSpace(item.FullName)
+                ? "?"
+                : item.FullName.Substring(0, 1)
+                .ToUpperInvariant();
 
-                    @role.Value
+                string roleName =
+                roles.TryGetValue(
+                item.PrimaryRole,
+                out var translatedRole)
+                ? translatedRole
+                : item.PrimaryRole;
 
-                </option>
-            }
+                string roleClass = item.IsAdministrator
+                ? "bg-danger"
+                : item.IsOrganizer
+                ? "bg-primary"
+                : "bg-secondary";
 
-        </select>
-
-    </div>
-
-    <div class="col-md-2">
-
-        <button type="submit"
-                class="btn btn-primary w-100">
-
-            Търсене
-
-        </button>
-
-    </div>
-
-</form>
-
-<p class="text-muted">
-
-    Намерени потребители: @Model.Count()
-
-</p>
-
-@if (!Model.Any())
-{
-    <div class="alert alert-info">
-
-        Няма намерени потребители.
-
-    </div>
-}
-else
-{
-    <div class="table-responsive">
-
-        <table class="table table-hover align-middle">
-
-            <thead class="table-light">
-
-                <tr>
-
-                    <th>Име и фамилия</th>
-
-                    <th>Имейл адрес</th>
-
-                    <th>Роля</th>
-
-                    <th>Събития</th>
-
-                    <th>Действия</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @foreach (var item in Model)
+                if (item.IsAdministrator)
                 {
-                    <tr>
+                    roleName = "Администратор";
+                }
+                else if (item.IsOrganizer)
+                {
+                    roleName = "Организатор";
+                }
 
-                        <td class="fw-semibold">
-                            @item.FullName
-                        </td>
+                <article class="eh-admin-user-card">
 
-                        <td>
-                            @item.Email
-                        </td>
+                    <div class="eh-admin-user-header">
 
-                        <td>
+                        <div class="eh-admin-user-avatar
+                                    @(item.IsAdministrator
+                                        ? "eh-tone-pink"
+                                        : "eh-tone-indigo")"
+                             aria-hidden="true">
 
-                            @if (item.IsAdministrator)
+                            @initial
+
+                        </div>
+
+                        <div class="eh-admin-user-identity">
+
+                            <h5 class="mb-1">
+                                @item.FullName
+                            </h5>
+
+                            <p class="text-muted small mb-0">
+                                @item.Email
+                            </p>
+
+                        </div>
+
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <span class="badge @roleClass">
+                                @roleName
+                            </span>
+
+                            @if (item.IsLockedOut)
                             {
                                 <span class="badge bg-danger">
-
-                                    Администратор
-
-                                </span>
-                            }
-                            else if (item.IsOrganizer)
-                            {
-                                <span class="badge bg-primary">
-
-                                    Организатор
-
-                                </span>
-                            }
-                            else if (item.PrimaryRole == "User")
-                            {
-                                <span class="badge bg-secondary">
-
-                                    Потребител
-
+                                    Заключен
                                 </span>
                             }
                             else
                             {
-                                <span class="badge bg-secondary">
-
-                                    @(roles.TryGetValue(
-                                        item.PrimaryRole,
-                                        out var translatedRole)
-                                        ? translatedRole
-                                        : item.PrimaryRole)
-
+                                <span class="badge bg-success">
+                                    Незаключен
                                 </span>
                             }
 
-                        </td>
+                        </div>
 
-                        <td>
-                            @item.EventsCount
-                        </td>
+                    </div>
 
-                        <td>
+                    <div class="eh-admin-user-metrics">
 
-                            <div class="d-flex gap-2 flex-wrap">
+                        <div>
 
-                                <a asp-action="Details"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-sm btn-outline-primary">
+                            <strong>@item.EventsCount</strong>
 
-                                    Детайли
+                            <small>Събития</small>
 
-                                </a>
+                        </div>
 
-                                @if (item.CanPromoteToOrganizer)
-                                {
-                                    <form asp-action="Promote"
-                                          asp-route-id="@item.Id"
-                                          method="post">
+                        <div>
 
-                                        <button type="submit"
-                                                class="btn btn-sm btn-success">
+                            <strong>@item.ReservationsCount</strong>
 
-                                            Направи организатор
+                            <small>Резервации</small>
 
-                                        </button>
+                        </div>
 
-                                    </form>
-                                }
+                        <div>
 
-                                @if (item.CanRemoveOrganizerRole)
-                                {
-                                    <form asp-action="RemoveOrganizer"
-                                          asp-route-id="@item.Id"
-                                          method="post"
-                                          onsubmit="return confirm('Сигурни ли сте, че искате да премахнете организаторската роля на този потребител?');">
+                            <strong>@item.ReviewsCount</strong>
 
-                                        <button type="submit"
-                                                class="btn btn-sm btn-outline-danger">
+                            <small>Отзиви</small>
 
-                                            Премахни организаторската роля
+                        </div>
 
-                                        </button>
+                        <div>
 
-                                    </form>
-                                }
+                            <strong>@item.FavoritesCount</strong>
 
-                                @if (item.IsAdministrator)
-                                {
-                                    <span class="text-muted small
-                                                 align-self-center">
+                            <small>Любими</small>
 
-                                        Защитен профил
+                        </div>
 
-                                    </span>
-                                }
+                    </div>
 
-                            </div>
+                    <div class="eh-admin-record-actions">
 
-                        </td>
+                        <a asp-area="Admin"
+                           asp-controller="Users"
+                           asp-action="Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-primary">
 
-                    </tr>
-                }
+                            Детайли за профила
 
-            </tbody>
+                        </a>
 
-        </table>
+                        @if (item.CanPromoteToOrganizer)
+                        {
+                            <form asp-area="Admin"
+                                  asp-controller="Users"
+                                  asp-action="Promote"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Искате ли да предоставите организаторска роля на този потребител?');">
 
-    </div>
-}
+                                <button type="submit"
+                                        class="btn btn-success">
+
+                                    Направи организатор
+
+                                </button>
+
+                            </form>
+                        }
+
+                        @if (item.CanRemoveOrganizerRole)
+                        {
+                            <form asp-area="Admin"
+                                  asp-controller="Users"
+                                  asp-action="RemoveOrganizer"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Сигурни ли сте, че искате да премахнете организаторската роля на този потребител?');">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger">
+
+                                    Премахни организаторската роля
+
+                                </button>
+
+                            </form>
+                        }
+
+                        @if (item.IsAdministrator)
+                        {
+                            <span class="eh-admin-protected-note">
+
+                                🛡 Защитен профил
+
+                            </span>
+                        }
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</div>

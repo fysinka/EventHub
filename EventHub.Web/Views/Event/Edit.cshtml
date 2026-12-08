@@ -5,66 +5,196 @@
     ViewData["Title"] = "Редактиране на събитие";
 }
 
-<div class="container py-4">
+<div class="eh-event-editor">
 
-    <div class="row justify-content-center">
+    <nav aria-label="Навигационна пътека"
+         class="mb-4">
 
-        <div class="col-lg-8">
+        <ol class="breadcrumb eh-breadcrumb">
 
-            <h1 class="fw-bold">
+            <li class="breadcrumb-item">
+
+                <a asp-area=""
+                   asp-controller="Event"
+                   asp-action="Mine">
+
+                    Моите събития
+
+                </a>
+
+            </li>
+
+            <li class="breadcrumb-item active"
+                aria-current="page">
+
+                Редактиране
+
+            </li>
+
+        </ol>
+
+    </nav>
+
+    <section class="eh-hero eh-activity-hero eh-fade-in">
+
+        <div class="eh-hero-content">
+
+            <div class="eh-hero-label mb-3">
+                Панел на организатора
+            </div>
+
+            <h1 class="mb-3">
                 Редактиране на събитие
             </h1>
 
-            <p class="text-muted">
-                Актуализирайте информацията за събитието.
+            <p class="mb-0">
+                Актуализирай информацията за своето събитие.
             </p>
 
-            <div class="alert alert-warning">
+        </div>
 
-                След успешна редакция събитието
-                ще трябва да бъде одобрено отново.
+    </section>
 
-                При активни резервации промяната
-                на датите и мястото не е позволена.
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-8">
+
+            <div class="alert alert-warning mb-4">
+
+                <strong>
+                    Необходимо е повторно одобрение.
+                </strong>
+
+                <p class="mb-0 mt-2">
+
+                    След успешна редакция събитието
+                    отново ще бъде изпратено за
+                    административно одобрение.
+
+                </p>
 
             </div>
 
-            <div class="card shadow-sm">
+            <form asp-area=""
+                  asp-controller="Event"
+                  asp-action="Edit"
+                  asp-route-id="@ViewBag.EventId"
+                  method="post"
+                  class="eh-event-form">
 
-                <div class="card-body p-4">
+                <partial name="_EventFormPartial"
+                         model="Model" />
 
-                    <form asp-area=""
-                          asp-controller="Event"
-                          asp-action="Edit"
-                          asp-route-id="@ViewBag.EventId"
-                          method="post">
+                <div class="eh-form-submit-panel">
 
-                        <partial name="_EventFormPartial"
-                                 model="Model" />
+                    <h5 class="mb-2">
+                        Запазване на промените
+                    </h5>
 
-                        <div class="d-flex gap-2 flex-wrap mt-4">
+                    <p class="text-muted small mb-4">
+                        Увери се, че информацията е актуална.
+                    </p>
 
-                            <button type="submit"
-                                    class="btn btn-primary">
+                    <div class="d-flex flex-wrap gap-2">
 
-                                Запази промените
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
 
-                            </button>
+                            Запази промените →
 
-                            <a asp-action="Mine"
-                               class="btn btn-outline-secondary">
+                        </button>
 
-                                Отказ
+                        <a asp-area=""
+                           asp-controller="Event"
+                           asp-action="Mine"
+                           class="btn btn-outline-secondary">
 
-                            </a>
+                            Отказ
 
-                        </div>
+                        </a>
 
-                    </form>
+                    </div>
 
                 </div>
 
-            </div>
+            </form>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <aside class="eh-editor-sidebar">
+
+                <section class="eh-details-panel mb-4">
+
+                    <div class="eh-icon-box mb-3"
+                         aria-hidden="true">
+
+                        ✎
+
+                    </div>
+
+                    <h4 class="mb-3">
+                        Редактираш събитие
+                    </h4>
+
+                    <p class="fw-semibold">
+                        @Model.Title
+                    </p>
+
+                    <hr />
+
+                    <p class="text-muted small">
+                        Съществуващите резервации се
+                        запазват при допустима редакция.
+                    </p>
+
+                    <a asp-area=""
+                       asp-controller="Event"
+                       asp-action="Details"
+                       asp-route-id="@ViewBag.EventId"
+                       class="btn btn-outline-primary w-100">
+
+                        Виж събитието
+
+                    </a>
+
+                </section>
+
+                <section class="eh-details-panel">
+
+                    <h5 class="mb-3">
+                        Важни ограничения
+                    </h5>
+
+                    <ul class="eh-editor-tips">
+
+                        <li>
+                            При активни резервации не можеш
+                            да променяш датите и мястото.
+                        </li>
+
+                        <li>
+                            Капацитетът не може да бъде
+                            по-малък от броя на активните
+                            резервации.
+                        </li>
+
+                        <li>
+                            След редакция е необходимо
+                            повторно одобрение.
+                        </li>
+
+                        <li>
+                            Започнали и отменени събития
+                            не могат да бъдат редактирани.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+            </aside>
 
         </div>
 

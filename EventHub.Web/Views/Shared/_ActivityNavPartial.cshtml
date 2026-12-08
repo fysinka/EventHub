@@ -1,0 +1,42 @@
+﻿@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<nav class="eh-activity-nav"
+     aria-label="Моята активност">
+
+    <a asp-area=""
+       asp-controller="Reservation"
+       asp-action="Mine"
+       class="eh-activity-link @(currentController == "Reservation" ? "active" : "")">
+
+        <span aria-hidden="true">🎟</span>
+
+        Моите резервации
+
+    </a>
+
+    <a asp-area=""
+       asp-controller="Favorite"
+       asp-action="Mine"
+       class="eh-activity-link @(currentController == "Favorite" ? "active" : "")">
+
+        <span aria-hidden="true">♡</span>
+
+        Любими събития
+
+    </a>
+
+    <a asp-area=""
+       asp-controller="Review"
+       asp-action="Mine"
+       class="eh-activity-link @(currentController == "Review" ? "active" : "")">
+
+        <span aria-hidden="true">★</span>
+
+        Моите отзиви
+
+    </a>
+
+</nav>

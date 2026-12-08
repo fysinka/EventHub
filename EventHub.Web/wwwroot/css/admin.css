@@ -1,0 +1,1562 @@
+﻿
+/* =========================================
+   EVENTHUB ADMINISTRATION DESIGN SYSTEM
+   ========================================= */
+
+.eh-admin-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+}
+
+.eh-admin-content {
+    min-width: 0;
+}
+
+/* =========================================
+   ADMIN SIDEBAR
+   ========================================= */
+
+.eh-admin-sidebar {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 18px 14px;
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: var(--eh-radius-lg);
+    box-shadow: var(--eh-shadow);
+    scrollbar-width: thin;
+    scrollbar-color: #475569 transparent;
+}
+
+.eh-admin-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px 24px;
+}
+
+.eh-admin-brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--eh-gradient);
+    color: #ffffff;
+    border-radius: 12px;
+}
+
+.eh-admin-brand-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -.05em;
+}
+
+.eh-admin-brand-description {
+    color: #94a3b8;
+    font-size: .73rem;
+}
+
+.eh-admin-nav-label {
+    padding: 0 10px;
+    margin-top: 16px;
+    margin-bottom: 12px;
+    color: #94a3b8;
+    font-size: .66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.eh-admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    margin-bottom: 5px;
+    padding: 10px 12px;
+    color: #cbd5e1;
+    border-radius: 10px;
+    font-size: .82rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background var(--eh-transition), color var(--eh-transition);
+}
+
+    .eh-admin-nav-link:hover {
+        background: #1e293b;
+        color: #ffffff;
+    }
+
+    .eh-admin-nav-link.active {
+        background: var(--eh-primary);
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    .eh-admin-nav-link:focus-visible {
+        outline: 2px solid #c7d2fe;
+        outline-offset: 3px;
+    }
+
+.eh-admin-nav-icon {
+    width: 22px;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.eh-admin-active-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    margin-left: auto;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.eh-admin-sidebar-divider {
+    height: 1px;
+    margin: 20px 8px;
+    background: #334155;
+}
+
+.eh-admin-security-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #1e293b;
+    border-radius: 10px;
+    font-size: .8rem;
+}
+
+    .eh-admin-security-note small {
+        display: block;
+        margin-top: 4px;
+        color: #94a3b8;
+        font-size: .68rem;
+        line-height: 1.5;
+    }
+
+.eh-admin-mobile-toggle {
+    display: none;
+}
+
+/* =========================================
+   ADMIN TOPBAR
+   ========================================= */
+
+.eh-admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 4px 0 20px;
+}
+
+.eh-admin-session {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 600;
+}
+
+.eh-admin-session-dot {
+    width: 7px;
+    height: 7px;
+    background: #16a34a;
+    border-radius: 50%;
+}
+
+/* =========================================
+   DASHBOARD HERO
+   ========================================= */
+
+.eh-admin-hero {
+    padding: clamp(24px, 4vw, 42px);
+}
+
+    .eh-admin-hero h1 {
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -.045em;
+        overflow-wrap: anywhere;
+    }
+
+    .eh-admin-hero p {
+        max-width: 580px;
+        font-size: .95rem;
+    }
+
+.eh-admin-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+    color: #e0e7ff;
+    font-size: .8rem;
+}
+
+/* =========================================
+   ATTENTION PANEL
+   ========================================= */
+
+.eh-admin-attention {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 18px;
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: var(--eh-radius);
+}
+
+/* =========================================
+   DASHBOARD SECTIONS
+   ========================================= */
+
+.eh-admin-section {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+    .eh-admin-section .eh-section-header {
+        margin-bottom: 18px;
+    }
+
+/* =========================================
+   PRIMARY STATISTICS
+   ========================================= */
+
+.eh-admin-primary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.eh-admin-stat-card {
+    min-width: 0;
+    padding: 20px;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-lg);
+    box-shadow: var(--eh-shadow-sm);
+    transition: box-shadow var(--eh-transition), border-color var(--eh-transition);
+}
+
+    .eh-admin-stat-card:hover {
+        border-color: #c7d2fe;
+        box-shadow: var(--eh-shadow);
+    }
+
+    .eh-admin-stat-card .eh-category-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+.eh-admin-stat-link {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--eh-muted);
+    border: 1px solid var(--eh-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+    .eh-admin-stat-link:hover {
+        background: var(--eh-primary-light);
+        color: var(--eh-primary);
+        border-color: #c7d2fe;
+    }
+
+.eh-admin-stat-value {
+    color: var(--eh-dark);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.05em;
+    overflow-wrap: anywhere;
+}
+
+.eh-admin-stat-label {
+    margin-top: 5px;
+    color: var(--eh-muted);
+    font-size: .78rem;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* =========================================
+   BENTO ANALYTICS GRID
+   ========================================= */
+
+.eh-admin-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.eh-admin-panel {
+    min-width: 0;
+    padding: 24px;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-lg);
+    box-shadow: var(--eh-shadow-sm);
+}
+
+/* =========================================
+   CIRCULAR CHART
+   ========================================= */
+
+.eh-admin-ring-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 0 24px;
+}
+
+.eh-admin-ring {
+    width: 176px;
+    height: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient( var(--eh-ring-color, #4f46e5) calc(var(--eh-ring-value, 0) * 1%), #e2e8f0 0 );
+    border-radius: 50%;
+}
+
+.eh-admin-ring-inner {
+    width: 146px;
+    height: 146px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--eh-surface);
+    border-radius: 50%;
+}
+
+    .eh-admin-ring-inner strong {
+        color: var(--eh-dark);
+        font-size: 1.9rem;
+        font-weight: 800;
+        letter-spacing: -.05em;
+    }
+
+    .eh-admin-ring-inner small {
+        color: var(--eh-muted);
+        font-size: .8rem;
+    }
+
+.eh-admin-chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--eh-muted);
+    font-size: .8rem;
+}
+
+    .eh-admin-chart-legend > div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .eh-admin-chart-legend strong {
+        margin-left: auto;
+        color: var(--eh-dark);
+    }
+
+.eh-chart-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.eh-chart-indigo {
+    background: var(--eh-primary);
+}
+
+.eh-chart-gray {
+    background: #cbd5e1;
+}
+
+/* =========================================
+   RESERVATION BAR CHART
+   ========================================= */
+
+.eh-admin-bar-item {
+    margin-bottom: 24px;
+}
+
+.eh-admin-bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--eh-muted);
+    font-size: .83rem;
+}
+
+    .eh-admin-bar-label strong {
+        color: var(--eh-dark);
+    }
+
+.eh-admin-progress {
+    width: 100%;
+    height: 10px;
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+    .eh-admin-progress::-webkit-progress-bar {
+        background: #e2e8f0;
+        border-radius: 20px;
+    }
+
+    .eh-admin-progress::-webkit-progress-value {
+        background: var(--eh-progress-color, #4f46e5);
+        border-radius: 20px;
+    }
+
+    .eh-admin-progress::-moz-progress-bar {
+        background: var(--eh-progress-color, #4f46e5);
+        border-radius: 20px;
+    }
+
+.eh-progress-indigo {
+    --eh-progress-color: #4f46e5;
+}
+
+.eh-progress-green {
+    --eh-progress-color: #16a34a;
+}
+
+.eh-progress-red {
+    --eh-progress-color: #dc2626;
+}
+
+.eh-admin-metric-note {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    background: var(--eh-background);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-sm);
+    color: var(--eh-muted);
+    font-size: .78rem;
+}
+
+/* =========================================
+   PLATFORM RATING
+   ========================================= */
+
+.eh-admin-rating-panel {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.eh-admin-rating-value {
+    min-width: 170px;
+    padding: 16px;
+    text-align: center;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--eh-radius);
+}
+
+/* =========================================
+   SECONDARY STATISTICS
+   ========================================= */
+
+.eh-admin-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.eh-admin-small-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius);
+    box-shadow: var(--eh-shadow-sm);
+}
+
+    .eh-admin-small-stat .eh-category-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+
+.eh-admin-small-value {
+    color: var(--eh-dark);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+}
+
+.eh-admin-small-stat > div:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   QUICK ACTIONS
+   ========================================= */
+
+.eh-admin-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.eh-admin-quick-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--eh-surface);
+    color: var(--eh-dark);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius);
+    text-decoration: none;
+    transition: background var(--eh-transition), border-color var(--eh-transition), box-shadow var(--eh-transition);
+}
+
+    .eh-admin-quick-card:hover {
+        background: #fafaff;
+        border-color: #c7d2fe;
+        box-shadow: var(--eh-shadow-sm);
+    }
+
+    .eh-admin-quick-card .eh-category-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+
+    .eh-admin-quick-card > div:nth-child(2) {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .eh-admin-quick-card strong {
+        display: block;
+        color: var(--eh-dark);
+        font-size: .85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .eh-admin-quick-card small {
+        display: block;
+        margin-top: 5px;
+        color: var(--eh-muted);
+        font-size: .75rem;
+        line-height: 1.5;
+    }
+
+    .eh-admin-quick-card > span {
+        color: var(--eh-primary);
+        font-size: 1.2rem;
+    }
+
+/* =========================================
+   DESKTOP NAVIGATION
+   ========================================= */
+
+@media (min-width: 992px) {
+
+    .eh-admin-navigation.collapse {
+        display: block !important;
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1399px) {
+
+    .eh-admin-primary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1199px) {
+
+    .eh-admin-shell {
+        grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .eh-admin-secondary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .eh-admin-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 991px) {
+
+    .eh-admin-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh-admin-sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding: 16px;
+    }
+
+    .eh-admin-sidebar-brand {
+        padding: 4px 4px 16px;
+    }
+
+    .eh-admin-mobile-toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 12px;
+        background: #1e293b;
+        color: #ffffff;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    .eh-admin-navigation {
+        margin-top: 14px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .eh-admin-analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh-admin-rating-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .eh-admin-quick-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh-admin-topbar {
+        padding-bottom: 14px;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .eh-admin-primary-grid,
+    .eh-admin-secondary-grid {
+        gap: 10px;
+    }
+
+    .eh-admin-stat-card,
+    .eh-admin-small-stat {
+        padding: 14px;
+    }
+
+    .eh-admin-small-stat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .eh-admin-stat-label {
+        font-size: .75rem;
+    }
+
+    .eh-admin-attention .btn {
+        width: 100%;
+    }
+
+    .eh-admin-session {
+        display: none;
+    }
+
+    .eh-admin-ring {
+        width: 160px;
+        height: 160px;
+    }
+
+    .eh-admin-ring-inner {
+        width: 134px;
+        height: 134px;
+    }
+}
+
+/* =========================================
+   ADMIN MANAGEMENT PAGES
+   ========================================= */
+
+.eh-admin-management,
+.eh-admin-profile {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   ADMIN EVENT RECORDS
+   ========================================= */
+
+.eh-admin-record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.eh-admin-record-card {
+    min-width: 0;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--eh-shadow-sm);
+    transition: border-color var(--eh-transition), box-shadow var(--eh-transition);
+}
+
+    .eh-admin-record-card:hover {
+        border-color: #c7d2fe;
+        box-shadow: var(--eh-shadow);
+    }
+
+.eh-admin-record-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border-bottom: 1px solid var(--eh-border);
+}
+
+.eh-admin-record-thumbnail {
+    position: relative;
+    width: 120px;
+    height: 100px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--eh-primary-light);
+    border-radius: 12px;
+}
+
+.eh-admin-record-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient( 135deg, #e0e7ff, #f3e8ff );
+    font-size: 2rem;
+}
+
+.eh-admin-record-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+    .eh-admin-record-image[hidden] {
+        display: none !important;
+    }
+
+.eh-admin-record-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+    .eh-admin-record-heading h4 {
+        font-size: 1.2rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+.eh-admin-record-body {
+    padding: 22px;
+}
+
+/* =========================================
+   INFORMATION GRID
+   ========================================= */
+
+.eh-admin-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.eh-admin-info-block {
+    min-width: 0;
+    padding: 18px;
+    background: var(--eh-background);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius);
+    overflow-wrap: anywhere;
+}
+
+    .eh-admin-info-block .eh-eyebrow {
+        font-size: .68rem;
+    }
+
+    .eh-admin-info-block strong {
+        color: var(--eh-dark);
+    }
+
+.eh-admin-description {
+    padding-top: 24px;
+}
+
+    .eh-admin-description p {
+        font-size: .88rem;
+    }
+
+/* =========================================
+   ADMIN ACTIONS
+   ========================================= */
+
+.eh-admin-record-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 22px;
+    background: #fcfcfd;
+    border-top: 1px solid var(--eh-border);
+}
+
+    .eh-admin-record-actions form {
+        margin: 0;
+    }
+
+    .eh-admin-record-actions .btn {
+        font-size: .82rem;
+    }
+
+/* =========================================
+   USER MANAGEMENT
+   ========================================= */
+
+.eh-admin-user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.eh-admin-user-card {
+    min-width: 0;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--eh-shadow-sm);
+    transition: border-color var(--eh-transition), box-shadow var(--eh-transition);
+}
+
+    .eh-admin-user-card:hover {
+        border-color: #c7d2fe;
+        box-shadow: var(--eh-shadow);
+    }
+
+.eh-admin-user-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 22px;
+}
+
+.eh-admin-user-avatar {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.eh-admin-user-identity {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .eh-admin-user-identity h5 {
+        font-size: 1.05rem;
+    }
+
+.eh-admin-user-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 22px 22px;
+}
+
+    .eh-admin-user-metrics > div {
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--eh-background);
+        border: 1px solid var(--eh-border);
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .eh-admin-user-metrics strong {
+        display: block;
+        color: var(--eh-dark);
+        font-size: 1.3rem;
+        font-weight: 800;
+    }
+
+    .eh-admin-user-metrics small {
+        display: block;
+        margin-top: 4px;
+        color: var(--eh-muted);
+        font-size: .7rem;
+        overflow-wrap: anywhere;
+    }
+
+.eh-admin-protected-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--eh-muted);
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   ADMIN USER PROFILE
+   ========================================= */
+
+.eh-admin-profile-hero {
+    padding: clamp(24px, 4vw, 40px);
+}
+
+.eh-admin-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.eh-admin-profile-avatar {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 25px;
+    color: #ffffff;
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.eh-admin-profile-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .eh-admin-profile-name h1 {
+        font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+        line-height: 1.2;
+    }
+
+    .eh-admin-profile-name p {
+        font-size: .9rem;
+    }
+
+.eh-admin-break-text {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   USER ROLE MANAGEMENT
+   ========================================= */
+
+.eh-admin-role-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px;
+    background: var(--eh-background);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius);
+}
+
+    .eh-admin-role-panel > div:first-child {
+        flex: 1;
+        min-width: 0;
+    }
+
+/* =========================================
+   MANAGEMENT RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1199px) {
+
+    .eh-admin-record-header,
+    .eh-admin-record-body,
+    .eh-admin-user-header {
+        padding: 18px;
+    }
+
+    .eh-admin-record-thumbnail {
+        width: 100px;
+        height: 90px;
+    }
+
+    .eh-admin-user-metrics {
+        padding: 0 18px 18px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .eh-admin-information-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh-admin-record-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .eh-admin-record-thumbnail {
+        width: 80px;
+        height: 80px;
+    }
+
+    .eh-admin-record-heading h4 {
+        font-size: 1rem;
+    }
+
+    .eh-admin-user-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .eh-admin-profile-avatar {
+        width: 75px;
+        height: 75px;
+        font-size: 2rem;
+    }
+
+    .eh-admin-profile-heading {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .eh-admin-record-header {
+        flex-direction: column;
+    }
+
+    .eh-admin-record-thumbnail {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .eh-admin-record-actions {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+        .eh-admin-record-actions .btn,
+        .eh-admin-record-actions form {
+            width: 100%;
+        }
+
+    .eh-admin-user-header {
+        gap: 12px;
+    }
+
+    .eh-admin-user-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+    }
+
+    .eh-admin-profile-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .eh-admin-profile-avatar {
+        width: 64px;
+        height: 64px;
+    }
+
+    .eh-admin-role-panel {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+        .eh-admin-role-panel .btn,
+        .eh-admin-role-panel form {
+            width: 100%;
+        }
+}
+
+/* =========================================
+   ADMIN REVIEW MANAGEMENT
+   ========================================= */
+
+.eh-admin-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 22px;
+    border-bottom: 1px solid var(--eh-border);
+}
+
+    .eh-admin-review-header > div:first-child {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+.eh-admin-review-identity {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .eh-admin-review-identity h5 {
+        font-size: 1.05rem;
+    }
+
+.eh-admin-review-rating {
+    text-align: center;
+}
+
+    .eh-admin-review-rating .eh-review-stars {
+        font-size: 1.3rem;
+    }
+
+    .eh-admin-review-rating strong {
+        color: var(--eh-muted);
+        font-size: .8rem;
+        font-weight: 600;
+    }
+
+/* =========================================
+   REVIEW EVENT INFORMATION
+   ========================================= */
+
+.eh-admin-review-event {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: var(--eh-background);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius);
+}
+
+    .eh-admin-review-event .eh-category-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.2rem;
+    }
+
+    .eh-admin-review-event > div:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .eh-admin-review-event strong {
+        color: var(--eh-dark);
+        font-size: .95rem;
+    }
+
+/* =========================================
+   REVIEW CONTENT
+   ========================================= */
+
+.eh-admin-review-comment {
+    padding: 20px;
+    background: #f8fafc;
+    border-left: 3px solid #c7d2fe;
+    border-radius: var(--eh-radius-sm);
+}
+
+    .eh-admin-review-comment p {
+        color: var(--eh-text);
+        font-size: .92rem;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+.eh-admin-review-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--eh-muted);
+    font-size: .75rem;
+}
+
+/* =========================================
+   REVIEW SCORE
+   ========================================= */
+
+.eh-admin-review-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 28px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--eh-radius-lg);
+    text-align: center;
+}
+
+/* =========================================
+   DANGEROUS ADMINISTRATIVE ACTIONS
+   ========================================= */
+
+.eh-admin-danger-panel {
+    padding: 24px;
+    background: var(--eh-surface);
+    border: 1px solid #fecaca;
+    border-radius: var(--eh-radius-lg);
+    box-shadow: var(--eh-shadow-sm);
+}
+
+    .eh-admin-danger-panel h5 {
+        color: #991b1b;
+    }
+
+/* =========================================
+   REVIEW RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 767px) {
+
+    .eh-admin-review-header {
+        padding: 18px;
+    }
+
+    .eh-admin-review-comment {
+        padding: 16px;
+    }
+
+    .eh-admin-review-score {
+        padding: 20px;
+    }
+
+    .eh-admin-danger-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .eh-admin-review-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .eh-admin-review-rating {
+        text-align: left;
+    }
+
+    .eh-admin-review-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .eh-admin-danger-panel .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   ADMIN CATEGORY MANAGEMENT
+   ========================================= */
+
+.eh-admin-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.eh-admin-category-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--eh-shadow-sm);
+    transition: transform var(--eh-transition), box-shadow var(--eh-transition), border-color var(--eh-transition);
+}
+
+    .eh-admin-category-card:hover {
+        transform: translateY(-3px);
+        border-color: #c7d2fe;
+        box-shadow: var(--eh-shadow);
+    }
+
+.eh-admin-category-content {
+    flex: 1;
+    padding: 22px;
+}
+
+.eh-admin-category-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.eh-admin-category-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    background: var(--eh-background);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-sm);
+}
+
+    .eh-admin-category-metric strong {
+        color: var(--eh-dark);
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -.04em;
+    }
+
+    .eh-admin-category-metric span {
+        color: var(--eh-muted);
+        font-size: .78rem;
+    }
+
+.eh-admin-category-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 22px;
+    background: #fcfcfd;
+    border-top: 1px solid var(--eh-border);
+}
+
+    .eh-admin-category-actions form {
+        width: 100%;
+        margin: 0;
+    }
+
+.eh-admin-category-protected {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 8px;
+    color: var(--eh-muted);
+    background: #f1f5f9;
+    border-radius: var(--eh-radius-sm);
+    font-size: .75rem;
+    text-align: center;
+}
+
+/* =========================================
+   CATEGORY RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1399px) {
+
+    .eh-admin-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+
+    .eh-admin-category-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh-admin-category-content {
+        padding: 18px;
+    }
+
+    .eh-admin-category-actions {
+        padding: 16px 18px;
+    }
+
+    .eh-admin-category-card:hover {
+        transform: none;
+    }
+}
+
+/* =========================================
+   ADMIN VENUE MANAGEMENT
+   ========================================= */
+
+.eh-admin-venue-cover {
+    position: relative;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    overflow: hidden;
+    background: linear-gradient( 135deg, #eef2ff, #e0e7ff, #f3e8ff );
+    color: var(--eh-primary);
+    border-bottom: 1px solid var(--eh-border);
+}
+
+    .eh-admin-venue-cover::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -40px;
+        width: 140px;
+        height: 140px;
+        border: 1px solid rgba(79,70,229,.1);
+        border-radius: 50%;
+        box-shadow: 0 0 0 20px rgba(79,70,229,.035), 0 0 0 40px rgba(79,70,229,.02);
+        pointer-events: none;
+    }
+
+    .eh-admin-venue-cover > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .eh-admin-venue-cover > span:not(.fs-1) {
+        font-size: .65rem;
+        font-weight: 700;
+        letter-spacing: .15em;
+    }
+
+.eh-admin-venue-card .eh-admin-category-name {
+    min-height: 3.3rem;
+}
+
+.eh-venue-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    background: var(--eh-background);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-sm);
+}
+
+    .eh-venue-address > span {
+        flex-shrink: 0;
+        font-size: 1.15rem;
+    }
+
+    .eh-venue-address > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .eh-venue-address strong {
+        color: var(--eh-dark);
+        font-size: .9rem;
+    }
+
+    .eh-venue-address p {
+        margin-top: 5px;
+    }
+
+@media (max-width: 575px) {
+
+    .eh-admin-venue-cover {
+        min-height: 130px;
+    }
+
+    .eh-admin-venue-card .eh-admin-category-name {
+        min-height: 0;
+    }
+
+    .eh-venue-address {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .eh-admin-category-card:hover {
+        transform: none;
+    }
+}

@@ -4,97 +4,260 @@
 @{
     ViewData["Title"] = "Личен профил";
     ViewData["ActivePage"] = ManageNavPages.Index;
+
+    string firstInitial =
+        string.IsNullOrWhiteSpace(Model.Input?.FirstName)
+        ? ""
+        : Model.Input.FirstName.Substring(0, 1)
+            .ToUpperInvariant();
+
+    string lastInitial =
+        string.IsNullOrWhiteSpace(Model.Input?.LastName)
+        ? ""
+        : Model.Input.LastName.Substring(0, 1)
+            .ToUpperInvariant();
+
+    string initials = firstInitial + lastInitial;
+
+    if (string.IsNullOrWhiteSpace(initials))
+    {
+        initials = "?";
+    }
 }
 
-<h3 class="fw-bold mb-2">
+<div class="eh-personal-profile">
 
-    Лична информация
+    <div class="eh-section-header">
 
-</h3>
+        <div>
 
-<p class="text-muted mb-4">
+            <div class="eh-eyebrow mb-2">
 
-    Преглеждайте и актуализирайте
-    информацията в своя профил.
+                Настройки на акаунта
 
-</p>
+            </div>
 
-<partial name="_StatusMessage" for="StatusMessage" />
+            <h2 class="mb-2">
 
-<form id="profile-form" method="post">
+                Лична информация
 
-    <div asp-validation-summary="ModelOnly"
-         class="text-danger mb-3"
-         role="alert">
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Преглеждай и актуализирай
+                информацията в своя профил.
+
+            </p>
+
+        </div>
+
     </div>
 
-    <div class="row g-3">
+    <partial name="_StatusMessage" for="StatusMessage" />
 
-        <div class="col-md-6">
+    <!-- ИНФОРМАЦИЯ ЗА ПОТРЕБИТЕЛЯ -->
 
-            <label asp-for="Input.FirstName"
-                   class="form-label fw-semibold">
-            </label>
+    <div class="eh-profile-summary mb-4">
 
-            <input asp-for="Input.FirstName"
-                   class="form-control"
-                   placeholder="Въведете име"
-                   autocomplete="given-name" />
+        <div class="eh-profile-initials"
+             aria-hidden="true">
 
-            <span asp-validation-for="Input.FirstName"
-                  class="text-danger">
-            </span>
+            @initials
 
         </div>
 
-        <div class="col-md-6">
+        <div class="eh-profile-summary-content">
 
-            <label asp-for="Input.LastName"
-                   class="form-label fw-semibold">
-            </label>
+            <h4 class="mb-1">
 
-            <input asp-for="Input.LastName"
-                   class="form-control"
-                   placeholder="Въведете фамилия"
-                   autocomplete="family-name" />
+                @Model.Input?.FirstName
+                @Model.Input?.LastName
 
-            <span asp-validation-for="Input.LastName"
-                  class="text-danger">
-            </span>
+            </h4>
+
+            <p class="text-muted small mb-2">
+
+                @Model.Username
+
+            </p>
+
+            @if (User.IsInRole("Administrator"))
+            {
+                <span class="badge bg-danger">
+
+                    Администратор
+
+                </span>
+            }
+            else if (User.IsInRole("Organizer"))
+            {
+                <span class="badge bg-primary">
+
+                    Организатор
+
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">
+
+                    Потребител
+
+                </span>
+            }
 
         </div>
 
-        <div class="col-12">
+    </div>
 
-            <label asp-for="Username"
-                   class="form-label fw-semibold">
+    <!-- ФОРМУЛЯР -->
 
-                Потребителско име
+    <form id="profile-form" method="post">
 
-            </label>
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"
+             role="alert">
+        </div>
 
-            <input asp-for="Username"
-                   class="form-control"
-                   disabled />
+        <div class="eh-profile-form-section">
 
-            <div class="form-text">
+            <div class="eh-form-section-heading">
 
-                Потребителското име не може да бъде
-                променено от тази страница.
+                <div class="eh-form-step"
+                     aria-hidden="true">
+                    👤
+                </div>
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        Основни данни
+
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+
+                        Информация за твоята самоличност.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label asp-for="Input.FirstName"
+                           class="form-label">
+
+                        Име
+                        <span class="text-danger">*</span>
+
+                    </label>
+
+                    <input asp-for="Input.FirstName"
+                           class="form-control"
+                           placeholder="Въведи име"
+                           autocomplete="given-name"
+                           minlength="2"
+                           maxlength="50" />
+
+                    <span asp-validation-for="Input.FirstName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label asp-for="Input.LastName"
+                           class="form-label">
+
+                        Фамилия
+                        <span class="text-danger">*</span>
+
+                    </label>
+
+                    <input asp-for="Input.LastName"
+                           class="form-control"
+                           placeholder="Въведи фамилия"
+                           autocomplete="family-name"
+                           minlength="2"
+                           maxlength="50" />
+
+                    <span asp-validation-for="Input.LastName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-12">
+
+                    <label asp-for="Username"
+                           class="form-label">
+
+                        Потребителско име
+
+                    </label>
+
+                    <input asp-for="Username"
+                           class="form-control"
+                           disabled />
+
+                    <div class="form-text">
+
+                        Потребителското име не може
+                        да бъде променено от тази страница.
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-        <div class="col-12">
+        <div class="eh-profile-form-section">
+
+            <div class="eh-form-section-heading">
+
+                <div class="eh-form-step"
+                     aria-hidden="true">
+                    ☎
+                </div>
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        Информация за контакт
+
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+
+                        Допълнителни данни за профила.
+
+                    </p>
+
+                </div>
+
+            </div>
 
             <label asp-for="Input.PhoneNumber"
-                   class="form-label fw-semibold">
+                   class="form-label">
+
+                Телефонен номер
+
             </label>
 
             <input asp-for="Input.PhoneNumber"
                    class="form-control"
-                   placeholder="Въведете телефонен номер"
+                   placeholder="Въведи телефонен номер"
                    autocomplete="tel"
                    type="tel" />
 
@@ -110,21 +273,33 @@
 
         </div>
 
-        <div class="col-12 mt-4">
+        <div class="eh-form-submit-panel">
+
+            <h5 class="mb-2">
+
+                Запазване на информацията
+
+            </h5>
+
+            <p class="text-muted small mb-3">
+
+                Увери се, че въведените данни са правилни.
+
+            </p>
 
             <button id="update-profile-button"
                     type="submit"
                     class="btn btn-primary px-4">
 
-                Запази промените
+                Запази промените ✓
 
             </button>
 
         </div>
 
-    </div>
+    </form>
 
-</form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
