@@ -1,3 +1,6 @@
+using EventHub.Web.Infrastructure.Email;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
 using EventHub.Data.Seeding;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -69,6 +72,56 @@ public class Program
         .AddRoles<IdentityRole>()
         .AddEntityFrameworkStores<ApplicationDbContext>()
         .AddErrorDescriber<BulgarianIdentityErrorDescriber>();
+
+        builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Email"));
+        builder.Services.PostConfigure<EmailSettings>(settings =>
+        {
+            settings.ApiKey = Environment.GetEnvironmentVariable("Resend__ApiKey");
+            if (string.IsNullOrWhiteSpace(settings.ApiKey) && builder.Environment.IsDevelopment())
+            {
+                settings.ApiKey = new ConfigurationBuilder().AddUserSecrets<Program>(optional: true)
+                    .Build()["Resend:ApiKey"];
+            }
+        });
+        builder.Services.AddSingleton<EmailSubmissionLimit>();
+        builder.Services.AddSingleton<IdentityEmailQueue>();
+        builder.Services.AddHostedService(services => services.GetRequiredService<IdentityEmailQueue>());
+        builder.Services.AddHttpClient<ResendEmailSender>(client =>
+        {
+            client.BaseAddress = new Uri("https://api.resend.com/");
+            client.Timeout = TimeSpan.FromSeconds(8);
+            client.MaxResponseContentBufferSize = 64 * 1024;
+        })
+        .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
+        .RemoveAllLoggers();
+        builder.Services.AddTransient<IEmailSender<ApplicationUser>>(services =>
+            services.GetRequiredService<ResendEmailSender>());
+
+        builder.Services.AddRateLimiter(options =>
+        {
+            options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            options.OnRejected = async (context, cancellationToken) =>
+            {
+                context.HttpContext.Response.ContentType = "text/plain; charset=utf-8";
+                await context.HttpContext.Response.WriteAsync(
+                    "Твърде много заявки. Опитайте отново след няколко минути.", cancellationToken);
+            };
+            options.AddPolicy("identity-email", context =>
+            {
+                if (!HttpMethods.IsPost(context.Request.Method))
+                {
+                    return RateLimitPartition.GetNoLimiter("read");
+                }
+
+                var address = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+                return RateLimitPartition.GetFixedWindowLimiter(address, _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 8,
+                    Window = TimeSpan.FromMinutes(5),
+                    QueueLimit = 0
+                });
+            });
+        });
 
         builder.Services.ConfigureApplicationCookie(options =>
         {
@@ -186,6 +239,20 @@ public class Program
 
         app.UseRouting();
 
+        app.Use(async (context, next) =>
+        {
+            if (context.Request.Path.Value is { } path &&
+                (path.Equals("/Identity/Account/ResetPassword", StringComparison.OrdinalIgnoreCase)
+                 || path.Equals("/Identity/Account/ConfirmEmail", StringComparison.OrdinalIgnoreCase)
+                 || path.Equals("/Identity/Account/ConfirmEmailChange", StringComparison.OrdinalIgnoreCase)))
+            {
+                context.Response.Headers["Referrer-Policy"] = "no-referrer";
+            }
+
+            await next(context);
+        });
+
+        app.UseRateLimiter();
         app.UseAuthentication();
         app.UseAuthorization();
 

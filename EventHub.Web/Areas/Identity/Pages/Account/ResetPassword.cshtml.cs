@@ -1,4 +1,4 @@
-﻿
+
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
@@ -16,6 +16,7 @@ using EventHub.Data.Models;
 namespace EventHub.Web.Areas.Identity.Pages.Account
 {
     [AllowAnonymous]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public class ResetPasswordModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -78,24 +79,12 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
                     "Липсва код за възстановяване на паролата.");
             }
 
-            try
+            if (!TryDecodeCode(code, out _))
             {
-                Input = new InputModel
-                {
-                    Code = Encoding.UTF8.GetString(
-                        WebEncoders.Base64UrlDecode(code))
-                };
+                return BadRequest("Връзката за възстановяване на паролата е невалидна.");
             }
-            catch (FormatException)
-            {
-                return BadRequest(
-                    "Линкът за възстановяване на паролата е невалиден.");
-            }
-            catch (ArgumentException)
-            {
-                return BadRequest(
-                    "Линкът за възстановяване на паролата е невалиден.");
-            }
+
+            Input = new InputModel { Code = code };
 
             return Page();
         }
@@ -104,6 +93,12 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
         {
             if (!ModelState.IsValid)
             {
+                return Page();
+            }
+
+            if (!TryDecodeCode(Input.Code, out var decodedCode))
+            {
+                ModelState.AddModelError(string.Empty, "Връзката за възстановяване е невалидна или е изтекла.");
                 return Page();
             }
 
@@ -124,7 +119,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
             var result =
                 await _userManager.ResetPasswordAsync(
                     user,
-                    Input.Code,
+                    decodedCode,
                     Input.Password);
 
             if (result.Succeeded)
@@ -151,6 +146,25 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
             }
 
             return Page();
+        }
+
+        private static bool TryDecodeCode(string code, out string decoded)
+        {
+            decoded = string.Empty;
+            if (code.Length > 4096)
+            {
+                return false;
+            }
+
+            try
+            {
+                decoded = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
+                return decoded.Length != 0;
+            }
+            catch (Exception exception) when (exception is FormatException or ArgumentException)
+            {
+                return false;
+            }
         }
     }
 }

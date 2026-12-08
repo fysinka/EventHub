@@ -4,13 +4,13 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Text.Encodings.Web;
+using EventHub.Web.Infrastructure.Email;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 
 using EventHub.Data.Models;
@@ -19,18 +19,19 @@ using EventHub.Data.Models;
 namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
 {
     [Authorize]
+    [EnableRateLimiting("identity-email")]
     public class EmailModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
 
         private readonly SignInManager<ApplicationUser> _signInManager;
 
-        private readonly IEmailSender _emailSender;
+        private readonly ResendEmailSender _emailSender;
 
         public EmailModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            IEmailSender emailSender)
+            ResendEmailSender emailSender)
         {
             _userManager = userManager;
             _signInManager = signInManager;
@@ -163,8 +164,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
                     userId = userId,
                     email = newEmail,
                     code = code
-                },
-                protocol: Request.Scheme);
+                });
 
             if (string.IsNullOrWhiteSpace(callbackUrl))
             {
@@ -175,16 +175,8 @@ namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
                 return Page();
             }
 
-            await _emailSender.SendEmailAsync(
-                newEmail,
-                "Потвърждение на нов имейл – EventHub",
-                $"За да потвърдите новия си имейл адрес, " +
-                $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>" +
-                $"натиснете тук</a>.");
-
-            StatusMessage =
-                "Заявката за промяна на имейла е обработена. " +
-                "Проверете новата си електронна поща за линк за потвърждение.";
+            var result = await _emailSender.SendAsync(new(newEmail, IdentityEmailKind.ChangeEmail, callbackUrl));
+            StatusMessage = DescribeSubmission(result);
 
             return RedirectToPage();
         }
@@ -238,8 +230,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
                     area = "Identity",
                     userId = userId,
                     code = code
-                },
-                protocol: Request.Scheme);
+                });
 
             if (string.IsNullOrWhiteSpace(callbackUrl))
             {
@@ -249,18 +240,17 @@ namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
                 return RedirectToPage();
             }
 
-            await _emailSender.SendEmailAsync(
-                email,
-                "Потвърждение на имейл – EventHub",
-                $"За да потвърдите имейл адреса си, " +
-                $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>" +
-                $"натиснете тук</a>.");
-
-            StatusMessage =
-                "Заявката за потвърждение е обработена. " +
-                "Проверете електронната си поща.";
+            var result = await _emailSender.SendAsync(new(email, IdentityEmailKind.ConfirmEmail, callbackUrl));
+            StatusMessage = DescribeSubmission(result);
 
             return RedirectToPage();
         }
+        private static string DescribeSubmission(EmailSubmission submission) => submission switch
+        {
+            EmailSubmission.Accepted => "Resend прие заявката за изпращане. Проверете входящата си поща.",
+            EmailSubmission.Limited => "Изчакайте няколко минути, преди да подадете нова заявка.",
+            EmailSubmission.Suppressed => "Изпращането до този адрес е ограничено.",
+            _ => "Грешка. Услугата за изпращане на имейли в момента не е достъпна."
+        };
     }
 }

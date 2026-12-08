@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.WebUtilities;
 namespace EventHub.Web.Areas.Identity.Pages.Account;
 
 [AllowAnonymous]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class ConfirmEmailChangeModel : PageModel
 {
     [TempData]

@@ -11,7 +11,8 @@ using Microsoft.Extensions.Hosting;
 
 namespace EventHub.Tests.Infrastructure;
 
-public sealed class ErrorTestApplication(string connectionString, string? environment = null)
+public sealed class ErrorTestApplication(string connectionString, string? environment = null,
+    Action<IServiceCollection>? configureServices = null)
     : WebApplicationFactory<Program>
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -32,6 +33,7 @@ public sealed class ErrorTestApplication(string connectionString, string? enviro
             services.RemoveAll<ApplicationDbContext>();
             services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
             services.AddControllers().AddApplicationPart(typeof(ErrorTestController).Assembly);
+            configureServices?.Invoke(services);
         });
     }
 

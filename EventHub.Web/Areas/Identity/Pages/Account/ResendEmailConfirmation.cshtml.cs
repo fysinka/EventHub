@@ -3,17 +3,19 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Text.Encodings.Web;
+using EventHub.Web.Infrastructure.Email;
 using EventHub.Data.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 
 namespace EventHub.Web.Areas.Identity.Pages.Account;
 
 [AllowAnonymous]
+[EnableRateLimiting("identity-email")]
 public class ResendEmailConfirmationModel : PageModel
 {
     [BindProperty]
@@ -29,12 +31,14 @@ public class ResendEmailConfirmationModel : PageModel
     }
 
     private readonly UserManager<ApplicationUser> _userManager;
-    private readonly Microsoft.AspNetCore.Identity.UI.Services.IEmailSender _emailSender;
+    private readonly IdentityEmailQueue _emailQueue;
+    private readonly ResendEmailSender _emailSender;
 
-    public ResendEmailConfirmationModel(UserManager<ApplicationUser> userManager, Microsoft.AspNetCore.Identity.UI.Services.IEmailSender emailSender)
+    public ResendEmailConfirmationModel(UserManager<ApplicationUser> userManager, ResendEmailSender emailSender, IdentityEmailQueue emailQueue)
     {
         _userManager = userManager;
         _emailSender = emailSender;
+        _emailQueue = emailQueue;
     }
 
     public void OnGet()
@@ -50,10 +54,18 @@ public class ResendEmailConfirmationModel : PageModel
             return Page();
         }
 
-        var user = await _userManager.FindByEmailAsync(Input.Email);
-        if (user == null)
+        if (!_emailSender.Available)
         {
-            StatusMessage = "Ако има профил с този адрес и е необходима проверка, ще получите инструкции по имейл.";
+            StatusMessage = "Изпращането на имейли в момента не е достъпно.";
+            return Page();
+        }
+
+        const string acknowledgement = "Ако адресът е свързан с непотвърден профил, може да получите инструкции за потвърждение.";
+        var email = Input.Email.Trim();
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user == null || await _userManager.IsEmailConfirmedAsync(user))
+        {
+            StatusMessage = acknowledgement;
             return Page();
         }
 
@@ -63,15 +75,10 @@ public class ResendEmailConfirmationModel : PageModel
         var callbackUrl = Url.Page(
             "/Account/ConfirmEmail",
             pageHandler: null,
-            values: new { userId = userId, code = code },
-            protocol: Request.Scheme)!;
-        if (callbackUrl is not null)
-        {
-            await _emailSender.SendEmailAsync(Input.Email, "Потвърждение на имейл – EventHub",
-                $"За да потвърдите имейл адреса си, <a href=\"{HtmlEncoder.Default.Encode(callbackUrl)}\">отворете тази връзка</a>.");
-        }
+            values: new { userId = userId, code = code })!;
+        _emailQueue.Enqueue(new(email, IdentityEmailKind.ConfirmEmail, callbackUrl));
 
-        StatusMessage = "Ако има профил с този адрес и е необходима проверка, ще получите инструкции по имейл.";
+        StatusMessage = acknowledgement;
         return Page();
     }
 }

@@ -1,14 +1,14 @@
-﻿
+
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Text.Encodings.Web;
+using EventHub.Web.Infrastructure.Email;
 
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,19 +22,20 @@ using static EventHub.Common.Constants
 namespace EventHub.Web.Areas.Identity.Pages.Account
 {
     [AllowAnonymous]
+    [EnableRateLimiting("identity-email")]
     public class RegisterModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ILogger<RegisterModel> _logger;
-        private readonly IEmailSender _emailSender;
+        private readonly ResendEmailSender _emailSender;
         private readonly ApplicationDbContext _dbContext;
 
         public RegisterModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender,
+            ResendEmailSender emailSender,
             ApplicationDbContext dbContext)
         {
             _userManager = userManager;
@@ -203,8 +204,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
             _logger.LogInformation(
                 "A new EventHub user account was created.");
 
-            // Email confirmation, when enabled.
-            if (_userManager.Options.SignIn.RequireConfirmedAccount)
+            if (_emailSender.Available)
             {
                 var userId = await _userManager
                     .GetUserIdAsync(user);
@@ -224,17 +224,13 @@ namespace EventHub.Web.Areas.Identity.Pages.Account
                         userId,
                         code,
                         returnUrl = ReturnUrl
-                    },
-                    protocol: Request.Scheme);
+                    });
 
-                await _emailSender.SendEmailAsync(
-                    Input.Email,
-                    "Потвърдете своя имейл адрес – EventHub",
-                    "Благодарим ви, че се регистрирахте в EventHub! " +
-                    "За да потвърдите своя профил, " +
-                    $"<a href='{HtmlEncoder.Default.Encode(callbackUrl!)}'>" +
-                    "натиснете тук</a>.");
+                await _emailSender.SendAsync(new(Input.Email.Trim(), IdentityEmailKind.ConfirmEmail, callbackUrl));
+            }
 
+            if (_userManager.Options.SignIn.RequireConfirmedAccount)
+            {
                 return RedirectToPage(
                     "RegisterConfirmation",
                     new

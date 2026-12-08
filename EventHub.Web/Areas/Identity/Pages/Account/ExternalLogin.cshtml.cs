@@ -4,7 +4,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using System.Text;
-using System.Text.Encodings.Web;
+using EventHub.Web.Infrastructure.Email;
 using EventHub.Data.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -41,7 +41,7 @@ public class ExternalLoginModel : PageModel
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IUserStore<ApplicationUser> _userStore;
     private readonly IUserEmailStore<ApplicationUser> _emailStore;
-    private readonly Microsoft.AspNetCore.Identity.UI.Services.IEmailSender _emailSender;
+    private readonly ResendEmailSender _emailSender;
     private readonly ILogger<ExternalLoginModel> _logger;
 
     public ExternalLoginModel(
@@ -49,7 +49,7 @@ public class ExternalLoginModel : PageModel
         UserManager<ApplicationUser> userManager,
         IUserStore<ApplicationUser> userStore,
         ILogger<ExternalLoginModel> logger,
-        Microsoft.AspNetCore.Identity.UI.Services.IEmailSender emailSender)
+        ResendEmailSender emailSender)
     {
         _signInManager = signInManager;
         _userManager = userManager;
@@ -149,14 +149,9 @@ public class ExternalLoginModel : PageModel
                     var callbackUrl = Url.Page(
                         "/Account/ConfirmEmail",
                         pageHandler: null,
-                        values: new { area = "Identity", userId = userId, code = code },
-                        protocol: Request.Scheme)!;
+                        values: new { area = "Identity", userId = userId, code = code })!;
 
-                    if (callbackUrl is not null)
-                    {
-                        await _emailSender.SendEmailAsync(Input.Email, "Потвърждение на имейл – EventHub",
-                            $"За да потвърдите имейл адреса си, <a href=\"{HtmlEncoder.Default.Encode(callbackUrl)}\">отворете тази връзка</a>.");
-                    }
+                    await _emailSender.SendAsync(new(Input.Email, IdentityEmailKind.ConfirmEmail, callbackUrl));
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
