@@ -1,4 +1,4 @@
-﻿
+
 using System.Data;
 
 using Microsoft.EntityFrameworkCore;
@@ -146,11 +146,7 @@ namespace EventHub.Services.Implementations
                     return AdminResult.AlreadyExists;
                 }
 
-                bool locationChanged =
-                    venue.Address != model.Address ||
-                    venue.City != model.City;
-
-                if (locationChanged)
+                if (HasVenueLocationChanged(venue, model))
                 {
                     bool isInUse =
                         await dbContext.Events
@@ -280,5 +276,8 @@ namespace EventHub.Services.Implementations
             model.City = model.City?.Trim()
                 ?? string.Empty;
         }
+
+        internal static bool HasVenueLocationChanged(Venue venue, AdminVenueFormViewModel model) =>
+            venue.Address != model.Address || venue.City != model.City;
     }
 }

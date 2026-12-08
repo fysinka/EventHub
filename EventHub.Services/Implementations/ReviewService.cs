@@ -1,4 +1,4 @@
-﻿
+
 using System.Data;
 using System.ComponentModel.DataAnnotations;
 
@@ -60,15 +60,7 @@ namespace EventHub.Services.Implementations
                     return ReviewResult.AlreadyReviewed;
                 }
 
-                Review review = new Review
-                {
-                    EventId = eventId,
-                    UserId = userId,
-                    Rating = model.Rating,
-                    Comment = model.Comment.Trim(),
-                    CreatedOn = DateTime.UtcNow,
-                    ModifiedOn = null
-                };
+                var review = CreateReview(eventId, userId, model, DateTime.UtcNow);
 
                 await dbContext.Reviews.AddAsync(review);
 
@@ -128,9 +120,7 @@ namespace EventHub.Services.Implementations
                     return eligibility;
                 }
 
-                review.Rating = model.Rating;
-                review.Comment = model.Comment.Trim();
-                review.ModifiedOn = DateTime.UtcNow;
+                ApplyEdit(review, model, DateTime.UtcNow);
 
                 await dbContext.SaveChangesAsync();
 
@@ -263,29 +253,10 @@ namespace EventHub.Services.Implementations
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.Id == eventId);
 
-            if (existingEvent == null)
+            var eligibility = CheckEventForReview(existingEvent, userId, DateTime.UtcNow);
+            if (eligibility != ReviewResult.Success)
             {
-                return ReviewResult.EventNotFound;
-            }
-
-            if (existingEvent.IsCancelled)
-            {
-                return ReviewResult.EventCancelled;
-            }
-
-            if (!existingEvent.IsApproved)
-            {
-                return ReviewResult.EventNotApproved;
-            }
-
-            if (existingEvent.EndDate > DateTime.UtcNow)
-            {
-                return ReviewResult.EventNotEnded;
-            }
-
-            if (existingEvent.OrganizerId == userId)
-            {
-                return ReviewResult.CannotReviewOwnEvent;
+                return eligibility;
             }
 
             bool hasReservation =
@@ -350,6 +321,57 @@ namespace EventHub.Services.Implementations
                    errorNumber == 1222 ||
                    errorNumber == 2601 ||
                    errorNumber == 2627;
+        }
+
+        internal static ReviewResult CheckEventForReview(Event? existingEvent, string userId, DateTime now)
+        {
+            if (existingEvent == null)
+            {
+                return ReviewResult.EventNotFound;
+            }
+
+            if (existingEvent.IsCancelled)
+            {
+                return ReviewResult.EventCancelled;
+            }
+
+            if (!existingEvent.IsApproved)
+            {
+                return ReviewResult.EventNotApproved;
+            }
+
+            if (existingEvent.EndDate > now)
+            {
+                return ReviewResult.EventNotEnded;
+            }
+
+            if (existingEvent.OrganizerId == userId)
+            {
+                return ReviewResult.CannotReviewOwnEvent;
+            }
+
+            return ReviewResult.Success;
+        }
+
+        internal static Review CreateReview(
+            int eventId, string userId, ReviewFormViewModel model, DateTime now)
+        {
+            return new Review
+            {
+                EventId = eventId,
+                UserId = userId,
+                Rating = model.Rating,
+                Comment = model.Comment.Trim(),
+                CreatedOn = now,
+                ModifiedOn = null
+            };
+        }
+
+        internal static void ApplyEdit(Review review, ReviewFormViewModel model, DateTime now)
+        {
+            review.Rating = model.Rating;
+            review.Comment = model.Comment.Trim();
+            review.ModifiedOn = now;
         }
     }
 }

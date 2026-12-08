@@ -1,4 +1,4 @@
-﻿
+
 using System.Data;
 
 using Microsoft.AspNetCore.Identity;
@@ -153,31 +153,11 @@ namespace EventHub.Services.Implementations
                         .FirstOrDefaultAsync(e =>
                             e.Id == eventId);
 
-                if (existingEvent == null)
+                var result = ApproveEvent(existingEvent, DateTime.UtcNow);
+                if (result != AdminResult.Success)
                 {
-                    return AdminResult.EventNotFound;
+                    return result;
                 }
-
-                if (existingEvent.IsCancelled)
-                {
-                    return AdminResult
-                        .EventAlreadyCancelled;
-                }
-
-                if (existingEvent.StartDate <=
-                    DateTime.UtcNow)
-                {
-                    return AdminResult
-                        .EventAlreadyStarted;
-                }
-
-                if (existingEvent.IsApproved)
-                {
-                    return AdminResult
-                        .EventAlreadyApproved;
-                }
-
-                existingEvent.IsApproved = true;
 
                 await dbContext.SaveChangesAsync();
 
@@ -220,26 +200,14 @@ namespace EventHub.Services.Implementations
                         .FirstOrDefaultAsync(e =>
                             e.Id == eventId);
 
-                if (existingEvent == null)
-                {
-                    return AdminResult.EventNotFound;
-                }
-
-                if (existingEvent.IsCancelled)
-                {
-                    return AdminResult
-                        .EventAlreadyCancelled;
-                }
-
                 DateTime now = DateTime.UtcNow;
-
-                if (existingEvent.StartDate <= now)
+                var result = CheckEventIsOpen(existingEvent, now);
+                if (result != AdminResult.Success)
                 {
-                    return AdminResult
-                        .EventAlreadyStarted;
+                    return result;
                 }
 
-                existingEvent.IsCancelled = true;
+                existingEvent!.IsCancelled = true;
 
                 await dbContext.Reservations
                     .Where(r =>
@@ -358,6 +326,47 @@ namespace EventHub.Services.Implementations
                    errorNumber == 1222 ||
                    errorNumber == 2601 ||
                    errorNumber == 2627;
+        }
+
+        internal static AdminResult CheckEventIsOpen(Event? existingEvent, DateTime now)
+        {
+            if (existingEvent == null)
+            {
+                return AdminResult.EventNotFound;
+            }
+
+            if (existingEvent.IsCancelled)
+            {
+                return AdminResult
+                    .EventAlreadyCancelled;
+            }
+
+            if (existingEvent.StartDate <= now)
+            {
+                return AdminResult
+                    .EventAlreadyStarted;
+            }
+
+            return AdminResult.Success;
+        }
+
+        internal static AdminResult ApproveEvent(Event? existingEvent, DateTime now)
+        {
+            var result = CheckEventIsOpen(existingEvent, now);
+            if (result != AdminResult.Success)
+            {
+                return result;
+            }
+
+            if (existingEvent!.IsApproved)
+            {
+                return AdminResult
+                    .EventAlreadyApproved;
+            }
+
+            existingEvent!.IsApproved = true;
+
+            return AdminResult.Success;
         }
     }
 }

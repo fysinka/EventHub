@@ -1,4 +1,4 @@
-﻿
+
 using System.Data;
 
 using Microsoft.AspNetCore.Identity;
@@ -88,59 +88,16 @@ namespace EventHub.Services.Implementations
                 ApplicationUser? user =
                     await userManager.FindByIdAsync(userId);
 
-                if (user == null)
+                var eligibility = await CheckOrganizerRoleChangeAsync(user, grant: true);
+                if (eligibility != AdminResult.Success)
                 {
-                    return AdminResult.UserNotFound;
+                    return eligibility;
                 }
 
-                if (await userManager.IsInRoleAsync(
-                        user,
-                        RoleConstants.Administrator))
+                var result = await ApplyOrganizerRoleChangeAsync(user!, grant: true);
+                if (result != AdminResult.Success)
                 {
-                    return AdminResult
-                        .CannotModifyAdministrator;
-                }
-
-                if (await userManager.IsInRoleAsync(
-                        user,
-                        RoleConstants.Organizer))
-                {
-                    return AdminResult.AlreadyOrganizer;
-                }
-
-                if (!await userManager.IsInRoleAsync(
-                        user,
-                        RoleConstants.User))
-                {
-                    IdentityResult userRoleResult =
-                        await userManager.AddToRoleAsync(
-                            user,
-                            RoleConstants.User);
-
-                    if (!userRoleResult.Succeeded)
-                    {
-                        return AdminResult
-                            .RoleOperationFailed;
-                    }
-                }
-
-                IdentityResult result =
-                    await userManager.AddToRoleAsync(
-                        user,
-                        RoleConstants.Organizer);
-
-                if (!result.Succeeded)
-                {
-                    return AdminResult.RoleOperationFailed;
-                }
-
-                IdentityResult securityResult =
-                    await userManager
-                        .UpdateSecurityStampAsync(user);
-
-                if (!securityResult.Succeeded)
-                {
-                    return AdminResult.RoleOperationFailed;
+                    return result;
                 }
 
                 await transaction.CommitAsync();
@@ -191,24 +148,10 @@ namespace EventHub.Services.Implementations
                 ApplicationUser? user =
                     await userManager.FindByIdAsync(userId);
 
-                if (user == null)
+                var eligibility = await CheckOrganizerRoleChangeAsync(user, grant: false);
+                if (eligibility != AdminResult.Success)
                 {
-                    return AdminResult.UserNotFound;
-                }
-
-                if (await userManager.IsInRoleAsync(
-                        user,
-                        RoleConstants.Administrator))
-                {
-                    return AdminResult
-                        .CannotModifyAdministrator;
-                }
-
-                if (!await userManager.IsInRoleAsync(
-                        user,
-                        RoleConstants.Organizer))
-                {
-                    return AdminResult.NotOrganizer;
+                    return eligibility;
                 }
 
                 DateTime now = DateTime.UtcNow;
@@ -226,39 +169,10 @@ namespace EventHub.Services.Implementations
                         .OrganizerHasUpcomingEvents;
                 }
 
-                if (!await userManager.IsInRoleAsync(
-                        user,
-                        RoleConstants.User))
+                var result = await ApplyOrganizerRoleChangeAsync(user!, grant: false);
+                if (result != AdminResult.Success)
                 {
-                    IdentityResult userRoleResult =
-                        await userManager.AddToRoleAsync(
-                            user,
-                            RoleConstants.User);
-
-                    if (!userRoleResult.Succeeded)
-                    {
-                        return AdminResult
-                            .RoleOperationFailed;
-                    }
-                }
-
-                IdentityResult result =
-                    await userManager.RemoveFromRoleAsync(
-                        user,
-                        RoleConstants.Organizer);
-
-                if (!result.Succeeded)
-                {
-                    return AdminResult.RoleOperationFailed;
-                }
-
-                IdentityResult securityResult =
-                    await userManager
-                        .UpdateSecurityStampAsync(user);
-
-                if (!securityResult.Succeeded)
-                {
-                    return AdminResult.RoleOperationFailed;
+                    return result;
                 }
 
                 await transaction.CommitAsync();
@@ -336,6 +250,56 @@ namespace EventHub.Services.Implementations
                         select role.Name ?? string.Empty
                     ).ToList()
                 });
+        }
+
+        internal async Task<AdminResult> CheckOrganizerRoleChangeAsync(ApplicationUser? user, bool grant)
+        {
+            if (user == null)
+            {
+                return AdminResult.UserNotFound;
+            }
+
+            if (await userManager.IsInRoleAsync(user, RoleConstants.Administrator))
+            {
+                return AdminResult.CannotModifyAdministrator;
+            }
+
+            bool isOrganizer = await userManager.IsInRoleAsync(user, RoleConstants.Organizer);
+            if (grant && isOrganizer)
+            {
+                return AdminResult.AlreadyOrganizer;
+            }
+
+            if (!grant && !isOrganizer)
+            {
+                return AdminResult.NotOrganizer;
+            }
+
+            return AdminResult.Success;
+        }
+
+        // Called within the caller's transaction so a partial role change is rolled back.
+        internal async Task<AdminResult> ApplyOrganizerRoleChangeAsync(ApplicationUser user, bool grant)
+        {
+            if (!await userManager.IsInRoleAsync(user, RoleConstants.User))
+            {
+                var baseRole = await userManager.AddToRoleAsync(user, RoleConstants.User);
+                if (!baseRole.Succeeded)
+                {
+                    return AdminResult.RoleOperationFailed;
+                }
+            }
+
+            var change = grant
+                ? await userManager.AddToRoleAsync(user, RoleConstants.Organizer)
+                : await userManager.RemoveFromRoleAsync(user, RoleConstants.Organizer);
+            if (!change.Succeeded)
+            {
+                return AdminResult.RoleOperationFailed;
+            }
+
+            var securityStamp = await userManager.UpdateSecurityStampAsync(user);
+            return securityStamp.Succeeded ? AdminResult.Success : AdminResult.RoleOperationFailed;
         }
     }
 }

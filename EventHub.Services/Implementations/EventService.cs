@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.EntityFrameworkCore;
 
 using EventHub.Data;
@@ -293,42 +293,9 @@ namespace EventHub.Services.Implementations
             DateTime endDate = ConvertEventDateToUtc(
                 model.EndDate!.Value);
 
-            // Validate dates
-            if (startDate <= DateTime.UtcNow)
-            {
-                throw new InvalidOperationException(
-                    "The event must start in the future.");
-            }
+            ValidateSchedule(startDate, endDate, DateTime.UtcNow);
 
-            if (endDate <= startDate)
-            {
-                throw new InvalidOperationException(
-                    "The end date must be after the start date.");
-            }
-
-            // Create entity
-            Event newEvent = new Event
-            {
-                Title = model.Title.Trim(),
-                Description = model.Description.Trim(),
-
-                ImageUrl = string.IsNullOrWhiteSpace(model.ImageUrl)
-                    ? null
-                    : model.ImageUrl.Trim(),
-
-                StartDate = startDate,
-                EndDate = endDate,
-
-                Capacity = model.Capacity,
-                CategoryId = model.CategoryId,
-                VenueId = model.VenueId,
-
-                OrganizerId = organizerId,
-
-                CreatedOn = DateTime.UtcNow,
-                IsApproved = false,
-                IsCancelled = false
-            };
+            var newEvent = CreatePendingEvent(model, organizerId, startDate, endDate, DateTime.UtcNow);
 
             await dbContext.Events.AddAsync(newEvent);
 
@@ -337,7 +304,7 @@ namespace EventHub.Services.Implementations
             return newEvent.Id;
         }
 
-        private static DateTime ConvertEventDateToUtc(
+        internal static DateTime ConvertEventDateToUtc(
             DateTime date)
         {
             if (date.Kind == DateTimeKind.Utc)
@@ -433,7 +400,7 @@ namespace EventHub.Services.Implementations
             return model;
         }
 
-        private static DateTime ConvertUtcToEventDate(
+        internal static DateTime ConvertUtcToEventDate(
             DateTime date)
         {
             TimeZoneInfo eventTimeZone =
@@ -467,17 +434,7 @@ namespace EventHub.Services.Implementations
 
             DateTime now = DateTime.UtcNow;
 
-            if (startDate <= now)
-            {
-                throw new InvalidOperationException(
-                    "The event must start in the future.");
-            }
-
-            if (endDate <= startDate)
-            {
-                throw new InvalidOperationException(
-                    "The end date must be after the start date.");
-            }
+            ValidateSchedule(startDate, endDate, now);
 
             await using var transaction =
                 await dbContext.Database.BeginTransactionAsync(
@@ -518,36 +475,7 @@ namespace EventHub.Services.Implementations
                     r.EventId == eventId &&
                     !r.IsCancelled);
 
-            if (model.Capacity < reservedSeats)
-            {
-                throw new InvalidOperationException(
-                    "Capacity cannot be lower than the number of active reservations.");
-            }
-
-            if (reservedSeats > 0 &&
-                (existingEvent.StartDate != startDate ||
-                 existingEvent.EndDate != endDate ||
-                 existingEvent.VenueId != model.VenueId))
-            {
-                throw new InvalidOperationException(
-                    "The date or venue cannot be changed while active reservations exist.");
-            }
-
-            existingEvent.Title = model.Title.Trim();
-            existingEvent.Description = model.Description.Trim();
-
-            existingEvent.ImageUrl =
-                string.IsNullOrWhiteSpace(model.ImageUrl)
-                    ? null
-                    : model.ImageUrl.Trim();
-
-            existingEvent.StartDate = startDate;
-            existingEvent.EndDate = endDate;
-            existingEvent.Capacity = model.Capacity;
-            existingEvent.CategoryId = model.CategoryId;
-            existingEvent.VenueId = model.VenueId;
-
-            existingEvent.IsApproved = false;
+            ApplyEdit(existingEvent, model, startDate, endDate, reservedSeats);
 
             await dbContext.SaveChangesAsync();
 
@@ -644,5 +572,82 @@ namespace EventHub.Services.Implementations
                 .ToListAsync();
         }
 
+
+        internal static void ValidateSchedule(DateTime startDate, DateTime endDate, DateTime now)
+        {
+            if (startDate <= now)
+            {
+                throw new InvalidOperationException(
+                    "The event must start in the future.");
+            }
+
+            if (endDate <= startDate)
+            {
+                throw new InvalidOperationException(
+                    "The end date must be after the start date.");
+            }
+        }
+
+        internal static Event CreatePendingEvent(
+            EventFormViewModel model, string organizerId, DateTime startDate, DateTime endDate, DateTime now)
+        {
+            return new Event
+            {
+                Title = model.Title.Trim(),
+                Description = model.Description.Trim(),
+
+                ImageUrl = string.IsNullOrWhiteSpace(model.ImageUrl)
+                    ? null
+                    : model.ImageUrl.Trim(),
+
+                StartDate = startDate,
+                EndDate = endDate,
+
+                Capacity = model.Capacity,
+                CategoryId = model.CategoryId,
+                VenueId = model.VenueId,
+
+                OrganizerId = organizerId,
+
+                CreatedOn = now,
+                IsApproved = false,
+                IsCancelled = false
+            };
+        }
+
+        internal static void ApplyEdit(
+            Event existingEvent, EventFormViewModel model, DateTime startDate, DateTime endDate, int reservedSeats)
+        {
+            if (model.Capacity < reservedSeats)
+            {
+                throw new InvalidOperationException(
+                    "Capacity cannot be lower than the number of active reservations.");
+            }
+
+            if (reservedSeats > 0 &&
+                (existingEvent.StartDate != startDate ||
+                 existingEvent.EndDate != endDate ||
+                 existingEvent.VenueId != model.VenueId))
+            {
+                throw new InvalidOperationException(
+                    "The date or venue cannot be changed while active reservations exist.");
+            }
+
+            existingEvent.Title = model.Title.Trim();
+            existingEvent.Description = model.Description.Trim();
+
+            existingEvent.ImageUrl =
+                string.IsNullOrWhiteSpace(model.ImageUrl)
+                    ? null
+                    : model.ImageUrl.Trim();
+
+            existingEvent.StartDate = startDate;
+            existingEvent.EndDate = endDate;
+            existingEvent.Capacity = model.Capacity;
+            existingEvent.CategoryId = model.CategoryId;
+            existingEvent.VenueId = model.VenueId;
+
+            existingEvent.IsApproved = false;
+        }
     }
 }

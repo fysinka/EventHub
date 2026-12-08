@@ -1,4 +1,4 @@
-﻿
+
 using System.Data;
 
 using Microsoft.EntityFrameworkCore;
@@ -49,24 +49,10 @@ namespace EventHub.Services.Implementations
                     .AsNoTracking()
                     .FirstOrDefaultAsync(e => e.Id == eventId);
 
-                if (existingEvent == null)
+                var eligibility = CheckEventForFavorite(existingEvent, DateTime.UtcNow);
+                if (eligibility != FavoriteResult.Success)
                 {
-                    return FavoriteResult.EventNotFound;
-                }
-
-                if (existingEvent.IsCancelled)
-                {
-                    return FavoriteResult.EventCancelled;
-                }
-
-                if (!existingEvent.IsApproved)
-                {
-                    return FavoriteResult.EventNotApproved;
-                }
-
-                if (existingEvent.StartDate <= DateTime.UtcNow)
-                {
-                    return FavoriteResult.EventAlreadyStarted;
+                    return eligibility;
                 }
 
                 bool alreadyFavorite =
@@ -80,12 +66,7 @@ namespace EventHub.Services.Implementations
                     return FavoriteResult.AlreadyFavorite;
                 }
 
-                FavoriteEvent favorite = new FavoriteEvent
-                {
-                    EventId = eventId,
-                    UserId = userId,
-                    AddedOn = DateTime.UtcNow
-                };
+                var favorite = CreateFavorite(eventId, userId, DateTime.UtcNow);
 
                 await dbContext.FavoriteEvents
                     .AddAsync(favorite);
@@ -217,6 +198,41 @@ namespace EventHub.Services.Implementations
                    errorNumber == 1222 ||
                    errorNumber == 2601 ||
                    errorNumber == 2627;
+        }
+
+        internal static FavoriteResult CheckEventForFavorite(Event? existingEvent, DateTime now)
+        {
+            if (existingEvent == null)
+            {
+                return FavoriteResult.EventNotFound;
+            }
+
+            if (existingEvent.IsCancelled)
+            {
+                return FavoriteResult.EventCancelled;
+            }
+
+            if (!existingEvent.IsApproved)
+            {
+                return FavoriteResult.EventNotApproved;
+            }
+
+            if (existingEvent.StartDate <= now)
+            {
+                return FavoriteResult.EventAlreadyStarted;
+            }
+
+            return FavoriteResult.Success;
+        }
+
+        internal static FavoriteEvent CreateFavorite(int eventId, string userId, DateTime now)
+        {
+            return new FavoriteEvent
+            {
+                EventId = eventId,
+                UserId = userId,
+                AddedOn = now
+            };
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿
+
 using System.Data;
 
 using Microsoft.EntityFrameworkCore;
@@ -50,29 +50,10 @@ namespace EventHub.Services.Implementations
                     .AsNoTracking()
                     .FirstOrDefaultAsync(e => e.Id == eventId);
 
-                if (existingEvent == null)
+                var eligibility = CheckEventForReservation(existingEvent, userId, DateTime.UtcNow);
+                if (eligibility != ReservationResult.Success)
                 {
-                    return ReservationResult.EventNotFound;
-                }
-
-                if (existingEvent.IsCancelled)
-                {
-                    return ReservationResult.EventCancelled;
-                }
-
-                if (!existingEvent.IsApproved)
-                {
-                    return ReservationResult.EventNotApproved;
-                }
-
-                if (existingEvent.StartDate <= DateTime.UtcNow)
-                {
-                    return ReservationResult.EventAlreadyStarted;
-                }
-
-                if (existingEvent.OrganizerId == userId)
-                {
-                    return ReservationResult.CannotReserveOwnEvent;
+                    return eligibility;
                 }
 
                 bool alreadyReserved =
@@ -93,19 +74,12 @@ namespace EventHub.Services.Implementations
                             r.EventId == eventId &&
                             !r.IsCancelled);
 
-                if (reservedSeats >= existingEvent.Capacity)
+                if (!HasCapacity(reservedSeats, existingEvent!.Capacity))
                 {
                     return ReservationResult.NoAvailableSeats;
                 }
 
-                reservation = new Reservation
-                {
-                    UserId = userId,
-                    EventId = eventId,
-                    ReservedOn = DateTime.UtcNow,
-                    IsCancelled = false,
-                    CancelledOn = null
-                };
+                reservation = CreateReservation(eventId, userId, DateTime.UtcNow);
 
                 await dbContext.Reservations
                     .AddAsync(reservation);
@@ -146,30 +120,11 @@ namespace EventHub.Services.Implementations
                             r.Id == reservationId &&
                             r.UserId == userId);
 
-                if (reservation == null)
+                var eligibility = CancelReservation(reservation, DateTime.UtcNow);
+                if (eligibility != ReservationResult.Success)
                 {
-                    return ReservationResult.ReservationNotFound;
+                    return eligibility;
                 }
-
-                if (reservation.IsCancelled)
-                {
-                    return ReservationResult
-                        .ReservationAlreadyCancelled;
-                }
-
-                if (reservation.Event.IsCancelled)
-                {
-                    return ReservationResult.EventCancelled;
-                }
-
-                if (reservation.Event.StartDate <= DateTime.UtcNow)
-                {
-                    return ReservationResult
-                        .CannotCancelReservation;
-                }
-
-                reservation.IsCancelled = true;
-                reservation.CancelledOn = DateTime.UtcNow;
 
                 await dbContext.SaveChangesAsync();
 
@@ -269,6 +224,79 @@ namespace EventHub.Services.Implementations
             }
 
             return false;
+        }
+
+        internal static ReservationResult CheckEventForReservation(Event? existingEvent, string userId, DateTime now)
+        {
+            if (existingEvent == null)
+            {
+                return ReservationResult.EventNotFound;
+            }
+
+            if (existingEvent.IsCancelled)
+            {
+                return ReservationResult.EventCancelled;
+            }
+
+            if (!existingEvent.IsApproved)
+            {
+                return ReservationResult.EventNotApproved;
+            }
+
+            if (existingEvent.StartDate <= now)
+            {
+                return ReservationResult.EventAlreadyStarted;
+            }
+
+            if (existingEvent.OrganizerId == userId)
+            {
+                return ReservationResult.CannotReserveOwnEvent;
+            }
+
+            return ReservationResult.Success;
+        }
+
+        internal static bool HasCapacity(int reservedSeats, int capacity) => reservedSeats < capacity;
+
+        internal static Reservation CreateReservation(int eventId, string userId, DateTime now)
+        {
+            return new Reservation
+            {
+                UserId = userId,
+                EventId = eventId,
+                ReservedOn = now,
+                IsCancelled = false,
+                CancelledOn = null
+            };
+        }
+
+        internal static ReservationResult CancelReservation(Reservation? reservation, DateTime now)
+        {
+            if (reservation == null)
+            {
+                return ReservationResult.ReservationNotFound;
+            }
+
+            if (reservation.IsCancelled)
+            {
+                return ReservationResult
+                    .ReservationAlreadyCancelled;
+            }
+
+            if (reservation.Event.IsCancelled)
+            {
+                return ReservationResult.EventCancelled;
+            }
+
+            if (reservation.Event.StartDate <= now)
+            {
+                return ReservationResult
+                    .CannotCancelReservation;
+            }
+
+            reservation.IsCancelled = true;
+            reservation.CancelledOn = now;
+            return ReservationResult.Success;
         }
     }
 }
