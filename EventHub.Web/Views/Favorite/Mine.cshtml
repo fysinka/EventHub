@@ -1,4 +1,4 @@
-﻿@using EventHub.Web.ViewModels.Favorite
+@using EventHub.Web.ViewModels.Favorite
 
 @model IEnumerable<FavoriteViewModel>
 
@@ -38,24 +38,11 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-
-                Моята активност
-
-            </div>
-
             <h1 class="mb-3">
 
                 Любими събития
 
             </h1>
-
-            <p class="mb-0">
-
-                Запази това, което те вълнува,
-                и не пропускай следващото си преживяване.
-
-            </p>
 
         </div>
 
@@ -105,7 +92,7 @@
                 <div class="eh-category-icon eh-tone-indigo"
                      aria-hidden="true">
 
-                    📅
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
 
                 </div>
 
@@ -191,7 +178,7 @@
            asp-action="All"
            class="btn btn-primary">
 
-            Открий още събития →
+            Открий още събития
 
         </a>
 
@@ -334,7 +321,7 @@
 
                             <div class="eh-event-info mb-2">
 
-                                <span aria-hidden="true">📅</span>
+                                <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg></span>
 
                                 <span>
 
@@ -347,7 +334,7 @@
 
                             <div class="eh-event-info mb-3">
 
-                                <span aria-hidden="true">📍</span>
+                                <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg></span>
 
                                 <span>
 
@@ -425,7 +412,7 @@
                                    asp-route-id="@item.Id"
                                    class="btn btn-primary w-100 mb-2">
 
-                                    Виж детайли →
+                                    Виж детайли
 
                                 </a>
 

@@ -1,4 +1,4 @@
-﻿@using EventHub.Web.ViewModels.Reservation
+@using EventHub.Web.ViewModels.Reservation
 
 @model IEnumerable<ReservationViewModel>
 
@@ -44,24 +44,11 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-
-                Моята активност
-
-            </div>
-
             <h1 class="mb-3">
 
                 Моите резервации
 
             </h1>
-
-            <p class="mb-0">
-
-                Управлявай своите резервации и
-                планирай следващите си преживявания.
-
-            </p>
 
         </div>
 
@@ -80,7 +67,7 @@
                 <div class="eh-category-icon eh-tone-indigo"
                      aria-hidden="true">
 
-                    🎟
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#ticket" /></svg>
 
                 </div>
 
@@ -142,7 +129,7 @@
                 <div class="eh-category-icon eh-tone-blue"
                      aria-hidden="true">
 
-                    🏁
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#check" /></svg>
 
                 </div>
 
@@ -230,7 +217,7 @@
            asp-action="All"
            class="btn btn-primary">
 
-            Открий събития →
+            Открий събития
 
         </a>
 
@@ -243,7 +230,7 @@
             <div class="eh-empty-icon mb-3"
                  aria-hidden="true">
 
-                🎟
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#ticket" /></svg>
 
             </div>
 
@@ -327,7 +314,7 @@
                         <div class="eh-reservation-placeholder"
                              aria-hidden="true">
 
-                            <span>🎟</span>
+                            <span><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#ticket" /></svg></span>
 
                             <strong>EventHub</strong>
 
@@ -392,7 +379,7 @@
 
                                 <div class="eh-event-info">
 
-                                    <span aria-hidden="true">📅</span>
+                                    <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg></span>
 
                                     <span>
 
@@ -413,7 +400,7 @@
 
                                 <div class="eh-event-info">
 
-                                    <span aria-hidden="true">🕒</span>
+                                    <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#clock" /></svg></span>
 
                                     <span>
 
@@ -434,7 +421,7 @@
 
                                 <div class="eh-event-info">
 
-                                    <span aria-hidden="true">📍</span>
+                                    <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg></span>
 
                                     <span>
 
@@ -491,7 +478,7 @@
                                    asp-route-id="@item.EventId"
                                    class="btn btn-primary">
 
-                                    Виж събитието →
+                                    Виж събитието
 
                                 </a>
                             }

@@ -1,4 +1,4 @@
-﻿@model AdminReviewViewModel
+@model AdminReviewViewModel
 
 @{
     ViewData["Title"] = "Детайли за отзив";
@@ -43,24 +43,11 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-
-                Модериране на съдържанието
-
-            </div>
-
             <h1 class="mb-3">
 
                 Детайли за отзив
 
             </h1>
-
-            <p class="mb-0">
-
-                Преглед на автора, събитието
-                и съдържанието на публикувания отзив.
-
-            </p>
 
         </div>
 
@@ -111,7 +98,7 @@
                asp-route-id="@Model.UserId"
                class="btn btn-outline-primary w-100">
 
-                Виж профила на автора →
+                Виж профила на автора
 
             </a>
 
@@ -130,7 +117,7 @@
                 <div class="eh-category-icon eh-tone-purple"
                      aria-hidden="true">
 
-                    📅
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
 
                 </div>
 
@@ -188,7 +175,7 @@
                    asp-route-id="@Model.EventId"
                    class="btn btn-outline-primary w-100">
 
-                    Към събитието →
+                    Към събитието
 
                 </a>
             }

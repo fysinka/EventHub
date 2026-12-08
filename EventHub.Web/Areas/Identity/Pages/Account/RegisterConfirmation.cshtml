@@ -1,0 +1,14 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@{
+    ViewData["Title"] = "Потвърждение на регистрацията";
+}
+<section class="eh-auth-page">
+    <div class="eh-auth-shell">
+        <div class="eh-auth-form-panel">
+            <h1 class="h3">@ViewData["Title"]</h1>
+            <p>Ако е необходимо потвърждение, проверете електронната си поща за инструкции.</p>
+            <a asp-page="./Login">Към входа</a>
+        </div>
+    </div>
+</section>

@@ -1,4 +1,4 @@
-﻿@using EventHub.Web.ViewModels.Event
+@using EventHub.Web.ViewModels.Event
 @model EventDetailsViewModel
 
 @{
@@ -24,21 +24,6 @@
 
     bool isAuthenticated =
         User.Identity?.IsAuthenticated == true;
-
-    string categoryIcon =
-        Model.CategoryName.ToLowerInvariant() switch
-        {
-            "музика" => "🎵",
-            "спорт" => "🏆",
-            "образование" => "🎓",
-            "технологии" => "💻",
-            "изкуство и култура" => "🎨",
-            "бизнес" => "💼",
-            "фестивали" => "🎉",
-            "храни и напитки" => "🍴",
-            "видеоигри" => "🎮",
-            _ => "✨"
-        };
 
     string statusText;
     string statusClass;
@@ -116,6 +101,68 @@
 
     <!-- ЗАГЛАВНА СЕКЦИЯ -->
 
+    <div class="eh-detail-heading">
+
+        <div class="d-flex gap-2 flex-wrap mb-3">
+
+            <span class="badge bg-primary">
+
+                @Model.CategoryName
+
+            </span>
+
+            <span class="badge @statusClass">
+
+                @statusText
+
+            </span>
+
+            @if (Model.IsFavorite)
+            {
+                <span class="badge bg-danger">
+
+                    ♥ Любимо събитие
+
+                </span>
+            }
+
+        </div>
+
+        <h1 class="mb-2">
+
+            @Model.Title
+
+        </h1>
+
+        <div class="eh-cover-meta">
+
+            <span>
+
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg> @localStartDate.ToString("dd.MM.yyyy")
+
+            </span>
+
+            <span>
+
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg> @Model.City
+
+            </span>
+
+            @if (Model.ReviewCount > 0)
+            {
+                <span>
+
+                    ★ @Model.AverageRating.ToString("F1") / 5
+
+                </span>
+            }
+
+        </div>
+
+    </div>
+
+    <a class="d-lg-none eh-booking-jump" href="#booking">Места и резервация</a>
+
     <section class="eh-details-cover eh-fade-in">
 
         <div class="eh-details-placeholder">
@@ -123,7 +170,7 @@
             <div class="eh-details-cover-icon"
                  aria-hidden="true">
 
-                @categoryIcon
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
 
             </div>
 
@@ -139,68 +186,6 @@
                  class="eh-details-image eh-fallback-image"
                  decoding="async" />
         }
-
-        <div class="eh-details-overlay"></div>
-
-        <div class="eh-details-cover-content">
-
-            <div class="d-flex gap-2 flex-wrap mb-3">
-
-                <span class="badge bg-primary">
-
-                    @Model.CategoryName
-
-                </span>
-
-                <span class="badge @statusClass">
-
-                    @statusText
-
-                </span>
-
-                @if (Model.IsFavorite)
-                {
-                    <span class="badge bg-danger">
-
-                        ♥ Любимо събитие
-
-                    </span>
-                }
-
-            </div>
-
-            <h1 class="eh-details-title">
-
-                @Model.Title
-
-            </h1>
-
-            <div class="eh-cover-meta">
-
-                <span>
-
-                    📅 @localStartDate.ToString("dd.MM.yyyy")
-
-                </span>
-
-                <span>
-
-                    📍 @Model.City
-
-                </span>
-
-                @if (Model.ReviewCount > 0)
-                {
-                    <span>
-
-                        ★ @Model.AverageRating.ToString("F1") / 5
-
-                    </span>
-                }
-
-            </div>
-
-        </div>
 
     </section>
 
@@ -285,7 +270,7 @@
                             <div class="eh-icon-box"
                                  aria-hidden="true">
 
-                                📅
+                                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
 
                             </div>
 
@@ -322,7 +307,7 @@
                             <div class="eh-icon-box"
                                  aria-hidden="true">
 
-                                🕒
+                                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#clock" /></svg>
 
                             </div>
 
@@ -377,7 +362,7 @@
                     <div class="eh-icon-box"
                          aria-hidden="true">
 
-                        📍
+                        <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg>
 
                     </div>
 
@@ -418,15 +403,9 @@
 
         <div class="col-lg-4">
 
-            <aside class="eh-booking-sidebar">
+            <aside id="booking" tabindex="-1" class="eh-booking-sidebar">
 
                 <section class="eh-details-panel mb-4">
-
-                    <div class="eh-eyebrow mb-2">
-
-                        Твоето следващо преживяване
-
-                    </div>
 
                     <h4 class="mb-4">
 
@@ -535,7 +514,7 @@
                                new { area = "", id = Model.Id })"
                            class="btn btn-primary btn-lg w-100">
 
-                            Вход в профила →
+                            Вход в профила
 
                         </a>
                     }
@@ -613,7 +592,7 @@
                                     class="btn btn-primary
                                            btn-lg w-100">
 
-                                Резервирай място →
+                                Резервирай място
 
                             </button>
 

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AdminReviewViewModel>
+@model IEnumerable<AdminReviewViewModel>
 
 @{
     ViewData["Title"] = "Управление на отзиви";
@@ -44,21 +44,9 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-                Администрация
-            </div>
-
             <h1 class="mb-3">
                 Управление на отзиви
             </h1>
-
-            <p class="mb-0">
-
-                Преглеждай потребителските мнения,
-                проследявай оценките и поддържай
-                качеството на съдържанието в EventHub.
-
-            </p>
 
         </div>
 
@@ -74,7 +62,7 @@
             <div class="eh-category-icon eh-tone-indigo mb-3"
                  aria-hidden="true">
 
-                💬
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#review" /></svg>
 
             </div>
 
@@ -474,7 +462,7 @@
                             <div class="eh-category-icon eh-tone-purple"
                                  aria-hidden="true">
 
-                                📅
+                                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
 
                             </div>
 
@@ -535,7 +523,7 @@
                            asp-route-id="@item.Id"
                            class="btn btn-outline-primary">
 
-                            Детайли за отзива →
+                            Детайли за отзива
 
                         </a>
 

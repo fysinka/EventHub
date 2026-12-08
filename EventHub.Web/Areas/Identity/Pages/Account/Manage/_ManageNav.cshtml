@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @using EventHub.Data.Models
 
 @inject SignInManager<ApplicationUser> SignInManager
@@ -21,7 +21,7 @@
 
                 <span class="eh-profile-nav-icon"
                       aria-hidden="true">
-                    👤
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#users" /></svg>
                 </span>
 
                 Личен профил
@@ -55,7 +55,7 @@
 
                 <span class="eh-profile-nav-icon"
                       aria-hidden="true">
-                    🔑
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#lock" /></svg>
                 </span>
 
                 Промяна на паролата
@@ -93,7 +93,7 @@
 
                 <span class="eh-profile-nav-icon"
                       aria-hidden="true">
-                    🛡
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#lock" /></svg>
                 </span>
 
                 Двуфакторна защита

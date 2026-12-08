@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model RegisterModel
 
 @{
@@ -9,72 +9,6 @@
 
     <div class="eh-auth-shell eh-auth-register">
 
-        <!-- ЛЯВА СЕКЦИЯ -->
-
-        <aside class="eh-auth-visual">
-
-            <div class="eh-auth-visual-content">
-
-                <div class="eh-auth-brand">
-
-                    <div class="eh-auth-brand-icon"
-                         aria-hidden="true">
-                        ✓
-                    </div>
-
-                    EventHub
-
-                </div>
-
-                <div class="eh-auth-intro">
-
-                    <div class="eh-auth-eyebrow">
-                        Стани част от общността
-                    </div>
-
-                    <h2>
-                        Открий свят,
-                        изпълнен с преживявания.
-                    </h2>
-
-                    <p>
-                        Създай своя профил и намери
-                        събитията, които те вдъхновяват.
-                    </p>
-
-                </div>
-
-                <div class="eh-auth-benefits">
-
-                    <div>
-                        <span aria-hidden="true">✓</span>
-                        Безплатна регистрация
-                    </div>
-
-                    <div>
-                        <span aria-hidden="true">✓</span>
-                        Лесно резервиране на места
-                    </div>
-
-                    <div>
-                        <span aria-hidden="true">✓</span>
-                        Лична колекция от любими събития
-                    </div>
-
-                    <div>
-                        <span aria-hidden="true">✓</span>
-                        Управление на твоите резервации
-                    </div>
-
-                </div>
-
-                <div class="eh-auth-visual-footer">
-                    Всяко преживяване започва с първа стъпка.
-                </div>
-
-            </div>
-
-        </aside>
 
         <!-- ФОРМУЛЯР -->
 
@@ -92,17 +26,7 @@
                 </a>
 
                 <div class="eh-auth-heading">
-
-                    <div class="eh-eyebrow mb-2">
-                        Присъедини се към нас
-                    </div>
-
-                    <h1>Създай своя профил</h1>
-
-                    <p>
-                        Попълни информацията,
-                        за да започнеш своето приключение.
-                    </p>
+                    <h1>@ViewData["Title"]</h1>
 
                 </div>
 
@@ -323,7 +247,7 @@
                             type="submit"
                             class="btn btn-primary btn-lg w-100 mt-4">
 
-                        Създай профил →
+                        Създай профил
 
                     </button>
 

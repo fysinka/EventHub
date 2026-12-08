@@ -1,0 +1,34 @@
+@page
+@model LoginWithRecoveryCodeModel
+@{
+    ViewData["Title"] = "Вход с код за възстановяване";
+}
+
+<section class="eh-auth-page">
+    <div class="eh-auth-shell">
+        <div class="eh-auth-form-panel">
+            <h1 class="h3">@ViewData["Title"]</h1>
+            <p>
+                You have requested to Влезте с код за възстановяване. This login will not be remembered until you provide
+                an authenticator app code at log in or disable 2FA and log in again.
+            </p>
+            <div class="row">
+                <div class="col-12">
+                    <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.RecoveryCode" class="form-control" autocomplete="off" placeholder="Въведете код" />
+                            <label asp-for="Input.RecoveryCode" class="form-label"></label>
+                            <span asp-validation-for="Input.RecoveryCode" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="w-100 btn btn-lg btn-primary">Вход</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

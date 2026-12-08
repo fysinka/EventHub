@@ -1,0 +1,30 @@
+@model EventHub.Web.ViewModels.Event.EventAllViewModel
+@{
+    var utc = DateTime.SpecifyKind(Model.StartDate, DateTimeKind.Utc);
+    var local = TimeZoneInfo.ConvertTimeFromUtc(utc, TimeZoneInfo.FindSystemTimeZoneById("FLE Standard Time"));
+}
+<article class="eh-listing">
+    <div class="eh-listing-media">
+        <span aria-hidden="true">@Model.CategoryName</span>
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Url.Content(Model.ImageUrl)" alt="" class="eh-fallback-image"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        }
+    </div>
+    <div class="eh-listing-meta">
+        <span>@Model.CategoryName</span>
+        @if (Model.IsFavorite)
+        {
+            <span>В любими</span>
+        }
+        @if (Model.ReviewCount > 0)
+        {
+            <span>Оценка @Model.AverageRating.ToString("0.0") (@Model.ReviewCount)</span>
+        }
+    </div>
+    <h3><a asp-area="" asp-controller="Event" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a></h3>
+    <time datetime="@utc.ToString("O")">@local.ToString("d MMMM yyyy · HH:mm") ч.</time>
+    <div>@Model.VenueName, @Model.City</div>
+    <small class="eh-listing-seats">@(Model.IsSoldOut ? "Няма свободни места" : $"{Model.AvailableSeats} свободни места")</small>
+</article>

@@ -1,0 +1,25 @@
+@page
+@model Disable2faModel
+@{
+    Layout = "./_Layout.cshtml";
+    ViewData["Title"] = "Изключване на двуфакторната защита";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+
+<div class="alert alert-warning" role="alert">
+    <p>
+        <strong>Двуфакторната защита ще бъде изключена.</strong>
+    </p>
+    <p>
+        Ключът на приложението остава същият. Ако искате да го смените, <a asp-page="./ResetAuthenticator">сменете ключа на приложението.</a>
+    </p>
+</div>
+
+<div>
+    <form method="post">
+        <button class="btn btn-danger" type="submit">Изключи защитата</button>
+    </form>
+</div>

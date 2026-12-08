@@ -1,4 +1,4 @@
-﻿@model AdminVenueFormViewModel
+@model AdminVenueFormViewModel
 
 @{
     ViewData["Title"] = "Ново място";
@@ -19,24 +19,11 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-
-                Управление на места
-
-            </div>
-
             <h1 class="mb-3">
 
                 Добави ново място
 
             </h1>
-
-            <p class="mb-0">
-
-                Разшири възможностите за провеждане
-                на събития в EventHub.
-
-            </p>
 
         </div>
 
@@ -79,7 +66,7 @@
                         <button type="submit"
                                 class="btn btn-primary btn-lg">
 
-                            Добави място →
+                            Добави място
 
                         </button>
 
@@ -107,7 +94,7 @@
                 <div class="eh-category-icon eh-tone-indigo mb-3"
                      aria-hidden="true">
 
-                    📍
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg>
 
                 </div>
 
@@ -168,7 +155,7 @@
                 <div class="eh-admin-venue-cover rounded-3 mb-3"
                      aria-hidden="true">
 
-                    <span class="fs-1">🏛</span>
+                    <span class="fs-1"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg></span>
 
                 </div>
 

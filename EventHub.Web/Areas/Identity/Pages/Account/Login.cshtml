@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model LoginModel
 
 @{
@@ -9,67 +9,6 @@
 
     <div class="eh-auth-shell">
 
-        <!-- ЛЯВА ДЕКОРАТИВНА СЕКЦИЯ -->
-
-        <aside class="eh-auth-visual">
-
-            <div class="eh-auth-visual-content">
-
-                <div class="eh-auth-brand">
-
-                    <div class="eh-auth-brand-icon"
-                         aria-hidden="true">
-                        ✓
-                    </div>
-
-                    EventHub
-
-                </div>
-
-                <div class="eh-auth-intro">
-
-                    <div class="eh-auth-eyebrow">
-                        Откривай. Общувай. Преживявай.
-                    </div>
-
-                    <h2>
-                        Твоето следващо преживяване
-                        започва тук.
-                    </h2>
-
-                    <p>
-                        Откривай интересни събития,
-                        срещай нови хора и създавай спомени.
-                    </p>
-
-                </div>
-
-                <div class="eh-auth-benefits">
-
-                    <div>
-                        <span aria-hidden="true">✓</span>
-                        Резервирай своето място
-                    </div>
-
-                    <div>
-                        <span aria-hidden="true">✓</span>
-                        Запазвай любими събития
-                    </div>
-
-                    <div>
-                        <span aria-hidden="true">✓</span>
-                        Споделяй своите преживявания
-                    </div>
-
-                </div>
-
-                <div class="eh-auth-visual-footer">
-                    Твоят свят от събития.
-                </div>
-
-            </div>
-
-        </aside>
 
         <!-- ФОРМУЛЯР ЗА ВХОД -->
 
@@ -87,16 +26,7 @@
                 </a>
 
                 <div class="eh-auth-heading">
-
-                    <div class="eh-eyebrow mb-2">
-                        Твоят профил
-                    </div>
-
-                    <h1>Радваме се да те видим!</h1>
-
-                    <p>
-                        Влез в своя профил в EventHub.
-                    </p>
+                    <h1>@ViewData["Title"]</h1>
 
                 </div>
 
@@ -195,7 +125,7 @@
                             type="submit"
                             class="btn btn-primary btn-lg w-100">
 
-                        Вход в профила →
+                        Вход в профила
 
                     </button>
 
@@ -214,10 +144,6 @@
                     </a>
 
                 </form>
-
-                <p class="eh-auth-footer-note">
-                    EventHub · Твоят свят от събития
-                </p>
 
             </div>
 

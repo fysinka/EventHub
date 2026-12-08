@@ -1,0 +1,25 @@
+@page
+@model ResetAuthenticatorModel
+@{
+    Layout = "./_Layout.cshtml";
+    ViewData["Title"] = "Смяна на ключа за удостоверяване";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+<div class="alert alert-warning" role="alert">
+    <p>
+        <span class="glyphicon glyphicon-warning-sign"></span>
+        <strong>След смяната ще трябва да настроите приложението с новия ключ.</strong>
+    </p>
+    <p>
+        Двуфакторната защита се изключва, докато потвърдите приложението.
+        Завършете настройката, за да запазите достъпа си до профила.
+    </p>
+</div>
+<div>
+    <form id="reset-authenticator-form" method="post">
+        <button id="reset-authenticator-button" class="btn btn-danger" type="submit">Смени ключа</button>
+    </form>
+</div>

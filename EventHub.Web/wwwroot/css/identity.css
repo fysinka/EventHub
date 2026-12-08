@@ -1,17 +1,17 @@
-﻿
+
 /* =========================================
    EVENTHUB IDENTITY DESIGN
    ========================================= */
 
 .eh-auth-page {
-    max-width: 1150px;
+    max-width: 510px;
     margin: 20px auto 40px;
 }
 
 .eh-auth-shell {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    min-height: 580px;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
     overflow: hidden;
     background: var(--eh-surface);
     border: 1px solid var(--eh-border);
@@ -21,139 +21,6 @@
 
 /* =========================================
    AUTHENTICATION VISUAL PANEL
-   ========================================= */
-
-.eh-auth-visual {
-    position: relative;
-    display: flex;
-    padding: clamp(30px, 5vw, 52px);
-    overflow: hidden;
-    background: linear-gradient( 145deg, #1e1b4b, #4338ca 55%, #7c3aed );
-    color: #ffffff;
-}
-
-    .eh-auth-visual::before,
-    .eh-auth-visual::after {
-        content: "";
-        position: absolute;
-        border: 1px solid rgba(255,255,255,.15);
-        border-radius: 50%;
-        pointer-events: none;
-    }
-
-    .eh-auth-visual::before {
-        width: 340px;
-        height: 340px;
-        top: -160px;
-        right: -120px;
-        box-shadow: 0 0 0 45px rgba(255,255,255,.035), 0 0 0 90px rgba(255,255,255,.025);
-    }
-
-    .eh-auth-visual::after {
-        width: 260px;
-        height: 260px;
-        bottom: -100px;
-        left: -100px;
-        box-shadow: 0 0 0 40px rgba(255,255,255,.04);
-    }
-
-.eh-auth-visual-content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-.eh-auth-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -.05em;
-}
-
-.eh-auth-brand-icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255,255,255,.15);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 14px;
-    color: #ffffff;
-    font-size: 1.4rem;
-}
-
-.eh-auth-intro {
-    margin-top: 70px;
-    margin-bottom: 30px;
-}
-
-.eh-auth-eyebrow {
-    color: #c7d2fe;
-    font-size: .72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    margin-bottom: 18px;
-}
-
-.eh-auth-intro h2 {
-    color: #ffffff;
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 800;
-    line-height: 1.18;
-    letter-spacing: -.045em;
-    margin-bottom: 22px;
-}
-
-.eh-auth-intro p {
-    color: #e0e7ff;
-    line-height: 1.8;
-    font-size: .95rem;
-}
-
-.eh-auth-benefits {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-bottom: 32px;
-}
-
-    .eh-auth-benefits > div {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: #e0e7ff;
-        font-size: .88rem;
-        font-weight: 500;
-    }
-
-        .eh-auth-benefits > div > span {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
-            flex-shrink: 0;
-            background: rgba(255,255,255,.12);
-            color: #ffffff;
-            border-radius: 50%;
-        }
-
-.eh-auth-visual-footer {
-    margin-top: auto;
-    padding-top: 25px;
-    color: #c7d2fe;
-    font-size: .75rem;
-    border-top: 1px solid rgba(255,255,255,.18);
-}
-
-/* =========================================
-   AUTHENTICATION FORM
    ========================================= */
 
 .eh-auth-form-panel {
@@ -733,3 +600,11 @@
         transition: none;
     }
 }
+
+.eh-auth-shell .eh-auth-form-panel { padding: clamp(1.25rem, 4vw, 2.5rem); }
+.eh-auth-shell .eh-auth-heading h1 { font-size: 2rem; }
+.eh-auth-heading { margin-bottom: 1.3rem; }
+
+.eh-profile-hero .eh-profile-avatar { color: #3730a3; background: #eef2ff; border: 0; border-radius: 10px; height: 48px; width: 48px; }
+.eh-profile-avatar svg { width: 26px; height: 26px; }
+.eh-auth-shell { box-shadow: var(--eh-shadow-sm); }

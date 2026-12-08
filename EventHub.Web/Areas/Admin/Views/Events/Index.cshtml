@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AdminEventViewModel>
+@model IEnumerable<AdminEventViewModel>
 
 @{
     ViewData["Title"] = "Управление на събития";
@@ -54,18 +54,9 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-                Администрация
-            </div>
-
             <h1 class="mb-3">
                 Управление на събития
             </h1>
-
-            <p class="mb-4">
-                Преглеждай, одобрявай и управлявай
-                събитията в платформата.
-            </p>
 
             <div class="d-flex gap-2 flex-wrap">
 
@@ -102,7 +93,7 @@
 
             <div class="eh-category-icon eh-tone-indigo mb-3"
                  aria-hidden="true">
-                📅
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
             </div>
 
             <div class="eh-admin-stat-value">
@@ -119,7 +110,7 @@
 
             <div class="eh-category-icon eh-tone-orange mb-3"
                  aria-hidden="true">
-                🕒
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#clock" /></svg>
             </div>
 
             <div class="eh-admin-stat-value">
@@ -306,7 +297,7 @@
 
             <div class="eh-empty-icon mb-3"
                  aria-hidden="true">
-                📅
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
             </div>
 
             <h4>Няма намерени събития</h4>
@@ -381,7 +372,7 @@
 
                             <div class="eh-admin-record-placeholder"
                                  aria-hidden="true">
-                                📅
+                                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
                             </div>
 
                             @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
@@ -415,7 +406,7 @@
                             </h4>
 
                             <p class="text-muted small mb-0">
-                                📍 @item.City
+                                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg> @item.City
                             </p>
 
                         </div>

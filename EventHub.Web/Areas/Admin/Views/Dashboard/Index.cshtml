@@ -1,4 +1,4 @@
-﻿@using EventHub.Web.ViewModels.Admin
+@using EventHub.Web.ViewModels.Admin
 @using System.Globalization
 
 @model AdminDashboardViewModel
@@ -12,7 +12,7 @@
         {
             Label = "Потребители",
             Value = Model.TotalUsers,
-            Icon = "👥",
+            Icon = "users",
             Tone = "indigo",
             Controller = "Users"
         },
@@ -20,7 +20,7 @@
         {
             Label = "Всички събития",
             Value = Model.TotalEvents,
-            Icon = "📅",
+            Icon = "calendar",
             Tone = "purple",
             Controller = "Events"
         },
@@ -28,7 +28,7 @@
         {
             Label = "Всички резервации",
             Value = Model.TotalReservations,
-            Icon = "🎟",
+            Icon = "ticket",
             Tone = "green",
             Controller = ""
         },
@@ -36,7 +36,7 @@
         {
             Label = "Очакват одобрение",
             Value = Model.PendingEvents,
-            Icon = "🕒",
+            Icon = "clock",
             Tone = "orange",
             Controller = "Events"
         }
@@ -48,77 +48,77 @@
         {
             Label = "Организатори",
             Value = Model.TotalOrganizers,
-            Icon = "👤",
+            Icon = "users",
             Tone = "indigo"
         },
         new
         {
             Label = "Одобрени събития",
             Value = Model.ApprovedEvents,
-            Icon = "✓",
+            Icon = "check",
             Tone = "green"
         },
         new
         {
             Label = "Отменени събития",
             Value = Model.CancelledEvents,
-            Icon = "×",
+            Icon = "close",
             Tone = "pink"
         },
         new
         {
             Label = "Предстоящи събития",
             Value = Model.UpcomingEvents,
-            Icon = "📅",
+            Icon = "calendar",
             Tone = "blue"
         },
         new
         {
             Label = "Приключили събития",
             Value = Model.CompletedEvents,
-            Icon = "🏁",
+            Icon = "check",
             Tone = "indigo"
         },
         new
         {
             Label = "Активни резервации",
             Value = Model.ActiveReservations,
-            Icon = "✓",
+            Icon = "check",
             Tone = "green"
         },
         new
         {
             Label = "Отменени резервации",
             Value = Model.CancelledReservations,
-            Icon = "×",
+            Icon = "close",
             Tone = "pink"
         },
         new
         {
             Label = "Публикувани отзиви",
             Value = Model.TotalReviews,
-            Icon = "★",
+            Icon = "review",
             Tone = "orange"
         },
         new
         {
             Label = "Запазвания в любими",
             Value = Model.TotalFavorites,
-            Icon = "♥",
+            Icon = "heart",
             Tone = "pink"
         },
         new
         {
             Label = "Категории",
             Value = Model.TotalCategories,
-            Icon = "▦",
+            Icon = "grid",
             Tone = "purple"
         },
         new
         {
             Label = "Места за събития",
             Value = Model.TotalVenues,
-            Icon = "📍",
+            Icon = "pin",
             Tone = "blue"
         }
     };
@@ -171,30 +171,15 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-
-                <span class="eh-live-dot"></span>
-
-                Контролен център
-
-            </div>
-
             <h1 class="mb-3">
 
                 Административно табло
 
             </h1>
 
-            <p class="mb-4">
-
-                Управлявай EventHub, проследявай активността
-                и поддържай качеството на платформата.
-
-            </p>
-
             <div class="eh-admin-date">
 
-                <span aria-hidden="true">📅</span>
+                <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg></span>
 
                 @localNow.ToString(
                          "dddd, dd MMMM yyyy",
@@ -240,7 +225,7 @@
                asp-action="Pending"
                class="btn btn-warning">
 
-                Прегледай събитията →
+                Прегледай събитията
 
             </a>
 
@@ -299,7 +284,7 @@
                                     eh-tone-@item.Tone"
                              aria-hidden="true">
 
-                            @item.Icon
+                            <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#@item.Icon" /></svg>
 
                         </div>
 
@@ -593,7 +578,7 @@
                        asp-action="Index"
                        class="btn btn-outline-primary">
 
-                        Управление на отзиви →
+                        Управление на отзиви
 
                     </a>
 
@@ -683,7 +668,7 @@
                                 eh-tone-@item.Tone"
                          aria-hidden="true">
 
-                        @item.Icon
+                        <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#@item.Icon" /></svg>
 
                     </div>
 
@@ -770,7 +755,7 @@
                 <div class="eh-category-icon eh-tone-indigo"
                      aria-hidden="true">
 
-                    📅
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
 
                 </div>
 
@@ -796,7 +781,7 @@
                 <div class="eh-category-icon eh-tone-blue"
                      aria-hidden="true">
 
-                    👥
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#users" /></svg>
 
                 </div>
 
@@ -874,7 +859,7 @@
                 <div class="eh-category-icon eh-tone-green"
                      aria-hidden="true">
 
-                    📍
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg>
 
                 </div>
 

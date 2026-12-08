@@ -1,0 +1,37 @@
+@page
+@model ExternalLoginModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<section class="eh-auth-page">
+    <div class="eh-auth-shell">
+        <div class="eh-auth-form-panel">
+            <h1 class="h3">@ViewData["Title"]</h1>
+            <h2 id="external-login-title">Свържете профила си в @Model.ProviderDisplayName.</h2>
+
+            <p id="external-login-description" class="text-info">
+                Влязохте успешно чрез <strong>@Model.ProviderDisplayName</strong>.
+                Въведете имейл адрес, за да завършите регистрацията в EventHub.
+            </p>
+
+            <div class="row">
+                <div class="col-12">
+                    <form asp-page-handler="Confirmation" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control" autocomplete="email" placeholder="Въведете имейл адрес"/>
+                            <label asp-for="Input.Email" class="form-label"></label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="w-100 btn btn-lg btn-primary">Регистрация</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

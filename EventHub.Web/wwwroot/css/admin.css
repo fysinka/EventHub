@@ -1,4 +1,4 @@
-﻿
+
 /* =========================================
    EVENTHUB ADMINISTRATION DESIGN SYSTEM
    ========================================= */
@@ -1560,3 +1560,25 @@
         transform: none;
     }
 }
+
+.eh-admin-primary-grid {
+    gap: 0; overflow: hidden; border: 1px solid var(--eh-border);
+    border-radius: 10px; background: var(--eh-border);
+}
+.eh-admin-primary-grid .eh-admin-stat-card { margin: 0; border-radius: 0; box-shadow: none; padding: 1rem; }
+.eh-admin-stat-value, .eh-admin-content td { font-variant-numeric: tabular-nums; }
+.eh-admin-stat-card .eh-category-icon { color: #475569; background: transparent; width: auto; height: auto; }
+.eh-admin-content .table-responsive { max-width: 100%; overflow-x: auto; }
+.eh-admin-nav-label { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.eh-admin-nav-link { font-size: .95rem; min-height: 40px; }
+.eh-admin-sidebar { border-radius: 10px; box-shadow: none; }
+.eh-admin-sidebar .eh-admin-nav-link.active { background: #3730a3; }
+.eh-admin-shell .eh-admin-panel { box-shadow: none; }
+
+.eh-user-directory { background: white; border: 1px solid var(--eh-border); border-radius: 10px; }
+.eh-user-directory table { min-width: 39rem; font-size: .94rem; }
+.eh-user-directory th, .eh-user-directory td { padding: .8rem; }
+.eh-user-directory th { overflow-wrap: anywhere; }
+.eh-user-directory thead { background: #f1f5f9; }
+.eh-user-actions { display: grid; justify-items: start; gap: .4rem; }
+.eh-user-actions .btn { font-size: .875rem; padding: .35rem .65rem; }

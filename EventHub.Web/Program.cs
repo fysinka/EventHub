@@ -86,6 +86,13 @@ public class Program
                 $"Въведете валидна стойност за „{field}“.");
             messages.SetNonPropertyAttemptedValueIsInvalidAccessor(_ =>
                 "Въведете валидна стойност.");
+            messages.SetMissingBindRequiredValueAccessor(_ => "Полето е задължително.");
+            messages.SetMissingKeyOrValueAccessor(() => "Въведете стойност.");
+            messages.SetMissingRequestBodyRequiredValueAccessor(() => "Заявката трябва да съдържа данни.");
+            messages.SetUnknownValueIsInvalidAccessor(field =>
+                $"Въведете валидна стойност за „{field}“.");
+            messages.SetNonPropertyUnknownValueIsInvalidAccessor(() =>
+                "Въведете валидна стойност.");
             messages.SetValueIsInvalidAccessor(_ =>
                 "Въведете валидна стойност.");
             messages.SetValueMustNotBeNullAccessor(_ =>

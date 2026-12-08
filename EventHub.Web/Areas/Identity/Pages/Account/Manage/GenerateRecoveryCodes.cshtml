@@ -1,0 +1,27 @@
+@page
+@model GenerateRecoveryCodesModel
+@{
+    Layout = "./_Layout.cshtml";
+    ViewData["Title"] = "Нови кодове за възстановяване";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+<div class="alert alert-warning" role="alert">
+    <p>
+        <span class="glyphicon glyphicon-warning-sign"></span>
+        <strong>Съхранявайте кодовете на сигурно място.</strong>
+    </p>
+    <p>
+        Кодовете ви дават достъп до профила, ако загубите устройството си.
+    </p>
+    <p>
+        Новите кодове заменят предишните. За да смените и ключа на приложението, <a asp-page="./ResetAuthenticator">сменете ключа на приложението.</a>
+    </p>
+</div>
+<div>
+    <form method="post">
+        <button class="btn btn-danger" type="submit">Създай нови кодове</button>
+    </form>
+</div>

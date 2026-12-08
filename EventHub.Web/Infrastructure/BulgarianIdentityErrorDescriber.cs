@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.AspNetCore.Identity;
 
 namespace EventHub.Web.Infrastructure
@@ -140,5 +140,28 @@ namespace EventHub.Web.Infrastructure
                     "Данните са променени. Опитайте отново."
             };
         }
+        public override IdentityError RecoveryCodeRedemptionFailed() =>
+            new() { Code = nameof(RecoveryCodeRedemptionFailed), Description = "Кодът за възстановяване е неправилен или вече е използван." };
+
+        public override IdentityError LoginAlreadyAssociated() =>
+            new() { Code = nameof(LoginAlreadyAssociated), Description = "Този външен вход вече е свързан с профил." };
+
+        public override IdentityError UserAlreadyHasPassword() =>
+            new() { Code = nameof(UserAlreadyHasPassword), Description = "Профилът вече има парола." };
+
+        public override IdentityError UserLockoutNotEnabled() =>
+            new() { Code = nameof(UserLockoutNotEnabled), Description = "Заключването на този профил не е разрешено." };
+
+        public override IdentityError InvalidRoleName(string? role) =>
+            new() { Code = nameof(InvalidRoleName), Description = "Името на ролята е невалидно." };
+
+        public override IdentityError DuplicateRoleName(string role) =>
+            new() { Code = nameof(DuplicateRoleName), Description = "Вече има роля с това име." };
+
+        public override IdentityError UserAlreadyInRole(string role) =>
+            new() { Code = nameof(UserAlreadyInRole), Description = "Потребителят вече има тази роля." };
+
+        public override IdentityError UserNotInRole(string role) =>
+            new() { Code = nameof(UserNotInRole), Description = "Потребителят няма тази роля." };
     }
 }

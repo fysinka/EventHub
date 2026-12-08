@@ -1,4 +1,4 @@
-﻿@{
+@{
     if (ViewData.TryGetValue("ParentLayout", out var parentLayout)
         && parentLayout != null)
     {
@@ -42,24 +42,11 @@
 
                 <div>
 
-                    <div class="eh-hero-label mb-3">
-
-                        Твоят акаунт
-
-                    </div>
-
                     <h1 class="mb-2">
 
                         Моят профил
 
                     </h1>
-
-                    <p class="mb-0">
-
-                        Управлявай личната си информация,
-                        настройките и сигурността на профила си.
-
-                    </p>
 
                 </div>
 
@@ -100,7 +87,7 @@
                        asp-action="Mine"
                        class="eh-profile-activity-link">
 
-                        <span aria-hidden="true">🎟</span>
+                        <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#ticket" /></svg></span>
                         Моите резервации
 
                     </a>
@@ -133,7 +120,7 @@
 
                 <div class="eh-category-icon eh-tone-indigo mb-3"
                      aria-hidden="true">
-                    🛡
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#lock" /></svg>
                 </div>
 
                 <strong>

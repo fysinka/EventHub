@@ -1,4 +1,4 @@
-﻿@using EventHub.Web.ViewModels.Review
+@using EventHub.Web.ViewModels.Review
 
 @model IEnumerable<ReviewViewModel>
 
@@ -33,25 +33,11 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-
-                Моята активност
-
-            </div>
-
             <h1 class="mb-3">
 
                 Моите отзиви
 
             </h1>
-
-            <p class="mb-0">
-
-                Споделяй своите преживявания
-                и помагай на другите да откриват
-                интересни събития.
-
-            </p>
 
         </div>
 
@@ -70,7 +56,7 @@
                 <div class="eh-category-icon eh-tone-indigo"
                      aria-hidden="true">
 
-                    💬
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#review" /></svg>
 
                 </div>
 
@@ -189,7 +175,7 @@
            asp-action="Mine"
            class="btn btn-outline-primary">
 
-            Моите резервации →
+            Моите резервации
 
         </a>
 
@@ -410,7 +396,7 @@
                            asp-route-id="@item.EventId"
                            class="btn btn-primary">
 
-                            Към събитието →
+                            Към събитието
 
                         </a>
 

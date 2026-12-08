@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AdminCategoryViewModel>
+@model IEnumerable<AdminCategoryViewModel>
 
 @{
     ViewData["Title"] = "Управление на категории";
@@ -16,23 +16,6 @@
 
     int totalEvents = categories.Sum(
         c => c.EventsCount);
-
-    string GetCategoryIcon(string name)
-    {
-        return name.ToLowerInvariant() switch
-        {
-            "музика" => "🎵",
-            "спорт" => "🏆",
-            "образование" => "🎓",
-            "технологии" => "💻",
-            "изкуство и култура" => "🎨",
-            "бизнес" => "💼",
-            "фестивали" => "🎉",
-            "храни и напитки" => "🍴",
-            "видеоигри" => "🎮",
-            _ => "✨"
-        };
-    }
 
     string GetCategoryColor(string name)
     {
@@ -60,21 +43,9 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-                Администрация
-            </div>
-
             <h1 class="mb-3">
                 Управление на категории
             </h1>
-
-            <p class="mb-4">
-
-                Организирай събитията в платформата
-                и помогни на потребителите да откриват
-                съдържание според интересите си.
-
-            </p>
 
             <a asp-area="Admin"
                asp-controller="Categories"
@@ -149,7 +120,7 @@
 
             <div class="eh-category-icon eh-tone-purple mb-3"
                  aria-hidden="true">
-                📅
+                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
             </div>
 
             <div class="eh-admin-stat-value">
@@ -320,7 +291,7 @@
                                         eh-tone-@GetCategoryColor(item.Name)"
                                  aria-hidden="true">
 
-                                @GetCategoryIcon(item.Name)
+                                <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#list" /></svg>
 
                             </div>
 
@@ -401,7 +372,7 @@
                         {
                             <div class="eh-admin-category-protected">
 
-                                <span aria-hidden="true">🔒</span>
+                                <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#lock" /></svg></span>
 
                                 Използва се от събития
 

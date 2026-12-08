@@ -1,0 +1,9 @@
+@model string
+@if (!string.IsNullOrWhiteSpace(Model))
+{
+    var isError = Model.StartsWith("Грешка", StringComparison.Ordinal);
+    <div class="alert @(isError ? "alert-danger" : "alert-info") alert-dismissible" role="@(isError ? "alert" : "status")">
+        @Model
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Затвори"></button>
+    </div>
+}

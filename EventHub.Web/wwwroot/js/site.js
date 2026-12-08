@@ -1,4 +1,4 @@
-﻿
+
 "use strict";
 
 /* =========================================
@@ -10,7 +10,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const initializers = [
         initializeHeader,
-        initializeRevealAnimations,
         initializeTooltips,
         initializeImageFallbacks,
         initializeEventForm,
@@ -57,63 +56,6 @@ function initializeHeader() {
     );
 
     updateHeader();
-
-}
-
-/* =========================================
-   REVEAL ANIMATIONS
-   ========================================= */
-
-function initializeRevealAnimations() {
-
-    const elements =
-        document.querySelectorAll(".eh-reveal");
-
-    if (elements.length === 0) {
-        return;
-    }
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (
-        reducedMotion ||
-        !("IntersectionObserver" in window)
-    ) {
-        return;
-    }
-
-    const observer = new IntersectionObserver(
-        function (entries) {
-
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add(
-                        "eh-visible"
-                    );
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.1
-        }
-    );
-
-    elements.forEach(function (element) {
-
-        element.classList.add("eh-awaiting-reveal");
-
-        observer.observe(element);
-
-    });
 
 }
 

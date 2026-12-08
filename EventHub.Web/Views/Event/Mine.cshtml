@@ -1,4 +1,4 @@
-﻿@using EventHub.Web.ViewModels.Event
+@using EventHub.Web.ViewModels.Event
 @model IEnumerable<EventAllViewModel>
 
 @{
@@ -36,18 +36,9 @@
 
         <div class="eh-hero-content">
 
-            <div class="eh-hero-label mb-3">
-                Панел на организатора
-            </div>
-
             <h1 class="mb-3">
-                Управлявай своите събития
+                Моите събития
             </h1>
-
-            <p class="mb-4">
-                Създавай преживявания, управлявай събитията
-                си и проследявай интереса на участниците.
-            </p>
 
             <a asp-area=""
                asp-controller="Event"
@@ -72,7 +63,7 @@
 
                 <div class="eh-category-icon eh-tone-indigo"
                      aria-hidden="true">
-                    📅
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
                 </div>
 
                 <div>
@@ -122,7 +113,7 @@
 
                 <div class="eh-category-icon eh-tone-orange"
                      aria-hidden="true">
-                    🕒
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#clock" /></svg>
                 </div>
 
                 <div>
@@ -147,7 +138,7 @@
 
                 <div class="eh-category-icon eh-tone-purple"
                      aria-hidden="true">
-                    🎟
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#ticket" /></svg>
                 </div>
 
                 <div>
@@ -181,7 +172,7 @@
                 </div>
 
                 <h2 class="mb-2">
-                    Моите събития
+                    Списък на събитията
                 </h2>
 
                 <p class="text-muted mb-0">
@@ -191,15 +182,6 @@
 
             </div>
 
-            <a asp-area=""
-               asp-controller="Event"
-               asp-action="Create"
-               class="btn btn-primary">
-
-                + Ново събитие
-
-            </a>
-
         </div>
 
         @if (!events.Any())
@@ -208,7 +190,7 @@
 
                 <div class="eh-empty-icon mb-3"
                      aria-hidden="true">
-                    📅
+                    <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg>
                 </div>
 
                 <h3 class="mb-3">
@@ -291,7 +273,7 @@
                                         eh-tone-indigo"
                                  aria-hidden="true">
 
-                                <span>📅</span>
+                                <span><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg></span>
 
                                 <strong>EventHub</strong>
 
@@ -339,7 +321,7 @@
 
                             <div class="eh-event-info mb-2">
 
-                                <span aria-hidden="true">📅</span>
+                                <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#calendar" /></svg></span>
 
                                 <span>
                                     @localDate.ToString(
@@ -350,7 +332,7 @@
 
                             <div class="eh-event-info mb-3">
 
-                                <span aria-hidden="true">📍</span>
+                                <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#pin" /></svg></span>
 
                                 <span>
                                     @item.VenueName, @item.City
@@ -448,7 +430,7 @@
                                asp-route-id="@item.Id"
                                class="btn btn-primary">
 
-                                Виж детайли →
+                                Виж детайли
 
                             </a>
 

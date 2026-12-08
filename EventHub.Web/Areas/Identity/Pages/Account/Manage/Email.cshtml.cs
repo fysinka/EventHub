@@ -1,4 +1,4 @@
-﻿
+
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 
 using EventHub.Data.Models;
+
 
 namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
 {
@@ -243,7 +244,7 @@ namespace EventHub.Web.Areas.Identity.Pages.Account.Manage
             if (string.IsNullOrWhiteSpace(callbackUrl))
             {
                 StatusMessage =
-                    "Error: Линкът за потвърждение не можа да бъде създаден.";
+                    "Грешка. Връзката за потвърждение не можа да бъде създаден.";
 
                 return RedirectToPage();
             }

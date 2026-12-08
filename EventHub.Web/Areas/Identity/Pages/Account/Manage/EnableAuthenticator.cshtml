@@ -1,0 +1,32 @@
+@page
+@model EnableAuthenticatorModel
+@{
+    Layout = "./_Layout.cshtml";
+    ViewData["Title"] = "Настройване на приложение за удостоверяване";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h3>@ViewData["Title"]</h3>
+<ol>
+    <li>Отворете приложение за удостоверяване, например Microsoft Authenticator или Google Authenticator.</li>
+    <li>Добавете профила си в EventHub с ключ <kbd class="text-break">@Model.SharedKey</kbd>. Интервалите и регистърът на буквите са без значение.</li>
+    <li>Въведете текущия код от приложението.</li>
+</ol>
+<div class="row">
+    <div class="col-md-9 col-xl-7">
+        <form id="send-code" method="post">
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Code" class="form-control" inputmode="numeric" autocomplete="off" placeholder="Въведете кода"/>
+                <label asp-for="Input.Code" class="control-label form-label">Код за потвърждение</label>
+                <span asp-validation-for="Input.Code" class="text-danger"></span>
+            </div>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">Потвърди</button>
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

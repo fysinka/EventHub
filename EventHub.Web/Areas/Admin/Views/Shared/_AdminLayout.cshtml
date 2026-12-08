@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = "/Views/Shared/_Layout.cshtml";
 
     var currentController =
@@ -10,37 +10,37 @@
         {
             Controller = "Dashboard",
             Label = "Начално табло",
-            Icon = "▦"
+            Icon = "grid"
         },
         new
         {
             Controller = "Events",
             Label = "Събития",
-            Icon = "📅"
+            Icon = "calendar"
         },
         new
         {
             Controller = "Users",
             Label = "Потребители",
-            Icon = "👥"
+            Icon = "users"
         },
         new
         {
             Controller = "Reviews",
             Label = "Отзиви",
-            Icon = "★"
+            Icon = "review"
         },
         new
         {
             Controller = "Categories",
             Label = "Категории",
-            Icon = "▤"
+            Icon = "list"
         },
         new
         {
             Controller = "Venues",
             Label = "Места за събития",
-            Icon = "📍"
+            Icon = "pin"
         }
     };
 }
@@ -125,7 +125,7 @@
                         <span class="eh-admin-nav-icon"
                               aria-hidden="true">
 
-                            @item.Icon
+                            <svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#@item.Icon" /></svg>
 
                         </span>
 
@@ -188,7 +188,7 @@
 
             <div class="eh-admin-security-note">
 
-                <span aria-hidden="true">🛡</span>
+                <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#lock" /></svg></span>
 
                 <div>
 

@@ -1,4 +1,4 @@
-﻿@{
+@{
     var currentController =
         ViewContext.RouteData.Values["controller"]?.ToString();
 }
@@ -11,7 +11,7 @@
        asp-action="Mine"
        class="eh-activity-link @(currentController == "Reservation" ? "active" : "")">
 
-        <span aria-hidden="true">🎟</span>
+        <span aria-hidden="true"><svg class="eh-icon" aria-hidden="true"><use href="@Url.Content("~/images/interface.svg")#ticket" /></svg></span>
 
         Моите резервации
 

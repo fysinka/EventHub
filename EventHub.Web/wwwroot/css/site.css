@@ -5,7 +5,7 @@
 
 :root {
     --eh-primary: #4f46e5;
-    --eh-primary-dark: #4338ca;
+    --eh-primary-dark: #3730a3;
     --eh-primary-light: #eef2ff;
     --eh-secondary: #7c3aed;
     --eh-dark: #0f172a;
@@ -19,12 +19,12 @@
     --eh-warning: #f59e0b;
     --eh-radius-sm: 8px;
     --eh-radius: 12px;
-    --eh-radius-lg: 20px;
-    --eh-radius-xl: 28px;
+    --eh-radius-lg: 12px;
+    --eh-radius-xl: 16px;
     --eh-shadow-sm: 0 2px 8px rgba(15, 23, 42, .04);
     --eh-shadow: 0 8px 24px rgba(15, 23, 42, .07);
     --eh-shadow-lg: 0 18px 45px rgba(15, 23, 42, .12);
-    --eh-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+    --eh-gradient: #4f46e5;
     --eh-transition: 180ms ease;
 }
 
@@ -155,7 +155,7 @@ h3 {
     gap: 10px;
     color: var(--eh-dark);
     font-size: 1.45rem;
-    font-weight: 800;
+    font-weight: 650;
     letter-spacing: -.06em;
     margin-right: 28px;
 }
@@ -656,7 +656,7 @@ textarea.form-control {
 .eh-stat-value {
     color: var(--eh-dark);
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 650;
     letter-spacing: -.06em;
 }
 
@@ -709,7 +709,7 @@ textarea.form-control {
 .eh-footer-brand {
     color: var(--eh-dark);
     font-size: 1.1rem;
-    font-weight: 800;
+    font-weight: 650;
     letter-spacing: -.04em;
 }
 
@@ -886,9 +886,9 @@ textarea.form-control {
 .eh-hero-title {
     max-width: 720px;
     font-size: clamp(2.4rem, 4.5vw, 4.3rem);
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1.1;
-    letter-spacing: -.05em;
+    letter-spacing: -.025em;
 }
 
     .eh-hero-title span {
@@ -1034,7 +1034,7 @@ textarea.form-control {
     margin-top: 12px;
     font-size: 1.65rem;
     line-height: 1.2;
-    font-weight: 800;
+    font-weight: 650;
 }
 
 .eh-ticket-divider {
@@ -1231,7 +1231,7 @@ textarea.form-control {
     .eh-event-date strong {
         color: var(--eh-dark);
         font-size: 1.5rem;
-        font-weight: 800;
+        font-weight: 650;
         line-height: 1.2;
     }
 
@@ -1384,7 +1384,7 @@ textarea.form-control {
     color: var(--eh-primary);
     border-radius: 50%;
     font-size: .8rem;
-    font-weight: 800;
+    font-weight: 650;
 }
 
     .eh-profile-avatar svg {
@@ -1496,8 +1496,8 @@ textarea.form-control {
 
 .eh-catalog-title {
     font-size: clamp(2.2rem, 5vw, 3.5rem);
-    font-weight: 800;
-    letter-spacing: -.05em;
+    font-weight: 650;
+    letter-spacing: -.025em;
     line-height: 1.15;
 }
 
@@ -1813,7 +1813,7 @@ textarea.form-control {
     color: #ffffff;
     max-width: 900px;
     font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1.15;
     letter-spacing: -.04em;
     overflow-wrap: anywhere;
@@ -1861,7 +1861,7 @@ textarea.form-control {
     color: #ffffff;
     border-radius: 20px;
     font-size: 1.8rem;
-    font-weight: 800;
+    font-weight: 650;
 }
 
 .eh-detail-info-card {
@@ -1903,9 +1903,9 @@ textarea.form-control {
 
 .eh-booking-number {
     font-size: 2.6rem;
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1.3;
-    letter-spacing: -.05em;
+    letter-spacing: -.025em;
 }
 
     .eh-booking-number small {
@@ -1934,7 +1934,7 @@ textarea.form-control {
     background: #dcfce7;
     border-radius: 50%;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 650;
 }
 
 /* =========================================
@@ -1948,7 +1948,7 @@ textarea.form-control {
 .eh-rating-large {
     color: var(--eh-dark);
     font-size: 3.5rem;
-    font-weight: 800;
+    font-weight: 650;
     letter-spacing: -.06em;
     line-height: 1.2;
 }
@@ -2057,7 +2057,7 @@ textarea.form-control {
     color: var(--eh-primary);
     border-radius: 50%;
     font-size: 1.1rem;
-    font-weight: 800;
+    font-weight: 650;
 }
 
 .eh-review-comment {
@@ -2163,8 +2163,8 @@ textarea.form-control {
 
     .eh-activity-hero h1 {
         font-size: clamp(2rem, 5vw, 3.5rem);
-        font-weight: 800;
-        letter-spacing: -.05em;
+        font-weight: 650;
+        letter-spacing: -.025em;
     }
 
     .eh-activity-hero p {
@@ -2526,9 +2526,9 @@ textarea.form-control {
 .eh-organizer-number {
     color: var(--eh-dark);
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1.3;
-    letter-spacing: -.05em;
+    letter-spacing: -.025em;
 }
 
     .eh-organizer-number small {
@@ -2590,7 +2590,7 @@ textarea.form-control {
     color: var(--eh-primary);
     border-radius: 14px;
     font-size: 1.1rem;
-    font-weight: 800;
+    font-weight: 650;
 }
 
 .eh-field-footer {
@@ -2710,7 +2710,7 @@ textarea.form-control {
     color: var(--eh-primary);
     border-radius: 50%;
     font-size: .82rem;
-    font-weight: 800;
+    font-weight: 650;
 }
 
 .eh-process-step strong {
@@ -2880,7 +2880,7 @@ textarea.form-control {
 .eh-error h1 {
     margin-bottom: .85rem;
     font-size: clamp(2rem, 4.6vw, 3.25rem);
-    font-weight: 800;
+    font-weight: 650;
     line-height: 1.12;
     text-wrap: balance;
 }
@@ -2986,3 +2986,92 @@ textarea.form-control {
         animation: none;
     }
 }
+
+.eh-discovery-head {
+    display: grid;
+    grid-template-columns: 1fr minmax(20rem, 1fr);
+    gap: 1rem 2rem;
+    align-items: center;
+    padding: 1.5rem 0;
+}
+.eh-discovery-head h1, .eh-list-heading h2 { margin: 0; }
+.eh-discovery-search {
+    display: flex;
+    background: white;
+    padding: .3rem;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+}
+.eh-discovery-search input {
+    flex: 1; min-width: 0; padding: .55rem .8rem; border: 0; background: transparent;
+}
+.eh-topics { display: flex; flex-wrap: wrap; gap: .45rem; }
+.eh-topics a {
+    padding: .4rem .8rem;
+    border: 1px solid var(--eh-border);
+    border-radius: 8px;
+    background: white;
+    color: var(--eh-dark);
+    text-decoration: none;
+}
+.eh-topics a:hover { color: var(--eh-primary-dark); border-color: var(--eh-primary); }
+.eh-list-heading {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: .75rem; flex-wrap: wrap; margin: 2rem 0 1rem;
+}
+.eh-listings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem 1.5rem; }
+.eh-listing { position: relative; min-width: 0; color: #475569; }
+.eh-listing-media {
+    aspect-ratio: 1.95; position: relative; overflow: hidden;
+    display: grid; place-items: center; border-radius: 10px;
+    background: #e2e8f0; color: #475569;
+}
+.eh-listing-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.eh-listing-meta { display: flex; flex-wrap: wrap; gap: .6rem; color: #475569; font-size: .88rem; margin-top: .75rem; }
+.eh-listing h3 { font-size: 1.25rem; margin: .25rem 0 .45rem; overflow-wrap: anywhere; }
+.eh-listing h3 a { color: var(--eh-dark); text-decoration: none; }
+.eh-listing h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.eh-listing h3 a:hover, .eh-listing h3 a:focus-visible { color: var(--eh-primary-dark); text-decoration: underline; }
+.eh-listing-seats { display: block; border-top: 1px solid var(--eh-border); margin-top: .55rem; padding-top: .45rem; }
+.eh-city-directory { border-top: 1px solid var(--eh-border); padding-top: 1.5rem; margin-top: 2.5rem; }
+.eh-icon { width: 1.1em; height: 1.1em; vertical-align: -.16em; flex: none; }
+.eh-main .eh-hero {
+    background: transparent; padding: .75rem 0 1rem; border-radius: 0; min-height: auto;
+    border-bottom: 1px solid var(--eh-border); box-shadow: none; color: var(--eh-dark);
+}
+.eh-main .eh-hero::before, .eh-main .eh-hero::after { content: none; }
+.eh-main .eh-hero h1 { font-size: clamp(1.7rem,3vw,2.4rem); color: var(--eh-dark); font-weight: 650; }
+.eh-main .eh-hero p, .eh-main .eh-hero .eh-admin-date { color: #475569; }
+.eh-main .eh-hero .eh-btn-white { background: var(--eh-primary); color: white; }
+.eh-filter-panel { margin-top: 1rem; padding: clamp(1rem,2vw,1.5rem); box-shadow: none; }
+.eh-eyebrow { text-transform: none; letter-spacing: normal; font-size: .9rem; }
+.eh-section { margin-block: 2rem; }
+.eh-header { background: white; backdrop-filter: none; }
+.eh-details-panel { box-shadow: none; }
+.eh-main .eh-error { background: white; box-shadow: none; }
+.eh-error-orbit { display: none; }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid #3730a3; outline-offset: 3px; }
+@media (min-width: 992px) {
+    .eh-organizer-card { grid-template-columns: 110px minmax(0,1fr) minmax(150px, 22%); }
+    .eh-organizer-media { min-height: 100px; }
+    .eh-organizer-content, .eh-organizer-capacity { padding: 1rem; }
+}
+@media (max-width: 991px) { .eh-listings { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 767px) {
+    .eh-discovery-head, .eh-listings { grid-template-columns: 1fr; }
+    .eh-discovery-head { padding-top: .25rem; }
+    .eh-discovery-head h1 { font-size: 2rem; }
+    .eh-topics { gap: .35rem; }
+    .eh-topics a { padding: .35rem .6rem; }
+}
+
+.eh-detail-heading { margin: 1rem 0; }
+.eh-detail-heading .eh-cover-meta span { color: #475569; background: transparent; padding: 0; }
+.eh-main .eh-details-cover { height: clamp(12rem, 23vw, 21rem); min-height: 0; }
+
+.eh-main .eh-details-placeholder { padding: 1rem; background: #334155; }
+.eh-detail-heading h1 { overflow-wrap: anywhere; }
+.eh-main .eh-activity-hero, .eh-main .eh-admin-hero { margin-bottom: 1rem; }
+
+.eh-booking-jump { display: inline-block; margin-bottom: 1rem; text-underline-offset: .2em; }
+#booking { scroll-margin-top: 6rem; }

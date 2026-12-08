@@ -1,0 +1,14 @@
+@page
+@model ConfirmEmailChangeModel
+@{
+    ViewData["Title"] = "Потвърждение на нов имейл";
+}
+
+<section class="eh-auth-page">
+    <div class="eh-auth-shell">
+        <div class="eh-auth-form-panel">
+            <h1 class="h3">@ViewData["Title"]</h1>
+            <partial name="_StatusMessage" model="Model.StatusMessage" />
+        </div>
+    </div>
+</section>
