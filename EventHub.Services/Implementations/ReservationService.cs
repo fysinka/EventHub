@@ -30,6 +30,7 @@ namespace EventHub.Services.Implementations
                 return ReservationResult.UserNotFound;
             }
 
+            Reservation? reservation = null;
             try
             {
                 await using var transaction =
@@ -97,7 +98,7 @@ namespace EventHub.Services.Implementations
                     return ReservationResult.NoAvailableSeats;
                 }
 
-                Reservation reservation = new Reservation
+                reservation = new Reservation
                 {
                     UserId = userId,
                     EventId = eventId,
@@ -115,15 +116,13 @@ namespace EventHub.Services.Implementations
 
                 return ReservationResult.Success;
             }
-            catch (DbUpdateException ex)
-                when (ex.InnerException is SqlException sqlEx &&
-                    IsConcurrencyError(sqlEx.Number))
+            catch (Exception ex) when (IsConcurrencyError(ex))
             {
-                return ReservationResult.ConcurrencyConflict;
-            }
-            catch (SqlException ex)
-                when (IsConcurrencyError(ex.Number))
-            {
+                if (reservation is not null)
+                {
+                    dbContext.Entry(reservation).State = EntityState.Detached;
+                }
+
                 return ReservationResult.ConcurrencyConflict;
             }
         }
@@ -132,6 +131,7 @@ namespace EventHub.Services.Implementations
             int reservationId,
             string userId)
         {
+            Reservation? reservation = null;
             try
             {
                 await using var transaction =
@@ -139,7 +139,7 @@ namespace EventHub.Services.Implementations
                         .BeginTransactionAsync(
                             IsolationLevel.Serializable);
 
-                Reservation? reservation =
+                reservation =
                     await dbContext.Reservations
                         .Include(r => r.Event)
                         .FirstOrDefaultAsync(r =>
@@ -177,15 +177,13 @@ namespace EventHub.Services.Implementations
 
                 return ReservationResult.Success;
             }
-            catch (DbUpdateException ex)
-                when (ex.InnerException is SqlException sqlEx &&
-                    IsConcurrencyError(sqlEx.Number))
+            catch (Exception ex) when (IsConcurrencyError(ex))
             {
-                return ReservationResult.ConcurrencyConflict;
-            }
-            catch (SqlException ex)
-                when (IsConcurrencyError(ex.Number))
-            {
+                if (reservation is not null)
+                {
+                    dbContext.Entry(reservation).State = EntityState.Detached;
+                }
+
                 return ReservationResult.ConcurrencyConflict;
             }
         }
@@ -259,13 +257,18 @@ namespace EventHub.Services.Implementations
             return Math.Max(0, availableSeats ?? 0);
         }
 
-        private static bool IsConcurrencyError(
-            int errorNumber)
+        private static bool IsConcurrencyError(Exception exception)
         {
-            return errorNumber == 1205 ||
-                   errorNumber == 1222 ||
-                   errorNumber == 2601 ||
-                   errorNumber == 2627;
+            // The SQL Server execution strategy can wrap the provider error in another exception.
+            for (Exception? cause = exception; cause is not null; cause = cause.InnerException)
+            {
+                if (cause is SqlException { Number: 1205 or 1222 or 2601 or 2627 })
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }
