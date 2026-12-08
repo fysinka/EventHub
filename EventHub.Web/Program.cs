@@ -8,6 +8,8 @@ using EventHub.Services.Implementations;
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
 using EventHub.Web.Infrastructure;
+using EventHub.Web.Controllers;
+using Microsoft.AspNetCore.Diagnostics;
 
 namespace EventHub.Web;
 
@@ -68,6 +70,15 @@ public class Program
         .AddEntityFrameworkStores<ApplicationDbContext>()
         .AddErrorDescriber<BulgarianIdentityErrorDescriber>();
 
+        builder.Services.ConfigureApplicationCookie(options =>
+        {
+            options.Events.OnRedirectToAccessDenied = context =>
+            {
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return Task.CompletedTask;
+            };
+        });
+
         builder.Services.AddControllersWithViews(options =>
         {
             var messages = options.ModelBindingMessageProvider;
@@ -95,7 +106,6 @@ public class Program
         builder.Services.AddScoped<IAdminService, AdminService>();
 
         var app = builder.Build();
-        app.UseRequestLocalization();
 
 
         using (var scope = app.Services.CreateScope())
@@ -149,14 +159,21 @@ public class Program
 
         if (app.Environment.IsDevelopment())
         {
+            app.UseDeveloperExceptionPage();
             app.UseMigrationsEndPoint();
         }
         else
         {
-            app.UseExceptionHandler("/Home/Error");
+            app.UseExceptionHandler(new ExceptionHandlerOptions
+            {
+                ExceptionHandlingPath = HomeController.ErrorPath,
+                CreateScopeForErrors = true
+            });
             app.UseHsts();
         }
 
+        app.UseStatusCodePagesWithReExecute(HomeController.ErrorPath);
+        app.UseRequestLocalization();
         app.UseHttpsRedirection();
         app.UseStaticFiles();
 

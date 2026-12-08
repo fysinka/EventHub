@@ -2849,3 +2849,140 @@ textarea.form-control {
         width: 100%;
     }
 }
+
+/* Error pages */
+.eh-error {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(220px, 2fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+    max-width: 62rem;
+    margin: clamp(1rem, 5vw, 4rem) auto;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background: var(--eh-surface);
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-xl);
+    box-shadow: var(--eh-shadow);
+}
+
+.eh-error-status {
+    width: fit-content;
+    margin-bottom: 1.25rem;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    background: var(--eh-primary-light);
+    color: var(--eh-primary-dark);
+    font-size: .9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.eh-error h1 {
+    margin-bottom: .85rem;
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.eh-error-description {
+    max-width: 44ch;
+    margin-bottom: 1.75rem;
+    color: var(--eh-text);
+    font-size: 1.04rem;
+}
+
+.eh-error-reference {
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+    padding: .65rem .85rem;
+    border: 1px solid var(--eh-border);
+    border-radius: var(--eh-radius-sm);
+    background: var(--eh-background);
+    color: var(--eh-text);
+    font-size: .86rem;
+    overflow-wrap: anywhere;
+}
+
+.eh-error-reference code {
+    display: block;
+    color: var(--eh-primary-dark);
+}
+
+.eh-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.eh-error-actions a:focus-visible {
+    outline: 2px solid var(--eh-primary-dark);
+    outline-offset: 3px;
+}
+
+.eh-error-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 15 / 14;
+    border-radius: var(--eh-radius-lg);
+    background: var(--eh-primary-light);
+}
+
+.eh-error-orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--eh-primary);
+    stroke: currentColor;
+    stroke-width: 1;
+}
+
+.eh-error-emblem {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: var(--eh-radius-lg);
+    background: var(--eh-gradient);
+    color: #fff;
+    box-shadow: var(--eh-shadow);
+    animation: eh-error-emblem-in 300ms ease-out both;
+}
+
+.eh-error-emblem svg {
+    width: 54%;
+}
+
+@keyframes eh-error-emblem-in {
+    from { opacity: .6; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767.98px) {
+    .eh-error {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .eh-error-art {
+        grid-row: 1;
+        width: min(100%, 12rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .eh-error-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eh-error-emblem {
+        animation: none;
+    }
+}

@@ -1,79 +1,9 @@
-﻿@page
+@page
 @model AccessDeniedModel
-
+@using EventHub.Web.Models
 @{
-    ViewData["Title"] = "Отказан достъп";
+    var error = new ErrorViewModel(StatusCodes.Status403Forbidden);
+    ViewData["Title"] = error.Title;
 }
 
-<div class="container py-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-md-9 col-lg-7">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body p-5 text-center">
-
-                    <div class="display-1 fw-bold text-danger mb-3">
-
-                        403
-
-                    </div>
-
-                    <h1 class="fw-bold mb-3">
-
-                        Отказан достъп
-
-                    </h1>
-
-                    <p class="text-muted mb-4">
-
-                        Нямате необходимите права
-                        за достъп до тази страница.
-
-                        Възможно е функционалността
-                        да е достъпна само за организатори
-                        или администратори.
-
-                    </p>
-
-                    <div class="alert alert-light border mb-4">
-
-                        Ако смятате, че трябва да имате достъп,
-                        свържете се с администратор на EventHub.
-
-                    </div>
-
-                    <div class="d-flex justify-content-center
-                                gap-2 flex-wrap">
-
-                        <a asp-area=""
-                           asp-controller="Home"
-                           asp-action="Index"
-                           class="btn btn-primary">
-
-                            Начална страница
-
-                        </a>
-
-                        <a asp-area=""
-                           asp-controller="Event"
-                           asp-action="All"
-                           class="btn btn-outline-secondary">
-
-                            Разгледай събитията
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
+<partial name="/Views/Shared/_ErrorContent.cshtml" model="error" />

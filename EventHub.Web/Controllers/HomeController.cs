@@ -1,5 +1,5 @@
 
-using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,6 +13,8 @@ namespace EventHub.Web.Controllers
 {
     public class HomeController : BaseController
     {
+        internal const string ErrorPath = "/Home/Error";
+
         private readonly IEventService eventService;
         private readonly ICategoryService categoryService;
         private readonly IVenueService venueService;
@@ -81,19 +83,28 @@ namespace EventHub.Web.Controllers
             return View();
         }
 
+        [Route(ErrorPath)]
         [AllowAnonymous]
-        [ResponseCache(
-            Duration = 0,
-            Location = ResponseCacheLocation.None,
-            NoStore = true)]
-        public IActionResult Error()
+        [IgnoreAntiforgeryToken]
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error([FromServices] ILogger<HomeController> logger)
         {
-            return View(new ErrorViewModel
+            int statusCode = HttpContext.Features.Get<IExceptionHandlerFeature>() is not null
+                ? StatusCodes.Status500InternalServerError
+                : HttpContext.Features.Get<IStatusCodeReExecuteFeature>() is not null
+                    ? Response.StatusCode
+                    : StatusCodes.Status404NotFound;
+
+            string? requestId = null;
+            if (statusCode == StatusCodes.Status500InternalServerError)
             {
-                RequestId =
-                    Activity.Current?.Id ??
-                    HttpContext.TraceIdentifier
-            });
+                requestId = HttpContext.TraceIdentifier;
+                logger.LogError("Rendering an HTTP 500 response. Request ID {RequestId}", requestId);
+            }
+
+            var result = View(new ErrorViewModel(statusCode, requestId));
+            result.StatusCode = statusCode;
+            return result;
         }
     }
 }
